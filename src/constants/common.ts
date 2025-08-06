@@ -1,0 +1,26 @@
+import { PAGE_NAMES } from "@/types/common";
+
+export const STATIC_ASSETS_URL = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_URL}/assets`;
+export const STATIC_API_URL = process.env.NEXT_PUBLIC_STATIC_API_URL;
+export const IS_PRODUCTION = process.env.NEXT_PUBLIC_ENV === "production";
+export const IS_DEVELOPMENT = process.env.NEXT_PUBLIC_ENV === "development";
+
+export const PAGE_LINKS = {
+  [PAGE_NAMES.LOGIN]: "login",
+  [PAGE_NAMES.DASHBOARD]: "dashboard",
+  [PAGE_NAMES.USERS]: "users",
+};
+
+export const MEDIA_QUERY = {
+  SM: 640,
+  MD: 768,
+  LG: 1024,
+  XL: 1280,
+  "2XL": 1536,
+  "3XL": 1920,
+};
+export const BREAKPOINT = {
+  MOBILE: "mobile",
+  TABLET: "tablet",
+  DESKTOP: "desktop",
+};

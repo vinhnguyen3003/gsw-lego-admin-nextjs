@@ -1,0 +1,6 @@
+{
+  // Language-specific settings
+  "typescript.tsdk": "node_modules/typescript/lib",
+  // Editor settings
+  "editor.tabSize": 2
+}
