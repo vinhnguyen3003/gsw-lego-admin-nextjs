@@ -11,6 +11,12 @@ export const PAGE_LINKS = {
   [PAGE_NAMES.USERS]: "users",
 };
 
+export const PAGE_TITLES = {
+  [PAGE_LINKS[PAGE_NAMES.LOGIN]]: "Login",
+  [PAGE_LINKS[PAGE_NAMES.DASHBOARD]]: "Dashboard",
+  [PAGE_LINKS[PAGE_NAMES.USERS]]: "Users",
+};
+
 export const MEDIA_QUERY = {
   SM: 640,
   MD: 768,
