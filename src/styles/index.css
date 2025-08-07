@@ -1,16 +1,11 @@
 @import "./font.css";
 @import "./reset.css" layer(base);
+@import "./theme.css";
 
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@import "./theme.css";
-
 @custom-variant dark (&:is(.dark *));
-
-@theme {
-  --font-work-sans: "Work Sans", "sans-serif";
-}
 
 @theme inline {
   --color-background: var(--background);
@@ -128,7 +123,7 @@
   }
   input::placeholder,
   textarea::placeholder {
-    color: var(--color-neutral-500);
+    color: var(--neutral-500);
   }
 }
 
