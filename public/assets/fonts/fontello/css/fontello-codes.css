@@ -1,0 +1,45 @@
+.icon-remove-circle:before {
+  content: "\e800";
+} /* '' */
+.icon-shield-check:before {
+  content: "\e801";
+} /* '' */
+.icon-person:before {
+  content: "\e802";
+} /* '' */
+.icon-rocket:before {
+  content: "\e803";
+} /* '' */
+.icon-trash:before {
+  content: "\e804";
+} /* '' */
+.icon-edit-note:before {
+  content: "\e805";
+} /* '' */
+.icon-setting:before {
+  content: "\e806";
+} /* '' */
+.icon-calendar:before {
+  content: "\e807";
+} /* '' */
+.icon-search:before {
+  content: "\e808";
+} /* '' */
+.icon-triangle-down:before {
+  content: "\e809";
+} /* '' */
+.icon-config:before {
+  content: "\e80a";
+} /* '' */
+.icon-message:before {
+  content: "\e80b";
+} /* '' */
+.icon-user-circle:before {
+  content: "\e80c";
+} /* '' */
+.icon-back-in-time:before {
+  content: "\e80d";
+} /* '' */
+.icon-dashboard:before {
+  content: "\e80e";
+} /* '' */
