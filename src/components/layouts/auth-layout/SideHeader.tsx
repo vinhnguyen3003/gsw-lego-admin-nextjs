@@ -10,9 +10,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/DropdownMenu";
-import { cleanPath } from "@/utils/pathname";
-import { PAGE_TITLES } from "@/constants/common";
 import { SidebarTrigger } from "@/components/ui/Sidebar";
+import { PAGE_TITLES } from "@/constants/common";
+import { cleanPath } from "@/utils/pathname";
 
 const SideHeader = () => {
   const pathname = usePathname();

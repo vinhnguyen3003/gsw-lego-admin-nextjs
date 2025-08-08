@@ -6,7 +6,6 @@ const createNoopStorage = () => {
       return Promise.resolve(null);
     },
 
-    /* eslint-disable */
     setItem(value: any) {
       return Promise.resolve(value);
     },
