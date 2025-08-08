@@ -1,7 +1,7 @@
 "use client";
 
 import { Eye, EyeOff } from "lucide-react";
-import * as React from "react";
+import { useState } from "react";
 
 import { Input } from "@/components/ui/Input";
 import { cn } from "@/utils";
@@ -13,7 +13,7 @@ function InputCustom({
   type,
   ...props
 }: React.ComponentProps<"input">) {
-  const [showPassword, setShowPassword] = React.useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const isPassword = type === "password";
 
   const handleToggle = () => setShowPassword((prev) => !prev);

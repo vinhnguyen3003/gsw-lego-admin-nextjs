@@ -24,13 +24,22 @@ const eslintConfig = [
       ],
       "simple-import-sort/imports": "error",
       "simple-import-sort/exports": "error",
-      "react-hooks/exhaustive-deps": 0,
+      "react-hooks/exhaustive-deps": "warn",
       "no-unused-vars": "warn",
       "prefer-const": "off",
       "@typescript-eslint/no-explicit-any": "warn",
       "react/jsx-curly-brace-presence": [
         "error",
         { props: "never", children: "ignore" },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            'ImportDeclaration[importKind!="type"][specifiers.0.type="ImportNamespaceSpecifier"]',
+          message:
+            "Do not use namespace imports (*). Import only what you need to reduce bundle size.",
+        },
       ],
       "max-lines": [
         "error",
