@@ -1,10 +1,10 @@
 "use client";
 
+import { ButtonCustom } from "@/components/common/form/button";
 import {
   FormInputPassword,
   FormInputText,
 } from "@/components/common/form/input/FormInput";
-import { Button } from "@/components/ui/Button";
 import { Form } from "@/components/ui/Form";
 
 import { useLogin } from "../hooks";
@@ -37,13 +37,9 @@ export const LoginForm = () => {
           }}
         />
 
-        <Button
-          variant="default"
-          type="submit"
-          className="mt-4 h-[44px] w-full cursor-pointer p-3"
-        >
+        <ButtonCustom variant="default" type="submit">
           <p className="text-base font-semibold text-black">Sign in</p>
-        </Button>
+        </ButtonCustom>
       </form>
     </Form>
   );
