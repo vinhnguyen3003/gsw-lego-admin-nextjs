@@ -9,7 +9,7 @@ function Input({ className, type, ...props }: ComponentProps<"input">) {
       data-slot="input"
       className={cn(
         "focus-visible:outline-none",
-        "h-full w-full",
+        "h-12 w-full",
         "disabled:bg-neutral-50",
         "text-base font-medium text-black",
         className,

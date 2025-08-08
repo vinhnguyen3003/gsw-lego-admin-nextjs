@@ -4,11 +4,21 @@ import Image from "next/image";
 
 import { STATIC_ASSETS_URL } from "@/constants/common";
 
+import { LoginForm } from "./form/LoginForm";
+
 export default function LoginPage() {
   return (
     <div className="flex h-screen items-center justify-between gap-4 bg-white p-6">
       <div className="flex h-full w-full items-center justify-center">
-        <div className="flex flex-col gap-4">Form input</div>
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-2">
+            <p className="text-3xl font-semibold text-black">Sign in</p>
+            <p className="text-base font-medium text-neutral-700">
+              Enter your Username and password to sign-in.
+            </p>
+          </div>
+          <LoginForm />
+        </div>
       </div>
 
       <div className="h-full w-full">

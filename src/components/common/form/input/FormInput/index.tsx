@@ -49,7 +49,14 @@ export const FormInput = <T extends FieldValues>(props: PropsFormInput<T>) => {
       render={({ field }) => (
         <FormItem>
           {label && (
-            <FormLabel className={cn("", labelClassName)}>{label}</FormLabel>
+            <FormLabel
+              className={cn(
+                "mb-1 text-sm font-medium text-black",
+                labelClassName,
+              )}
+            >
+              {label}
+            </FormLabel>
           )}
           <FormControl>{children && children(field)}</FormControl>
           <FormMessage className={cn(messageClassName)} />
