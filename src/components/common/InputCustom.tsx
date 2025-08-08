@@ -1,11 +1,12 @@
 "use client";
 
-import * as React from "react";
 import { Eye, EyeOff } from "lucide-react";
+import * as React from "react";
 
 import { Input } from "@/components/ui/Input";
-import { Button } from "../ui/Button";
 import { cn } from "@/utils";
+
+import { Button } from "../ui/Button";
 
 function InputCustom({
   className,
@@ -18,7 +19,7 @@ function InputCustom({
   const handleToggle = () => setShowPassword((prev) => !prev);
 
   return (
-    <div className={"relative w-full"}>
+    <div className="relative w-full">
       <Input
         type={isPassword ? (showPassword ? "text" : "password") : type}
         className={cn(isPassword && "pr-10", className)}
