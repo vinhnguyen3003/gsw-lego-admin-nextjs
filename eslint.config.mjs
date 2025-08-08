@@ -27,7 +27,7 @@ const eslintConfig = [
       "react-hooks/exhaustive-deps": 0,
       "no-unused-vars": "warn",
       "prefer-const": "off",
-      "@typescript-eslint/no-explicit-any": "off",
+      "@typescript-eslint/no-explicit-any": "warn",
       "react/jsx-curly-brace-presence": [
         "error",
         { props: "never", children: "ignore" },
