@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getCookie, deleteCookie } from "cookies-next/client";
+import { deleteCookie, getCookie } from "cookies-next/client";
 
 import { ACCESS_TOKEN } from "@/constants/auth";
 import { IS_PRODUCTION, STATIC_API_URL } from "@/constants/common";

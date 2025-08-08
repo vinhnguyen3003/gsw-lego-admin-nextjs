@@ -1,4 +1,5 @@
 import { PAGE_NAMES } from "@/types/common";
+
 import { PAGE_LINKS } from "./common";
 
 export const ACCESS_TOKEN = "admin_jwt";

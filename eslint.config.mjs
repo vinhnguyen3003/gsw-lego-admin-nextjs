@@ -1,9 +1,6 @@
+import { FlatCompat } from "@eslint/eslintrc";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
-import globals from "globals";
-import tseslint from "typescript-eslint";
-import pluginReactConfig from "eslint-plugin-react/configs/recommended.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -13,32 +10,34 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
-  ...tseslint.configs.recommended,
-  { files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"] },
-  { languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } } },
-  { languageOptions: { globals: globals.browser } },
-  pluginReactConfig,
-  {
+  ...compat.config({
+    extends: ["next/core-web-vitals", "next/typescript", "prettier"],
+    plugins: ["prettier", "simple-import-sort"],
     rules: {
-      "no-unused-vars": "off",
-      "@typescript-eslint/no-unused-vars": [
+      "prettier/prettier": [
         "error",
         {
-          argsIgnorePattern: "^_",
-          varsIgnorePattern: "^_",
-          ignoreRestSiblings: true,
+          endOfLine: "auto",
+          singleQuote: false,
+          semi: true,
         },
       ],
-      "react/react-in-jsx-scope": "off",
-      "react/jsx-uses-react": "off",
-      "react/prop-types": "off",
+      "simple-import-sort/imports": "error",
+      "simple-import-sort/exports": "error",
+      "react-hooks/exhaustive-deps": 0,
+      "no-unused-vars": "warn",
+      "prefer-const": "off",
+      "@typescript-eslint/no-explicit-any": "off",
+      "react/jsx-curly-brace-presence": [
+        "error",
+        { props: "never", children: "ignore" },
+      ],
       "max-lines": [
         "error",
         { max: 300, skipBlankLines: true, skipComments: true },
       ],
     },
-  },
+  }),
 ];
 
 export default eslintConfig;
