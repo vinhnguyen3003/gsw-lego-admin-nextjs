@@ -1,5 +1,6 @@
-import { usernameRegex } from "@/utils/regex";
 import { z } from "zod";
+
+import { usernameRegex } from "@/utils/regex";
 
 export const userFormSchema = z.object({
   username: z

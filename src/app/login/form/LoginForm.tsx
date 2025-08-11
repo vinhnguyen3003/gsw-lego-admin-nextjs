@@ -26,6 +26,7 @@ export const LoginForm = () => {
           label="Username"
           inputProps={{
             placeholder: "Type here....",
+            disabled: true,
           }}
         />
         <FormInputPassword
