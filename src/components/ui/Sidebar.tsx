@@ -3,7 +3,7 @@
 
 import { Slot } from "@radix-ui/react-slot";
 import { cva, VariantProps } from "class-variance-authority";
-import { PanelLeftIcon } from "lucide-react";
+import { CircleChevronLeft } from "lucide-react";
 import {
   ComponentProps,
   createContext,
@@ -270,7 +270,7 @@ function SidebarTrigger({
   onClick,
   ...props
 }: ComponentProps<typeof Button>) {
-  const { toggleSidebar } = useSidebar();
+  const { toggleSidebar, open } = useSidebar();
 
   return (
     <Button
@@ -285,7 +285,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <PanelLeftIcon />
+      <CircleChevronLeft />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );

@@ -6,7 +6,7 @@ import SideHeader from "./auth-layout/SideHeader";
 
 const AuthLayout = async ({ children }: { children: ReactNode }) => {
   return (
-    <SidebarProvider defaultOpen={false}>
+    <SidebarProvider defaultOpen={true}>
       <AppSidebar />
       {/* <div className="w-full flex-1 overflow-hidden">
         <SideHeader />

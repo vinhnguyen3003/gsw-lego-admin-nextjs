@@ -29,7 +29,6 @@ const SideHeader = () => {
 
   return (
     <header className="relative flex w-full items-center justify-between p-6 lg:p-10">
-      <SidebarTrigger className="absolute top-2 left-0 cursor-pointer" />
       <h1 className="text-xl font-semibold lg:text-[32px]">
         {displayPageName}
       </h1>
