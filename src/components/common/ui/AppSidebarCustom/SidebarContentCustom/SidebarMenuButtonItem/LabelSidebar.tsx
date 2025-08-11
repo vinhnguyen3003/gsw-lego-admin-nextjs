@@ -2,9 +2,9 @@ import { ReactNode } from "react";
 
 import { cn } from "@/utils";
 
-import { FlexibleLabel } from "../../FlexibleLabel";
-import { IconLabel } from "../../FlexibleLabel/IconLabel";
-import { IconLabelDropdown } from "../../FlexibleLabel/IconLabelDropdown";
+import { FlexibleLabel } from "../../../FlexibleLabel";
+import { IconLabel } from "../../../FlexibleLabel/IconLabel";
+import { IconLabelDropdown } from "../../../FlexibleLabel/IconLabelDropdown";
 
 interface PropsLabelSidebar {
   label: string;

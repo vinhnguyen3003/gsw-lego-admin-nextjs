@@ -11,19 +11,26 @@ import {
 } from "@/components/ui/Sidebar";
 import { cn } from "@/utils";
 
-export const SidebarCustom = dynamic(
-  () => import("./ui/SidebarContentCustom"),
+export const SidebarContentCustom = dynamic(
+  () => import("./SidebarContentCustom"),
   {
     ssr: false,
   },
 );
 
-const AppSidebar = () => {
+interface Props {
+  titleSidebarHeader: string;
+}
+
+const AppSidebarCustom = (props: Props) => {
+  const { titleSidebarHeader } = props;
+
   const { open } = useSidebar();
   return (
     <Sidebar className="!border-r-0 shadow-2xl">
       <SidebarHeader className="relative w-full px-6 py-4 text-xl font-semibold uppercase">
-        Podbricks Admin
+        {titleSidebarHeader}
+
         <SidebarTrigger
           className={cn(
             "absolute top-[15px] cursor-pointer",
@@ -35,9 +42,9 @@ const AppSidebar = () => {
 
       <SidebarSeparator className="mx-0" />
 
-      <SidebarCustom />
+      <SidebarContentCustom />
     </Sidebar>
   );
 };
 
-export default AppSidebar;
+export default AppSidebarCustom;
