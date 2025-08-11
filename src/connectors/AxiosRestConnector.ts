@@ -4,39 +4,46 @@ import { deleteCookie, getCookie } from "cookies-next/client";
 import { ACCESS_TOKEN } from "@/constants/auth";
 import { IS_PRODUCTION, STATIC_API_URL } from "@/constants/common";
 
-const restConnector = (cookie?: string) => {
-  const CreateRestConnector = axios.create({
-    baseURL: STATIC_API_URL,
-    timeout: 30000,
-    withCredentials: false,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${cookie ?? getCookie(ACCESS_TOKEN)}`,
-    },
-  });
+const axiosClient = axios.create({
+  baseURL: STATIC_API_URL,
+  timeout: 30000,
+  withCredentials: false,
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
 
-  CreateRestConnector.interceptors.response.use(
-    (response) => response,
-    (error) => {
-      const status = error.response?.status;
-      const message = error.response?.data?.message;
+axiosClient.interceptors.request.use(
+  function (config) {
+    const token = getCookie(ACCESS_TOKEN);
 
-      if (status === 401) {
-        deleteCookie(ACCESS_TOKEN);
-        window.location.reload();
-      }
-      if (!IS_PRODUCTION) console.log(error);
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  function (error) {
+    return Promise.reject(error);
+  },
+);
 
-      return Promise.resolve({
-        data: {
-          success: false,
-          error: { status, message },
-        },
-      });
-    },
-  );
+axiosClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const message = error.response?.data?.message;
 
-  return CreateRestConnector;
-};
+    if (status === 401) {
+      deleteCookie(ACCESS_TOKEN);
+      window.location.reload();
+    }
+    if (!IS_PRODUCTION) console.log(error);
 
-export default restConnector;
+    return Promise.resolve({
+      data: {
+        success: false,
+        error: { status, message },
+      },
+    });
+  },
+);
