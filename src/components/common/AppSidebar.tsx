@@ -21,7 +21,7 @@ export const SidebarCustom = dynamic(
 const AppSidebar = () => {
   const { open } = useSidebar();
   return (
-    <Sidebar>
+    <Sidebar className="!border-r-0 shadow-2xl">
       <SidebarHeader className="relative w-full px-6 py-4 text-xl font-semibold uppercase">
         Podbricks Admin
         <SidebarTrigger
@@ -33,7 +33,7 @@ const AppSidebar = () => {
         />
       </SidebarHeader>
 
-      <SidebarSeparator />
+      <SidebarSeparator className="mx-0" />
 
       <SidebarCustom />
     </Sidebar>
