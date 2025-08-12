@@ -2,24 +2,41 @@
 import React, { useState } from "react";
 
 import { useBasicInfo } from "../hooks";
+import FormLayout from "../layouts/FormLayout";
 import BasicInfoFormDisabled from "./BasicInfoFormDisabled";
 import BasicInfoFormEnabled from "./BasicInfoFormEnabled";
 
 const BasicInfoForm = () => {
-  const { form, onSubmit } = useBasicInfo();
+  const { form, reset } = useBasicInfo();
   const [isEditing, setIsEditing] = useState(false);
+
   const handleSetIsEditing = () => {
     setIsEditing(!isEditing);
   };
 
-  return !isEditing ? (
-    <BasicInfoFormDisabled form={form} onEdit={handleSetIsEditing} />
-  ) : (
-    <BasicInfoFormEnabled
+  const handleCancel = () => {
+    reset();
+    setIsEditing(false);
+  };
+
+  const handleSaving = () => {
+    setIsEditing(false);
+  };
+
+  return (
+    <FormLayout
       form={form}
+      isEditing={isEditing}
+      onCancel={handleCancel}
       onEdit={handleSetIsEditing}
-      onSubmit={onSubmit}
-    />
+      onSave={handleSaving}
+    >
+      {!isEditing ? (
+        <BasicInfoFormDisabled form={form} />
+      ) : (
+        <BasicInfoFormEnabled form={form} />
+      )}
+    </FormLayout>
   );
 };
 
