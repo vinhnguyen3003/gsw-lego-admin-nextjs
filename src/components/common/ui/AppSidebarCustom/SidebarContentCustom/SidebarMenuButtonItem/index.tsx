@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import Link from "next/link";
 import { MouseEvent } from "react";
 
 import { SidebarMenuButton } from "@/components/ui/Sidebar";
@@ -65,12 +66,12 @@ export const SidebarMenuButtonItem = (props: Props) => {
         item.alias === "user" ? "bg-primary hover:bg-primary" : "bg-none",
       )}
     >
-      <a
-        href={!hasChildren ? `/${item.alias}` : undefined}
+      <Link
+        href={hasChildren ? "" : `/${item.alias}`}
         className="cursor-pointer"
       >
         {renderContent(item, isOpen)}
-      </a>
+      </Link>
     </SidebarMenuButton>
   );
 };

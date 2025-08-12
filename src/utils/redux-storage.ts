@@ -6,6 +6,7 @@ const createNoopStorage = () => {
       return Promise.resolve(null);
     },
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     setItem(value: any) {
       return Promise.resolve(value);
     },

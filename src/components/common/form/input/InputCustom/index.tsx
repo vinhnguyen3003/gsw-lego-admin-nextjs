@@ -29,7 +29,7 @@ export const InputCustom = (props: InputCustomProps) => {
         "focus-within:border-ring focus-within:ring-ring/50 focus-visible:ring-[3px]",
         "transition duration-75 ease-in",
         "shadow-xs",
-        disabled ? "cursor-not-allowed bg-neutral-50" : "",
+        disabled ? "cursor-not-allowed bg-neutral-50" : "bg-white",
       )}
     >
       {prefixIcon}
