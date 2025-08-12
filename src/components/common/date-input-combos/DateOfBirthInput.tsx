@@ -6,7 +6,7 @@ import DayInput from "./DayInput";
 import MonthInput from "./MonthInput";
 import YearInput from "./YearInput";
 
-const DateOfBirthInput = ({ isEditProfile }: { isEditProfile: boolean }) => {
+const DateOfBirthInput = ({ isEditProfile }: { isEditProfile?: boolean }) => {
   const [currentDay, setCurrentDay] = useState("");
   const [currentMonth, setCurrentMonth] = useState("");
   const [currentYear, setCurrentYear] = useState("");
