@@ -2,7 +2,8 @@
 
 import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
-import { Column, TableCustom } from "@/components/common/ui/TableCustom";
+import { Column } from "@/components/common/ui/TableCustom/DataTable";
+import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
 import { AdminHeader } from "../components/AdminHeader";
 
@@ -75,11 +76,7 @@ export default function User() {
             <InputSearch classNameWrapper="max-w-[640px]" />
           </div>
           <div>
-            <TableCustom
-              columns={columns}
-              data={data}
-              footer={<div className="w-full bg-white p-6">Pagination</div>}
-            />
+            <PodBrickTable columns={columns} data={data} />
           </div>
         </FlexLayout>
       </main>
