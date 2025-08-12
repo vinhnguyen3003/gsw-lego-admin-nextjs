@@ -16,9 +16,10 @@ export const useBasicInfo = () => {
     resolver: zodResolver(useFormBasicInfoSchema),
     mode: "onChange",
   });
+  const { control, handleSubmit } = form;
   const onSubmit = (data: IBasicInfo) => {
     console.log(data);
   };
 
-  return { form, onSubmit };
+  return { form, onSubmit, control, handleSubmit };
 };
