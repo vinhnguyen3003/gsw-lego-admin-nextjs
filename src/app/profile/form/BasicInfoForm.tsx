@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import ReactFlagsSelect from "react-flags-select";
 
-import DateOfBirthInput from "@/components/common/date-input-combos/DateOfBirthInput";
+import BasicFormDetail from "@/components/common/form/basicform/BasicFormDetail";
 import { ButtonCustom } from "@/components/common/form/button";
 import { FormInputText } from "@/components/common/form/input/FormInput";
 import { Form } from "@/components/ui/Form";
@@ -13,9 +13,8 @@ import { useBasicInfo } from "../hooks";
 const BasicInfoForm = () => {
   const { form, onSubmit } = useBasicInfo();
   const { control, handleSubmit } = form;
-  const [isEdit, setIsEdit] = useState(false);
-  const [currentCountry, setCurrentCountry] = useState("");
-
+  const [isEdit, setIsEdit] = useState<boolean>(false);
+  const [currentCountry, setCurrentCountry] = useState<string>("");
   const handleSelectCountry = (value: string) => {
     setCurrentCountry(value);
   };
@@ -30,38 +29,7 @@ const BasicInfoForm = () => {
         onSubmit={handleSubmit(onSubmit)}
         className="flex w-full flex-col gap-8"
       >
-        <div className="flex w-full flex-col gap-4">
-          <Label>Personal Info</Label>
-          <div className="flex w-full flex-col gap-4">
-            <div className="grid w-full grid-cols-2 gap-4">
-              <FormInputText
-                control={control}
-                name="firstName"
-                label="First Name"
-                labelClassName="text-sm text-neutral-500 m-0"
-                inputProps={{
-                  placeholder: "Nguyen",
-                  disabled: !isEdit,
-                  classNameWrapper: "w-full",
-                  classNameInput: "w-full",
-                }}
-              />
-              <FormInputText
-                control={control}
-                name="lastName"
-                label="Last Name"
-                labelClassName="text-sm text-neutral-500 m-0"
-                inputProps={{
-                  placeholder: "Van A",
-                  disabled: !isEdit,
-                  classNameWrapper: "w-full",
-                  classNameInput: "w-full",
-                }}
-              />
-            </div>
-            <DateOfBirthInput isEditProfile={isEdit} />
-          </div>
-        </div>
+        <BasicFormDetail control={control} isEdit={isEdit} />
         <div className="flex w-full flex-col gap-4">
           <Label>Account Details</Label>
           <div className="flex w-full flex-col gap-4">
@@ -119,8 +87,7 @@ const BasicInfoForm = () => {
             </div>
           </div>
         </div>
-        {!isEdit && <ButtonCustom onClick={handleSetIsEdit}>Edit</ButtonCustom>}
-        {isEdit && (
+        {isEdit ? (
           <div className="flex w-1/2 gap-4">
             <ButtonCustom
               onClick={handleSetIsEdit}
@@ -130,6 +97,8 @@ const BasicInfoForm = () => {
             </ButtonCustom>
             <ButtonCustom onClick={handleSetIsEdit}>Save</ButtonCustom>
           </div>
+        ) : (
+          <ButtonCustom onClick={handleSetIsEdit}>Edit</ButtonCustom>
         )}
       </form>
     </Form>

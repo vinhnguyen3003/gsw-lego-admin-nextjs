@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 
 import { useFormBasicInfoSchema } from "../validationSchema";
 
-interface IBasicInfo {
+export interface IBasicInfo {
   lastName: string;
   firstName: string;
   username: string;
