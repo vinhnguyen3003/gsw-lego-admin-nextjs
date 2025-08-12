@@ -10,17 +10,27 @@ import { Label } from "@/components/ui/Label";
 
 import { useBasicInfo } from "../hooks";
 
+const PersonalInfo = {
+  title: "Personal Info",
+  data: [
+    {
+      label: "First Name",
+      name: "firstName",
+      placeholder: "Nguyen",
+    },
+    {
+      label: "Last Name",
+      name: "lastName",
+      placeholder: "Van A",
+    },
+  ],
+};
+
 const BasicInfoForm = () => {
-  const { form, onSubmit } = useBasicInfo();
-  const { control, handleSubmit } = form;
-  const [isEdit, setIsEdit] = useState<boolean>(false);
+  const { form, onSubmit, control, handleSubmit } = useBasicInfo();
   const [currentCountry, setCurrentCountry] = useState<string>("");
   const handleSelectCountry = (value: string) => {
     setCurrentCountry(value);
-  };
-
-  const handleSetIsEdit = () => {
-    setIsEdit(!isEdit);
   };
 
   return (
@@ -29,7 +39,11 @@ const BasicInfoForm = () => {
         onSubmit={handleSubmit(onSubmit)}
         className="flex w-full flex-col gap-8"
       >
-        <BasicFormDetail control={control} isEdit={isEdit} />
+        <BasicFormDetail
+          info={PersonalInfo}
+          // isEdit={isEdit}
+          control={control}
+        />
         <div className="flex w-full flex-col gap-4">
           <Label>Account Details</Label>
           <div className="flex w-full flex-col gap-4">
@@ -40,7 +54,7 @@ const BasicInfoForm = () => {
               labelClassName="text-sm text-neutral-500 m-0"
               inputProps={{
                 placeholder: "Dogbiker",
-                disabled: !isEdit,
+                // disabled: !isEdit,
                 classNameWrapper: "w-full",
                 classNameInput: "w-full",
               }}
@@ -52,7 +66,7 @@ const BasicInfoForm = () => {
               labelClassName="text-sm text-neutral-500 m-0"
               inputProps={{
                 placeholder: "Dogbiker123@gmail.com",
-                disabled: !isEdit,
+                // disabled: !isEdit,
                 classNameWrapper: "w-full",
                 classNameInput: "w-full",
               }}
@@ -69,7 +83,7 @@ const BasicInfoForm = () => {
               labelClassName="text-sm text-neutral-500 m-0"
               inputProps={{
                 placeholder: "175 Ho Van Long",
-                disabled: !isEdit,
+                // disabled: !isEdit,
                 classNameWrapper: "w-full",
                 classNameInput: "w-full",
               }}
@@ -82,12 +96,12 @@ const BasicInfoForm = () => {
                 className="placeholder:text-gray400 h-12 w-full placeholder:text-base"
                 selectButtonClassName="!rounded-lg"
                 placeholder="Select Country"
-                disabled={!isEdit}
+                // disabled={!isEdit}
               />
             </div>
           </div>
         </div>
-        {isEdit ? (
+        {/* {isEdit ? (
           <div className="flex w-1/2 gap-4">
             <ButtonCustom
               onClick={handleSetIsEdit}
@@ -99,7 +113,7 @@ const BasicInfoForm = () => {
           </div>
         ) : (
           <ButtonCustom onClick={handleSetIsEdit}>Edit</ButtonCustom>
-        )}
+        )} */}
       </form>
     </Form>
   );

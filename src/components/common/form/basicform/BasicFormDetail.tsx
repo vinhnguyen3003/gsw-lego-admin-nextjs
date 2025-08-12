@@ -8,40 +8,35 @@ import DateOfBirthInput from "../../date-input-combos/DateOfBirthInput";
 import { FormInputText } from "../input/FormInput";
 
 interface BasicFormDetailProps {
-  isEdit: boolean;
+  info: {
+    title?: string;
+    data: Array<any>;
+  };
+  isEdit?: boolean;
   control: Control<IBasicInfo, any>;
 }
 
-const BasicFormDetail = ({ isEdit, control }: BasicFormDetailProps) => {
+const BasicFormDetail = ({ info, isEdit, control }: BasicFormDetailProps) => {
   return (
     <div className="flex w-full flex-col gap-4">
-      <Label>Personal Info</Label>
+      <Label>{info.title}</Label>
       <div className="flex w-full flex-col gap-4">
         <div className="grid w-full grid-cols-2 gap-4">
-          <FormInputText
-            control={control}
-            name="firstName"
-            label="First Name"
-            labelClassName="text-sm text-neutral-500 m-0"
-            inputProps={{
-              placeholder: "Nguyen",
-              disabled: !isEdit,
-              classNameWrapper: "w-full",
-              classNameInput: "w-full",
-            }}
-          />
-          <FormInputText
-            control={control}
-            name="lastName"
-            label="Last Name"
-            labelClassName="text-sm text-neutral-500 m-0"
-            inputProps={{
-              placeholder: "Van A",
-              disabled: !isEdit,
-              classNameWrapper: "w-full",
-              classNameInput: "w-full",
-            }}
-          />
+          {info.data?.map((item, index) => (
+            <FormInputText
+              key={index}
+              control={control}
+              name={item.name}
+              label={item.title}
+              labelClassName="text-sm text-neutral-500 m-0"
+              inputProps={{
+                placeholder: item.placeholder,
+                disabled: !isEdit,
+                classNameWrapper: "w-full",
+                classNameInput: "w-full",
+              }}
+            />
+          ))}
         </div>
         <DateOfBirthInput isEditProfile={isEdit} />
       </div>
