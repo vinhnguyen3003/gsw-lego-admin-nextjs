@@ -4,7 +4,6 @@ import Image from "next/image";
 
 import { STATIC_ASSETS_URL } from "@/constants/common";
 
-import BasicInfoForm from "../profile/form/BasicInfoForm";
 import { LoginForm } from "./form/LoginForm";
 
 export default function LoginPage() {
@@ -18,8 +17,7 @@ export default function LoginPage() {
               Enter your Username and password to sign-in.
             </p>
           </div>
-          {/* <LoginForm /> */}
-          <BasicInfoForm />
+          <LoginForm />
         </div>
       </div>
 
