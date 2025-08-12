@@ -1,5 +1,6 @@
-import { Label } from "@radix-ui/react-dropdown-menu";
 import React, { useState } from "react";
+
+import { Label } from "@/components/ui/Label";
 
 import DayInput from "./DayInput";
 import MonthInput from "./MonthInput";
