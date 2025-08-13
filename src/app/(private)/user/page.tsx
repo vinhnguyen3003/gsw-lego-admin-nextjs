@@ -1,7 +1,11 @@
 "use client";
 
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+
 import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
+import { PaginationCustom } from "@/components/common/ui/PaginationCustom";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
@@ -41,31 +45,34 @@ const data = [
   },
 ];
 
+const columns: Column[] = [
+  { title: "Username", value: "username" },
+  {
+    title: "Email",
+    value: "email",
+  },
+  { title: "Total Characters", value: "totalCharacters" },
+  {
+    title: "Order history",
+    value: "orderHistory",
+  },
+  {
+    title: "Action",
+    value: "username",
+    render: (value: string | number) => (
+      <p
+        className="text-base font-semibold underline"
+        onClick={() => console.log(value)}
+      >
+        View profile
+      </p>
+    ),
+  },
+];
+
 export default function User() {
-  const columns: Column[] = [
-    { title: "Username", value: "username" },
-    {
-      title: "Email",
-      value: "email",
-    },
-    { title: "Total Characters", value: "totalCharacters" },
-    {
-      title: "Order history",
-      value: "orderHistory",
-    },
-    {
-      title: "Action",
-      value: "username",
-      render: (value: string | number) => (
-        <p
-          className="text-base font-semibold underline"
-          onClick={() => console.log(value)}
-        >
-          View profile
-        </p>
-      ),
-    },
-  ];
+  const searchParams = useSearchParams();
+  const currentPage = searchParams.get("page");
 
   return (
     <>
@@ -76,7 +83,21 @@ export default function User() {
             <InputSearch classNameWrapper="max-w-[640px]" />
           </div>
           <div>
-            <PodBrickTable columns={columns} data={data} />
+            <PodBrickTable
+              columns={columns}
+              data={data}
+              renderFooter={
+                <>
+                  <div>
+                    <PaginationCustom
+                      currentPage={Number(currentPage)}
+                      limit={10}
+                      total={700}
+                    />
+                  </div>
+                </>
+              }
+            />
           </div>
         </FlexLayout>
       </main>
