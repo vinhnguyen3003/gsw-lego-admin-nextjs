@@ -4,10 +4,10 @@ import { SubmitButton } from "@/components/common/form/button/SubmitButton";
 import { Form } from "@/components/ui/Form";
 
 import { ProfileForm } from "./components/ProfileForm";
-import { useEditProfile } from "./hooks/useEditProfile";
+import { useProfileViewForm } from "./hooks/useProfileViewForm";
 
 export default function ProfileDetail() {
-  const { form, onSubmit } = useEditProfile();
+  const { form, onSubmit } = useProfileViewForm();
   const { handleSubmit } = form;
 
   return (
