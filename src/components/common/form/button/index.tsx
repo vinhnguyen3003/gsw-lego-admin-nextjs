@@ -11,6 +11,7 @@ export interface Props
   height?: string;
   width?: string;
   bgColor?: string;
+  transition?: string;
 }
 
 export const ButtonCustom = (props: Props) => {
@@ -20,6 +21,7 @@ export const ButtonCustom = (props: Props) => {
     height = "h-[44px]",
     width = "w-full",
     bgColor,
+    transition = "transition-all duration-300 hover:scale-[1.02]",
     ...rest
   } = props;
   return (
@@ -30,6 +32,7 @@ export const ButtonCustom = (props: Props) => {
         height,
         width,
         bgColor,
+        transition,
       )}
       {...rest}
     >

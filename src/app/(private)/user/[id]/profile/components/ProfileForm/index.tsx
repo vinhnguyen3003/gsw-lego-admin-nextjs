@@ -6,7 +6,7 @@ import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormFieldGroup } from "@/components/common/ui/FormFieldGroup";
 import { FormGroup } from "@/components/common/ui/FormGroup";
 
-import { EditProfileFormDTO } from "../../hooks/useEditProfile";
+import { EditProfileFormDTO } from "../../hooks/useProfileViewForm";
 
 interface Props {
   form: UseFormReturn<EditProfileFormDTO>;
@@ -88,7 +88,7 @@ export const ProfileForm = (props: Props) => {
                   label="Username"
                   inputProps={{
                     placeholder: "Type here....",
-                    disabled,
+                    disabled: true,
                   }}
                 />
                 <FormInputText
@@ -97,7 +97,7 @@ export const ProfileForm = (props: Props) => {
                   label="Email"
                   inputProps={{
                     placeholder: "Type here....",
-                    disabled,
+                    disabled: true,
                   }}
                 />
               </FlexLayout>
