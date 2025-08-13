@@ -10,7 +10,9 @@ export default function UserLayout({
   return (
     <SidebarProvider defaultOpen={true}>
       sidebar nè
-      <WrapperPage>{children}</WrapperPage>
+      <WrapperPage>
+        <main>{children}</main>
+      </WrapperPage>
     </SidebarProvider>
   );
 }

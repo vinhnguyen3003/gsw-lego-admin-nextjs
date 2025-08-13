@@ -10,6 +10,7 @@ export interface Props
   children: ReactNode;
   height?: string;
   width?: string;
+  bgColor?: string;
 }
 
 export const ButtonCustom = (props: Props) => {
@@ -18,11 +19,18 @@ export const ButtonCustom = (props: Props) => {
     className,
     height = "h-[44px]",
     width = "w-full",
+    bgColor,
     ...rest
   } = props;
   return (
     <Button
-      className={cn("w-full cursor-pointer p-3", className, height, width)}
+      className={cn(
+        "w-full cursor-pointer p-3",
+        className,
+        height,
+        width,
+        bgColor,
+      )}
       {...rest}
     >
       {children}
