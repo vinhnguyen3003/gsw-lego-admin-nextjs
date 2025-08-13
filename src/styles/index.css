@@ -123,7 +123,7 @@
     @apply text-[32px];
   }
 
-  height {
+  h2 {
     @apply text-2xl;
   }
 }
