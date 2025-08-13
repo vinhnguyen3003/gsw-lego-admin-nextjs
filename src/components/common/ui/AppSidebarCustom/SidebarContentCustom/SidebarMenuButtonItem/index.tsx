@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MouseEvent } from "react";
 
 import { SidebarMenuButton } from "@/components/ui/Sidebar";
@@ -19,10 +20,12 @@ interface Props {
   isOpen: boolean;
 }
 
-const renderContent = (item: SidebarProps, isOpen: boolean) => {
-  const isSelected = item.alias === "user";
-
-  const textColor = isSelected ? "text-black" : "text-neutral-500";
+const renderContent = (
+  item: SidebarProps,
+  isOpen: boolean,
+  isSelectedItem: boolean,
+) => {
+  const textColor = isSelectedItem ? "text-black" : "text-neutral-500";
   if (!item.icon) return <LabelSidebar label={item.title} />;
 
   if (!item.children)
@@ -54,7 +57,10 @@ const renderContent = (item: SidebarProps, isOpen: boolean) => {
 export const SidebarMenuButtonItem = (props: Props) => {
   const { item, onClick, isOpen } = props;
 
+  const pathname = usePathname();
+
   const hasChildren = item.children && item.children.length > 0;
+  const isSelectedItem = pathname.includes(item.alias);
 
   return (
     <SidebarMenuButton
@@ -63,14 +69,14 @@ export const SidebarMenuButtonItem = (props: Props) => {
       className={cn(
         "transition-all duration-300 hover:scale-[1.02]",
         "h-full px-3 py-4",
-        item.alias === "user" ? "bg-primary hover:bg-primary" : "bg-none",
+        isSelectedItem ? "bg-primary hover:bg-primary" : "bg-none",
       )}
     >
       <Link
         href={hasChildren ? "" : `/${item.alias}`}
         className="cursor-pointer"
       >
-        {renderContent(item, isOpen)}
+        {renderContent(item, isOpen, isSelectedItem)}
       </Link>
     </SidebarMenuButton>
   );
