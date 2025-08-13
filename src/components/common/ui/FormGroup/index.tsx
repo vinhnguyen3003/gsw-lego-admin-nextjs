@@ -16,14 +16,14 @@ interface FormFieldGroupProps {
   textStyle?: string;
 }
 
-export const FormFieldGroup = (props: FormFieldGroupProps) => {
+export const FormGroup = (props: FormFieldGroupProps) => {
   const {
     title,
     description,
     renderFormFieldGroup,
     renderButtonForm,
     classNameTitle,
-    classNameWrapper,
+    classNameWrapper = "bg-white p-6 rounded-lg",
     gap = "gap-10",
     textStyle = "text-2xl font-semibold text-neutral-700",
     classNameFormHeader = "gap-2",
