@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
+import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
@@ -82,9 +83,10 @@ export default function User() {
 
       <main>
         <FlexLayout direction="column" gap="gap-8">
-          <div>
+          <FlexLayout gap="gap-6">
             <InputSearch classNameWrapper="max-w-[640px]" />
-          </div>
+            <DateRangePicker />
+          </FlexLayout>
           <div>
             <PodBrickTable
               columns={columns}
