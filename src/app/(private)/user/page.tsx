@@ -3,11 +3,9 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
+import { CalendarSelect } from "@/components/common/form/date-picker/DatePickerCustom";
 import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
-import { SelectCustom } from "@/components/common/form/select/SelectCustom";
-import { SelectRowsPage } from "@/components/common/form/select/SelectCustom/SelectRowsPage";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
-import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
@@ -79,9 +77,13 @@ export default function User() {
 
   const [selectRows, setSelectRows] = useState<string>("10");
 
+  const [date, setDate] = useState<Date | undefined>(new Date());
+
   return (
     <>
       <AdminHeader titlePage="User management" />
+
+      <CalendarSelect value={date as Date} onChange={setDate} />
       <main>
         <FlexLayout direction="column" gap="gap-8">
           <div>
