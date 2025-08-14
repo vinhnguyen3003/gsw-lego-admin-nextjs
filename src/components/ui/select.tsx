@@ -3,7 +3,7 @@
 // eslint-disable-next-line no-restricted-syntax
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
-import { ComponentProps } from "react";
+import { ComponentProps, ReactNode } from "react";
 
 import { cn } from "@/utils/index";
 
@@ -27,9 +27,13 @@ function SelectTrigger({
   className,
   size = "default",
   children,
+  prefixTriggerIcon,
+  suffixTriggerIcon,
   ...props
 }: ComponentProps<typeof SelectPrimitive.Trigger> & {
   size?: "sm" | "default";
+  suffixTriggerIcon?: ReactNode;
+  prefixTriggerIcon?: ReactNode;
 }) {
   return (
     <SelectPrimitive.Trigger
@@ -41,10 +45,9 @@ function SelectTrigger({
       )}
       {...props}
     >
+      {prefixTriggerIcon}
       {children}
-      <SelectPrimitive.Icon asChild>
-        <ChevronDownIcon className="size-4 opacity-50" />
-      </SelectPrimitive.Icon>
+      <SelectPrimitive.Icon asChild>{suffixTriggerIcon}</SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
 }
