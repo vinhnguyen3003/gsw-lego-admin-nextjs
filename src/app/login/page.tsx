@@ -8,7 +8,7 @@ import { LoginForm } from "./form/LoginForm";
 
 export default function LoginPage() {
   return (
-    <div className="flex h-screen flex-col-reverse items-center justify-between gap-4 bg-white p-6 lg:flex-row">
+    <div className="flex h-screen items-center justify-between gap-4 bg-white p-6">
       <div className="flex h-full w-full items-center justify-center">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-2">

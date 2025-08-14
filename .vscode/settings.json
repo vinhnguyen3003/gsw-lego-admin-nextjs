@@ -6,12 +6,7 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact"
-  ],
+  "eslint.validate": ["javascript", "javascriptreact", "typescriptreact"],
   "eslint.format.enable": true,
   "[javascriptreact]": {
     "editor.defaultFormatter": "dbaeumer.vscode-eslint"

@@ -2,7 +2,7 @@ import { Label } from "@radix-ui/react-dropdown-menu";
 import React from "react";
 import { Control } from "react-hook-form";
 
-import { IBasicInfo } from "@/app/(private)/profile/hooks";
+import { IBasicInfo } from "@/app/profile/hooks";
 
 import DateOfBirthInput from "../../date-input-combos/DateOfBirthInput";
 import { FormInputText } from "../input/FormInput";
