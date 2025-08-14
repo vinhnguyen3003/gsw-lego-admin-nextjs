@@ -1,8 +1,9 @@
 "use client";
 
+import { PopoverProps } from "@radix-ui/react-popover";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
-import { useState } from "react";
+import { ComponentProps, FC, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -14,8 +15,7 @@ import {
 import { DD_MM_YYYY } from "@/constants/date";
 import { cn } from "@/utils";
 
-interface CalendarSelectProps {
-  label?: string;
+export interface CalendarSelectProps extends ComponentProps<FC<PopoverProps>> {
   placeholder?: string;
   classNameButton?: string;
   value: Date;
@@ -23,16 +23,19 @@ interface CalendarSelectProps {
   onChange: (date: Date | undefined) => void;
 }
 
-export function CalendarSelect({
-  placeholder = "From Date",
-  classNameButton = cn(
-    "h-12 w-full max-w-[200px]",
-    "solid border-[1px] border-neutral-100",
-    "bg-white hover:bg-white",
-  ),
-  value,
-  onChange,
-}: CalendarSelectProps) {
+export function DatePickerCustom(props: CalendarSelectProps) {
+  const {
+    placeholder = "From Date",
+    classNameButton = cn(
+      "h-12 w-full max-w-[200px]",
+      "solid border-[1px] border-neutral-100",
+      "bg-white hover:bg-white",
+    ),
+    value,
+    onChange,
+    ...rest
+  } = props;
+
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState<Date | undefined>(value);
 
@@ -43,7 +46,7 @@ export function CalendarSelect({
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={setOpen} {...rest}>
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
