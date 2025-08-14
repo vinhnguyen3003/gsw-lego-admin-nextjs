@@ -1,11 +1,10 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
-import { PaginationCustom } from "@/components/common/ui/PaginationCustom";
+import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
@@ -87,15 +86,13 @@ export default function User() {
               columns={columns}
               data={data}
               renderFooter={
-                <>
-                  <div>
-                    <PaginationCustom
-                      currentPage={Number(currentPage)}
-                      limit={10}
-                      total={700}
-                    />
-                  </div>
-                </>
+                <div>
+                  <PobBrickPagination
+                    currentPage={Number(currentPage)}
+                    limit={10}
+                    total={700}
+                  />
+                </div>
               }
             />
           </div>

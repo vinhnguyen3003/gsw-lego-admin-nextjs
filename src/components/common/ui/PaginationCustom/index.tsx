@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { ReactNode } from "react";
 
 import {
   Pagination,
@@ -15,16 +15,28 @@ import { cn } from "@/utils";
 
 import { getPages } from "./handleGetPages";
 
-interface Props {
-  total: number;
-  limit: number;
+export interface PaginationCustomProps {
+  totalPages: number;
   currentPage: number;
+  iconPrevious?: ReactNode;
+  iconNext?: ReactNode;
+  classNameIconPrevious?: string;
+  classNameIconNext?: string;
+  classNamePage?: string;
+  classNamePageActive?: string;
 }
 
-export const PaginationCustom = (props: Props) => {
-  const { total, limit, currentPage } = props;
-
-  const totalPages = Math.ceil(total / limit);
+export const PaginationCustom = (props: PaginationCustomProps) => {
+  const {
+    totalPages,
+    currentPage,
+    classNameIconNext,
+    classNameIconPrevious,
+    classNamePage,
+    iconNext,
+    iconPrevious,
+    classNamePageActive,
+  } = props;
 
   const pages = getPages(totalPages, currentPage);
 
@@ -34,22 +46,9 @@ export const PaginationCustom = (props: Props) => {
         <PaginationItem>
           <PaginationPrevious
             href={`?page=${Math.max(currentPage - 1, 1)}`}
-            className={cn(
-              "aspect-square rounded-full",
-              "h-8 w-8",
-              "solid border-[1px]",
-              currentPage <= 1
-                ? "cursor-not-allowed border-neutral-300"
-                : "border-black",
-            )}
+            className={classNameIconPrevious}
           >
-            <ChevronLeftIcon
-              className={cn(
-                currentPage <= 1
-                  ? "cursor-not-allowed text-neutral-300"
-                  : "text-black",
-              )}
-            />
+            {iconPrevious}
           </PaginationPrevious>
         </PaginationItem>
 
@@ -64,10 +63,8 @@ export const PaginationCustom = (props: Props) => {
                 href={`?page=${page}`}
                 isActive={page === currentPage}
                 className={cn(
-                  "aspect-square rounded-full",
-                  "h-8 w-8",
-                  "border-transparent",
-                  page === currentPage ? "bg-primary" : "text-neutral-500",
+                  classNamePage,
+                  page === currentPage ? classNamePageActive : "",
                 )}
               >
                 {page}
@@ -79,16 +76,9 @@ export const PaginationCustom = (props: Props) => {
         <PaginationItem>
           <PaginationNext
             href={`?page=${Math.max(currentPage + 1, 1)}`}
-            className={cn(
-              "aspect-square rounded-full",
-              "h-8 w-8",
-              "solid border-[1px]",
-              currentPage >= totalPages
-                ? "cursor-not-allowed border-neutral-300"
-                : "border-black",
-            )}
+            className={classNameIconNext}
           >
-            <ChevronRightIcon />
+            {iconNext}
           </PaginationNext>
         </PaginationItem>
       </PaginationContent>
