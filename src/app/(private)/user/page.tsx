@@ -1,10 +1,14 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 
 import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
+import { SelectCustom } from "@/components/common/form/select/SelectCustom";
+import { SelectRowsPage } from "@/components/common/form/select/SelectCustom/SelectRowsPage";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
+import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
@@ -73,6 +77,8 @@ export default function User() {
   const searchParams = useSearchParams();
   const currentPage = searchParams.get("page");
 
+  const [selectRows, setSelectRows] = useState<string>("10");
+
   return (
     <>
       <AdminHeader titlePage="User management" />
@@ -86,13 +92,11 @@ export default function User() {
               columns={columns}
               data={data}
               renderFooter={
-                <div>
-                  <PobBrickPagination
-                    currentPage={Number(currentPage)}
-                    limit={10}
-                    total={700}
-                  />
-                </div>
+                <RowsPageAndPagination
+                  currentPage={currentPage as string}
+                  selectRows={selectRows}
+                  setSelectRows={setSelectRows}
+                />
               }
             />
           </div>
