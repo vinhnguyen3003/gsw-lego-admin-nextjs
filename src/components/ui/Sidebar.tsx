@@ -3,7 +3,7 @@
 
 import { Slot } from "@radix-ui/react-slot";
 import { cva, VariantProps } from "class-variance-authority";
-import { PanelLeftIcon } from "lucide-react";
+import { CircleChevronLeft } from "lucide-react";
 import {
   ComponentProps,
   createContext,
@@ -76,6 +76,7 @@ function SidebarProvider({
 }: ComponentProps<"div"> & {
   defaultOpen?: boolean;
   open?: boolean;
+  // eslint-disable-next-line no-unused-vars
   onOpenChange?: (open: boolean) => void;
 }) {
   const { isMobile } = useBreakpoints();
@@ -86,6 +87,7 @@ function SidebarProvider({
   const [_open, _setOpen] = useState(defaultOpen);
   const open = openProp ?? _open;
   const setOpen = useCallback(
+    // eslint-disable-next-line no-unused-vars
     (value: boolean | ((value: boolean) => boolean)) => {
       const openState = typeof value === "function" ? value(open) : value;
       if (setOpenProp) {
@@ -285,7 +287,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <PanelLeftIcon />
+      <CircleChevronLeft />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );

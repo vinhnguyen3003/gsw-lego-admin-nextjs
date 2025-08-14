@@ -11,3 +11,5 @@ export const commaRegex = /\B(?=(\d{3})+(?!\d))/g;
 export const numberRegex = /^[0-9.,]*$/;
 export const usernameRegex = /^[a-zA-Z0-9]+$/;
 export const accountNameRegex = /^[a-zA-Z0-9À-ỹ._\s-@]*$/;
+
+export const alphanumericRegex = /^[a-zA-Z0-9]+$/;
