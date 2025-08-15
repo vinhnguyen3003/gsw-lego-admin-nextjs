@@ -118,4 +118,12 @@
   p {
     @apply text-neutral-black;
   }
+
+  h1 {
+    @apply text-[32px];
+  }
+
+  h2 {
+    @apply text-2xl;
+  }
 }
