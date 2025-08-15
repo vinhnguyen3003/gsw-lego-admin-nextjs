@@ -1,7 +1,12 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
+
 import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
+import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
+import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
@@ -41,42 +46,59 @@ const data = [
   },
 ];
 
+const columns: Column[] = [
+  { title: "Username", value: "username" },
+  {
+    title: "Email",
+    value: "email",
+  },
+  { title: "Total Characters", value: "totalCharacters" },
+  {
+    title: "Order history",
+    value: "orderHistory",
+  },
+  {
+    title: "Action",
+    value: "username",
+    render: (value: string | number) => (
+      <p
+        className="text-base font-semibold underline"
+        onClick={() => console.log(value)}
+      >
+        View profile
+      </p>
+    ),
+  },
+];
+
 export default function User() {
-  const columns: Column[] = [
-    { title: "Username", value: "username" },
-    {
-      title: "Email",
-      value: "email",
-    },
-    { title: "Total Characters", value: "totalCharacters" },
-    {
-      title: "Order history",
-      value: "orderHistory",
-    },
-    {
-      title: "Action",
-      value: "username",
-      render: (value: string | number) => (
-        <p
-          className="text-base font-semibold underline"
-          onClick={() => console.log(value)}
-        >
-          View profile
-        </p>
-      ),
-    },
-  ];
+  const searchParams = useSearchParams();
+  const currentPage = searchParams.get("page");
+
+  const [selectRows, setSelectRows] = useState<string>("10");
 
   return (
     <>
       <AdminHeader titlePage="User management" />
+
       <main>
         <FlexLayout direction="column" gap="gap-8">
-          <div>
+          <FlexLayout gap="gap-6">
             <InputSearch classNameWrapper="max-w-[640px]" />
-          </div>
+            <DateRangePicker />
+          </FlexLayout>
           <div>
-            <PodBrickTable columns={columns} data={data} />
+            <PodBrickTable
+              columns={columns}
+              data={data}
+              renderFooter={
+                <RowsPageAndPagination
+                  currentPage={currentPage as string}
+                  selectRows={selectRows}
+                  setSelectRows={setSelectRows}
+                />
+              }
+            />
           </div>
         </FlexLayout>
       </main>
