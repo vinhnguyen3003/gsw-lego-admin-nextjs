@@ -8,9 +8,6 @@ export const DateRangePicker = () => {
 
   const [toDate, setToDate] = useState<Date | undefined>(undefined);
 
-  console.log(fromDate);
-  console.log(toDate);
-
   return (
     <FlexLayout gap="gap-6">
       <DatePickerCustom value={fromDate as Date} onChange={setFromDate} />

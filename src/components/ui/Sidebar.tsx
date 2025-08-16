@@ -52,6 +52,9 @@ type SidebarContextProps = {
   setOpenMobile: (open: boolean) => void;
   isMobile: boolean;
   toggleSidebar: () => void;
+
+  selectedClass: string;
+  unselectedClass: string;
 };
 
 const SidebarContext = createContext<SidebarContextProps | null>(null);
@@ -72,12 +75,17 @@ function SidebarProvider({
   className,
   style,
   children,
+
+  selectedClass = "bg-primary hover:bg-primary text-white",
+  unselectedClass = "bg-none text-gray-700",
   ...props
 }: ComponentProps<"div"> & {
   defaultOpen?: boolean;
   open?: boolean;
   // eslint-disable-next-line no-unused-vars
   onOpenChange?: (open: boolean) => void;
+  selectedClass?: string;
+  unselectedClass?: string;
 }) {
   const { isMobile } = useBreakpoints();
   const [openMobile, setOpenMobile] = useState(false);
@@ -136,8 +144,22 @@ function SidebarProvider({
       openMobile,
       setOpenMobile,
       toggleSidebar,
+
+      selectedClass,
+      unselectedClass,
     }),
-    [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar],
+    [
+      state,
+      open,
+      setOpen,
+      isMobile,
+      openMobile,
+      setOpenMobile,
+      toggleSidebar,
+
+      selectedClass,
+      unselectedClass,
+    ],
   );
 
   return (

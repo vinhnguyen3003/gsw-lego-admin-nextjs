@@ -1,4 +1,4 @@
-import AppSidebarCustom from "@/components/common/ui/AppSidebarCustom";
+import { PobBrickSideBar } from "@/components/common/ui/SidebarCustom/PodBrickSidebar";
 import { WrapperPage } from "@/components/common/ui/WrapperPage";
 import { SidebarProvider } from "@/components/ui/Sidebar";
 
@@ -9,7 +9,7 @@ export default function PrivateLayout({
 }) {
   return (
     <SidebarProvider defaultOpen={true}>
-      <AppSidebarCustom titleSidebarHeader="Podbricks Admin" />
+      <PobBrickSideBar />
 
       <WrapperPage>{children}</WrapperPage>
     </SidebarProvider>
