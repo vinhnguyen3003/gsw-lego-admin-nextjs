@@ -17,7 +17,7 @@ interface IBanAccountPageViewProps {
 const BanAccountPageView = (props: IBanAccountPageViewProps) => {
   const { form } = props;
   const { control } = form;
-  const [isChecked, setIsChecked] = useState(false);
+  const [isChecked, setIsChecked] = useState<boolean>(false);
 
   const handleSetIsChecked = () => {
     setIsChecked(!isChecked);
