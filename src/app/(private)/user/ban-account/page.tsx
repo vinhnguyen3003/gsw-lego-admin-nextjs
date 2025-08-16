@@ -11,11 +11,13 @@ const BanAccount = () => {
   const { handleSubmit } = form;
 
   return (
-    <Form {...form}>
-      <form onSubmit={handleSubmit(onSubmit)} className="w-[600px]">
-        <BanAccountPageView form={form} />
-      </form>
-    </Form>
+    <main>
+      <Form {...form}>
+        <form onSubmit={handleSubmit(onSubmit)} className="w-[600px]">
+          <BanAccountPageView form={form} />
+        </form>
+      </Form>
+    </main>
   );
 };
 
