@@ -1,9 +1,8 @@
 import { Fragment, ReactNode } from "react";
 
 import { SidebarContent, SidebarSeparator } from "@/components/ui/Sidebar";
-import { sidebarList } from "@/constants/sidebar";
 
-import { SidebarGroupCustom } from "./SidebarGroupCustom";
+import { PobBrickSidebarGroup } from "./SidebarGroupCustom/PobBrickSidebarGroup";
 
 export interface SidebarProps {
   title: string;
@@ -12,12 +11,18 @@ export interface SidebarProps {
   children?: SidebarProps[];
 }
 
-const SidebarContentCustom = () => {
+interface SidebarContentProps {
+  sidebarList: SidebarProps[];
+  sidebarContentClassName?: string;
+}
+
+const SidebarContentCustom = (props: SidebarContentProps) => {
+  const { sidebarList, sidebarContentClassName } = props;
   return (
-    <SidebarContent>
+    <SidebarContent className={sidebarContentClassName}>
       {sidebarList.map((sidebar: SidebarProps, index: number) => (
         <Fragment key={sidebar.alias}>
-          <SidebarGroupCustom
+          <PobBrickSidebarGroup
             menuList={sidebar.children || []}
             groupLabel={sidebar.title}
           />
