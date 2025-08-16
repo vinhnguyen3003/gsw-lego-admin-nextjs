@@ -2,15 +2,10 @@
 
 import { ReactNode } from "react";
 
-import {
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-} from "@/components/ui/Sidebar";
+import { SidebarGroup, SidebarGroupLabel } from "@/components/ui/Sidebar";
 
 import { SidebarProps } from "..";
-import { renderMenu } from "../SidebarMenuItem";
+import { SidebarGroupContentCustom } from "../SidebarGroupContentCustom";
 
 interface SidebarGroupCustomProps {
   SidebarGroupClassName?: string;
@@ -41,11 +36,11 @@ export const SidebarGroupCustom = (props: SidebarGroupCustomProps) => {
 
       {renderSidebarGroupLabelCustom}
 
-      <SidebarGroupContent className={groupContentClassName}>
-        <SidebarMenu className={sidebarMenuClassname}>
-          {renderMenu(menuList)}
-        </SidebarMenu>
-      </SidebarGroupContent>
+      <SidebarGroupContentCustom
+        menuList={menuList}
+        groupContentClassName={groupContentClassName}
+        sidebarMenuClassname={sidebarMenuClassname}
+      />
     </SidebarGroup>
   );
 };

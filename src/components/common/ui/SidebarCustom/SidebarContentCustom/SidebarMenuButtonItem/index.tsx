@@ -31,12 +31,12 @@ export const SidebarMenuButtonItem = (props: Props) => {
       sidebarMenuButtonClassName={cn(
         "transition-all duration-300 hover:scale-[1.02]",
         "h-full px-3 py-4",
-        isSelectedItem ? selectedClass : unselectedClass,
+        isSelectedItem ? selectedClass?.bgColor : unselectedClass?.bgColor,
       )}
       onClick={onClick}
       renderMenuButton={
         <Link
-          href={hasChildren ? "" : `/${item.alias}`}
+          href={hasChildren ? "#" : `/${item.alias}`}
           className="cursor-pointer"
         >
           <RenderMenuContent

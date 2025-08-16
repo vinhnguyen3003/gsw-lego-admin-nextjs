@@ -42,6 +42,11 @@ const SIDEBAR_WIDTH_MOBILE = "18rem";
 const SIDEBAR_WIDTH_ICON = "3rem";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
 
+interface SelectedClassProps {
+  bgColor: string;
+  textColor: string;
+}
+
 type SidebarContextProps = {
   state: "expanded" | "collapsed";
   open: boolean;
@@ -53,8 +58,8 @@ type SidebarContextProps = {
   isMobile: boolean;
   toggleSidebar: () => void;
 
-  selectedClass: string;
-  unselectedClass: string;
+  selectedClass: SelectedClassProps | undefined;
+  unselectedClass: SelectedClassProps | undefined;
 };
 
 const SidebarContext = createContext<SidebarContextProps | null>(null);
@@ -76,16 +81,16 @@ function SidebarProvider({
   style,
   children,
 
-  selectedClass = "bg-primary hover:bg-primary text-white",
-  unselectedClass = "bg-none text-gray-700",
+  selectedClass,
+  unselectedClass,
   ...props
 }: ComponentProps<"div"> & {
   defaultOpen?: boolean;
   open?: boolean;
   // eslint-disable-next-line no-unused-vars
   onOpenChange?: (open: boolean) => void;
-  selectedClass?: string;
-  unselectedClass?: string;
+  selectedClass?: SelectedClassProps | undefined;
+  unselectedClass?: SelectedClassProps | undefined;
 }) {
   const { isMobile } = useBreakpoints();
   const [openMobile, setOpenMobile] = useState(false);

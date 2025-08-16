@@ -1,10 +1,12 @@
 "use client";
 
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
-import { WrapperPage } from "@/components/common/ui/WrapperPage";
-import { SidebarContent, SidebarProvider } from "@/components/ui/Sidebar";
+import { SidebarGroupCustom } from "@/components/common/ui/SidebarCustom/SidebarContentCustom/SidebarGroupCustom";
+import { SidebarProvider } from "@/components/ui/Sidebar";
+import { cn } from "@/utils";
 
 import { AdminHeader } from "../../components/AdminHeader";
+import { profileSidebarList } from "./contants/sidebar";
 
 export default function UserLayout({
   children,
@@ -14,15 +16,31 @@ export default function UserLayout({
   return (
     <>
       <AdminHeader titlePage="User detail" />
-      <SidebarProvider defaultOpen={true}>
-        <FlexLayout gap="gap-40">
-          <SidebarContent className="max-h-96 bg-red-600">
-            profile sidebar
-          </SidebarContent>
+      <SidebarProvider
+        defaultOpen={true}
+        selectedClass={{
+          bgColor:
+            "bg-neutral-black hover:bg-neutral-black text-base font-semibold",
+          textColor: "text-white",
+        }}
+        unselectedClass={{
+          bgColor: "bg-none",
+          textColor: "text-neutral-700 text-base font-medium",
+        }}
+      >
+        <FlexLayout gap="gap-6" className="w-full">
+          <SidebarGroupCustom
+            menuList={profileSidebarList}
+            groupContentClassName="flex flex-col gap-4"
+            sidebarMenuClassname="w-[240px]"
+            SidebarGroupClassName={cn(
+              "max-h-max max-w-72",
+              "rounded-lg border-[1px] border-solid border-neutral-100",
+              "bg-white px-4 py-6",
+            )}
+          />
 
-          <WrapperPage className="p-0">
-            <main>{children}</main>
-          </WrapperPage>
+          <main className="flex w-full justify-center">{children}</main>
         </FlexLayout>
       </SidebarProvider>
     </>

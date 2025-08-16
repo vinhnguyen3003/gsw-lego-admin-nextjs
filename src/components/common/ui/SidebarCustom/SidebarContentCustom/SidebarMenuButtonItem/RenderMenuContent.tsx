@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 
+import { useSidebar } from "@/components/ui/Sidebar";
 import { cn } from "@/utils";
 
 import { SidebarProps } from "..";
@@ -18,7 +19,11 @@ interface Props {
 export const RenderMenuContent = (props: Props) => {
   const { item, isOpen, isSelectedItem } = props;
 
-  const textColor = isSelectedItem ? "text-black" : "text-neutral-500";
+  const { selectedClass, unselectedClass } = useSidebar();
+
+  const textColor = isSelectedItem
+    ? selectedClass?.textColor
+    : unselectedClass?.textColor;
 
   if (!item.icon) return <LabelSidebar label={item.title} />;
 
