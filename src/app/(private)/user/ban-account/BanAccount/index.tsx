@@ -3,6 +3,8 @@ import React, { useState } from "react";
 import { UseFormReturn } from "react-hook-form";
 
 import { ButtonCustom } from "@/components/common/form/button";
+import { CheckboxCustom } from "@/components/common/form/checkbox/CheckboxCustom";
+import { CheckboxWithText } from "@/components/common/form/checkbox/CheckboxCustom/CheckboxWithText";
 import { FormInputText } from "@/components/common/form/input/FormInput";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormFieldGroup } from "@/components/common/ui/FormFieldGroup";
@@ -51,6 +53,15 @@ const BanAccountPageView = (props: IBanAccountPageViewProps) => {
                 />
               </FlexLayout>
             }
+          />
+
+          <CheckboxCustom />
+
+          <CheckboxWithText
+            id="kakak"
+            name="ok-kakak"
+            label="I want to ban this account"
+            description="kakakakkak hehehehh e"
           />
 
           <div className="flex items-center gap-4">
