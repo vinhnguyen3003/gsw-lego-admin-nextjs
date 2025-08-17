@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable no-unused-vars */
 import { getCookie } from "cookies-next/server";
 import { NextRequest, NextResponse } from "next/server";
 

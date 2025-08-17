@@ -12,6 +12,7 @@ const DayInput = ({
   disabled,
 }: {
   value: string;
+  // eslint-disable-next-line no-unused-vars
   onChange: (value: string) => void;
   disabled?: boolean;
 }) => {

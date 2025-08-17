@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useContext, useState } from "react";
 
 import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
@@ -9,6 +9,7 @@ import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
+import { AppContext } from "@/contexts/app/app.context";
 
 import { AdminHeader } from "../components/AdminHeader";
 
@@ -76,6 +77,10 @@ export default function User() {
   const currentPage = searchParams.get("page");
 
   const [selectRows, setSelectRows] = useState<string>("10");
+
+  const { state } = useContext(AppContext);
+
+  console.log(state);
 
   return (
     <>
