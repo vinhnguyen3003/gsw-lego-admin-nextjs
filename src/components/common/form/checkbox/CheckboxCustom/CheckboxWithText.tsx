@@ -6,7 +6,7 @@ import { cn } from "@/utils";
 
 import { CheckboxCustom } from ".";
 
-interface Props {
+export interface CheckboxWithTextProps {
   id: string;
   name: string;
   label: string;
@@ -17,7 +17,7 @@ interface Props {
   checkBoxProps?: CheckboxProps;
 }
 
-export const CheckboxWithText = (props: Props) => {
+export const CheckboxWithText = (props: CheckboxWithTextProps) => {
   const {
     id,
     name,
@@ -40,7 +40,9 @@ export const CheckboxWithText = (props: Props) => {
         <Label htmlFor={id} className={cn(classNameLabel)}>
           {label}
         </Label>
-        <p className={cn(classNameDescription)}>{description}</p>
+        {description && (
+          <p className={cn(classNameDescription)}>{description}</p>
+        )}
       </div>
     </FlexLayout>
   );

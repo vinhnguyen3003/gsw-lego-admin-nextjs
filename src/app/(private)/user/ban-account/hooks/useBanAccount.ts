@@ -1,26 +1,30 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
-import { BanAcccountFormSchema } from "../validationSchema";
+import { banAccountFormSchema } from "../validationSchema";
 
-export interface IBanAccountProps {
+export interface BanAccountFormDTO {
   username: string;
   email: string;
+  isBanAccount: boolean;
 }
 
-const defaultValues: IBanAccountProps = {
+const defaultValues: BanAccountFormDTO = {
   username: "",
   email: "",
+  isBanAccount: false,
 };
 
 export const useBanAccount = () => {
-  const form = useForm<IBanAccountProps>({
-    resolver: zodResolver(BanAcccountFormSchema),
+  const form = useForm<BanAccountFormDTO>({
+    resolver: zodResolver(banAccountFormSchema),
     mode: "onChange",
     defaultValues,
   });
-  const onSubmit = (data: IBanAccountProps) => {
+
+  const onSubmit = (data: BanAccountFormDTO) => {
     console.log(data);
   };
+
   return { form, onSubmit };
 };

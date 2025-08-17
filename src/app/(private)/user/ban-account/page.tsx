@@ -1,24 +1,72 @@
 "use client";
 import React from "react";
 
+import { ButtonCustom } from "@/components/common/form/button";
+import { FormCheckbox } from "@/components/common/form/checkbox/FormCheckbox";
+import { FormInputText } from "@/components/common/form/input/FormInput";
+import { FlexLayout } from "@/components/common/ui/FlexLayout";
+import { FormGroup } from "@/components/common/ui/FormGroup";
 import { Form } from "@/components/ui/Form";
+import { cn } from "@/utils";
 
-import BanAccountPageView from "./BanAccount";
 import { useBanAccount } from "./hooks/useBanAccount";
 
-const BanAccount = () => {
+const BanAccountPage = () => {
   const { form, onSubmit } = useBanAccount();
-  const { handleSubmit } = form;
+  const { handleSubmit, control, watch } = form;
+
+  const isBanAccount = watch("isBanAccount");
 
   return (
     <main>
       <Form {...form}>
-        <form onSubmit={handleSubmit(onSubmit)} className="w-[600px]">
-          <BanAccountPageView form={form} />
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <FormGroup
+            title="Ban Account"
+            description="Please confirm that you want to lock the account. The user will not be able to access the system until you unlock it."
+            renderFormFieldGroup={
+              <FlexLayout direction="column" gap="gap-6">
+                <FormInputText
+                  name="username"
+                  label="Username"
+                  control={control}
+                  inputProps={{ placeholder: "Type here...." }}
+                />
+                <FormInputText
+                  name="email"
+                  label="Email"
+                  control={control}
+                  inputProps={{ placeholder: "Type here...." }}
+                />
+
+                <FormCheckbox
+                  name="isBanAccount"
+                  control={control}
+                  checkboxLabel="I want to ban this account"
+                />
+              </FlexLayout>
+            }
+            renderButtonForm={
+              <ButtonCustom
+                className={cn(
+                  isBanAccount ? "bg-neutral-300 hover:bg-neutral-300" : "",
+                )}
+              >
+                <p
+                  className={cn(
+                    "text-base font-semibold",
+                    isBanAccount ? "text-neutral-500" : "text-black",
+                  )}
+                >
+                  Ban account
+                </p>
+              </ButtonCustom>
+            }
+          />
         </form>
       </Form>
     </main>
   );
 };
 
-export default BanAccount;
+export default BanAccountPage;
