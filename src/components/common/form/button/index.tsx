@@ -12,6 +12,8 @@ export interface Props
   width?: string;
   bgColor?: string;
   transition?: string;
+  prefixIcon?: ReactNode;
+  suffixIcon?: ReactNode;
 }
 
 export const ButtonCustom = (props: Props) => {
@@ -21,6 +23,8 @@ export const ButtonCustom = (props: Props) => {
     height = "h-[44px]",
     width = "w-full",
     bgColor,
+    prefixIcon,
+    suffixIcon,
     transition = "transition-all duration-300 hover:scale-[1.02]",
     ...rest
   } = props;
@@ -28,6 +32,7 @@ export const ButtonCustom = (props: Props) => {
     <Button
       className={cn(
         "w-full cursor-pointer p-3",
+        "flex items-center",
         className,
         height,
         width,
@@ -36,7 +41,9 @@ export const ButtonCustom = (props: Props) => {
       )}
       {...rest}
     >
+      {prefixIcon}
       {children}
+      {suffixIcon}
     </Button>
   );
 };

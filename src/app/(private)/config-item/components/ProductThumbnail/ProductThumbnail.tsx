@@ -1,12 +1,26 @@
 import { Trash2 } from "lucide-react";
+import Image from "next/image";
 import React, { useState } from "react";
 
+import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
 import EditNote from "./EditNoteIcon";
 
-const ItemCard = () => {
+interface ProductThumbnailProps {
+  imageUrl?: string;
+  imageAlt?: string;
+  title: string;
+  description?: string;
+}
+
+const ProductThumbnail = ({
+  imageUrl,
+  imageAlt,
+  title,
+  description,
+}: ProductThumbnailProps) => {
   const [selected, setSelected] = useState(false);
   const handleSetSelected = () => {
     setSelected(!selected);
@@ -26,12 +40,16 @@ const ItemCard = () => {
           </Button>
         </div>
       )}
-      <div className="flex flex-col gap-4">
+      <FlexLayout direction="column" gap="gap-4">
+        {/* <Image src={imageUrl as string} alt={imageAlt as string} /> */}
         <div className="bg-neutral-white h-[200px] rounded-xl">ảnh item</div>
-        <p>Axe</p>
-      </div>
+        <FlexLayout direction="column">
+          <h3>{title}</h3>
+          {/* <h4>{description}</h4> */}
+        </FlexLayout>
+      </FlexLayout>
     </Card>
   );
 };
 
-export default ItemCard;
+export default ProductThumbnail;
