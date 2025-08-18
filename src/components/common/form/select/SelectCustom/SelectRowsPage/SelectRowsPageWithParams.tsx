@@ -3,16 +3,18 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
 
-import { SelectCustomProps } from "..";
+import { OptionType } from "@/types/select";
+
 import { SelectRowsPage } from ".";
 
-interface Props extends SelectCustomProps {
-  classNameWrapper?: string;
-}
+const optionList: OptionType[] = [
+  { value: "10", label: "10" },
+  { value: "20", label: "20" },
+  { value: "50", label: "50" },
+  { value: "100", label: "100" },
+];
 
-export const SelectRowsPageWithParams = (props: Props) => {
-  const { classNameWrapper, options, ...rest } = props;
-
+export const SelectRowsPageWithParams = () => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -34,12 +36,11 @@ export const SelectRowsPageWithParams = (props: Props) => {
 
   return (
     <SelectRowsPage
-      classNameWrapper={classNameWrapper}
+      classNameWrapper="max-w-[162px]"
       onValueChange={(value) => {
         updateQuery(value);
       }}
-      options={options}
-      {...rest}
+      options={optionList}
       value={searchParamsValue}
     />
   );

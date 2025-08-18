@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useState } from "react";
+import { useContext } from "react";
 
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
@@ -93,8 +93,6 @@ const columns: Column[] = [
 ];
 
 export default function User() {
-  const [selectRows, setSelectRows] = useState<string>("10");
-
   const { state } = useContext(AppContext);
 
   console.log(state);
@@ -113,12 +111,7 @@ export default function User() {
             <PodBrickTable
               columns={columns}
               data={data}
-              renderFooter={
-                <RowsPageAndPagination
-                  selectRows={selectRows}
-                  setSelectRows={setSelectRows}
-                />
-              }
+              renderFooter={<RowsPageAndPagination />}
             />
           </div>
         </FlexLayout>
