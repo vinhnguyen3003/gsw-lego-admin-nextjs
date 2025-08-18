@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ReactNode } from "react";
 
 import {
@@ -9,21 +10,19 @@ import {
 import { cn } from "@/utils";
 
 import { TableCustom } from ".";
+import { getValueByPath } from "./helpers";
 
-export interface Column {
+export interface Column<T = any> {
   title: string;
   value: string;
+  className?: string;
+  cellClassName?: string;
   // eslint-disable-next-line no-unused-vars
-  render?: (value: number | string) => ReactNode;
+  render?: (value: any, row: T) => ReactNode;
 }
 
 export interface TableCustomProps<T> {
-  columns: (Column & {
-    // eslint-disable-next-line no-unused-vars, @typescript-eslint/no-explicit-any
-    render?: (value: any, row: T) => ReactNode;
-    className?: string;
-    cellClassName?: string;
-  })[];
+  columns: Column<T>[];
   data: T[];
   renderFooter?: ReactNode;
   classNameHead?: string;
@@ -31,7 +30,6 @@ export interface TableCustomProps<T> {
   classNameFooter?: string;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const DataTable = <T extends Record<string, any>>(
   props: TableCustomProps<T>,
 ) => {
@@ -62,16 +60,18 @@ export const DataTable = <T extends Record<string, any>>(
         <>
           {data.map((row, rowIndex) => (
             <TableRow key={`${row.id}_${rowIndex}`} className={classNameBody}>
-              {columns.map((col, index) => (
-                <TableCell
-                  key={`${col.value}_${index}`}
-                  className={cn(col.cellClassName, "p-6 text-center")}
-                >
-                  {col.render
-                    ? col.render(row[col.value], row)
-                    : row[col.value]}
-                </TableCell>
-              ))}
+              {columns.map((col, index) => {
+                const value = getValueByPath(row, col.value);
+
+                return (
+                  <TableCell
+                    key={`${col.value}_${index}`}
+                    className={cn(col.cellClassName, "p-6 text-center")}
+                  >
+                    {col.render ? col.render(value, row) : value}
+                  </TableCell>
+                );
+              })}
             </TableRow>
           ))}
         </>

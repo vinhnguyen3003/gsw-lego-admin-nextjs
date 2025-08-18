@@ -20,6 +20,7 @@ const data = [
     totalCharacters: "6",
     orderHistory: "6",
     action: "Action",
+    leader: { username: "binh", code: "1001203123" },
   },
 
   {
@@ -28,6 +29,7 @@ const data = [
     totalCharacters: "6",
     orderHistory: "6",
     action: "Action",
+    leader: { username: "khoa", code: "123123" },
   },
 
   {
@@ -36,6 +38,7 @@ const data = [
     totalCharacters: "6",
     orderHistory: "6",
     action: "Action",
+    leader: { username: "tiet", code: "02302" },
   },
 
   {
@@ -44,6 +47,7 @@ const data = [
     totalCharacters: "6",
     orderHistory: "6",
     action: "Action",
+    leader: { username: "hau", code: "2323" },
   },
 ];
 
@@ -61,7 +65,7 @@ const columns: Column[] = [
   {
     title: "Action",
     value: "username",
-    render: (value: string | number) => (
+    render: (value: string) => (
       <p
         className="text-base font-semibold underline"
         onClick={() => console.log(value)}
@@ -69,6 +73,23 @@ const columns: Column[] = [
         View profile
       </p>
     ),
+  },
+  {
+    title: "Action",
+    value: "",
+    render: (_, row) => (
+      <button
+        className="rounded bg-blue-500 px-3 py-1 text-white"
+        onClick={() => console.log("Edit row:", row)}
+      >
+        Edit
+      </button>
+    ),
+  },
+  {
+    title: "leader",
+    value: "leader",
+    render: (value) => <p>{value.username}</p>,
   },
 ];
 
