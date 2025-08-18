@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import { FORM_DD_MM_YYYY } from "@/constants/date";
+import { urlQueryParams } from "@/helpers/urlSearchParams";
 
 import { DatePickerCustom } from "../../form/date-picker/DatePickerCustom";
 import { FlexLayout } from "../FlexLayout";
@@ -45,16 +46,9 @@ export const DateRangePicker = () => {
 
   const updateQuery = useCallback(
     (key: string, value: string) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (value) {
-        params.set(key, value);
-      } else {
-        params.delete(key);
-      }
-
-      router.push(pathname + "?" + params.toString(), { scroll: false });
+      router.push(urlQueryParams(searchParams, pathname, key, value));
     },
-    [router, pathname, searchParams],
+    [router, searchParams, pathname],
   );
 
   const handleOnChangeFromDate = (date: Date | undefined) => {
