@@ -1,6 +1,6 @@
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 
-import { SelectCustom, SelectCustomProps } from ".";
+import { SelectCustom, SelectCustomProps } from "..";
 
 interface Props extends SelectCustomProps {
   classNameWrapper?: string;

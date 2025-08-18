@@ -2,7 +2,7 @@ import { Dispatch, SetStateAction } from "react";
 
 import { OptionType } from "@/types/select";
 
-import { SelectRowsPage } from "../../form/select/SelectCustom/SelectRowsPage";
+import { SelectRowsPageWithParams } from "../../form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
 import { FlexLayout } from "../FlexLayout";
 import { PobBrickPagination } from "../PaginationCustom/PodBrickPagination";
 
@@ -23,7 +23,7 @@ export const RowsPageAndPagination = (props: Props) => {
   const { currentPage, selectRows, setSelectRows } = props;
   return (
     <div className="grid grid-cols-3 px-6 py-10">
-      <SelectRowsPage
+      <SelectRowsPageWithParams
         classNameWrapper="max-w-[162px]"
         value={selectRows}
         onChange={setSelectRows}
