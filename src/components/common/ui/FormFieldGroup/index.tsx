@@ -23,11 +23,9 @@ export const FormFieldGroup = (props: Props) => {
     textStyle = "text-base font-semibold",
   } = props;
   return (
-    <section>
-      <FlexLayout direction="column" className={cn(classNameWrapper, gap)}>
-        <p className={cn(textStyle, classNameTitle)}>{title}</p>
-        {renderFields}
-      </FlexLayout>
-    </section>
+    <FlexLayout direction="column" className={cn(classNameWrapper, gap)}>
+      <p className={cn(textStyle, classNameTitle)}>{title}</p>
+      {renderFields}
+    </FlexLayout>
   );
 };

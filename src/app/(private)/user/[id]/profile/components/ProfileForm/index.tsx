@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { UseFormReturn } from "react-hook-form";
 
 import { FormInputText } from "@/components/common/form/input/FormInput";
+import { FormDateOfBirthCustom } from "@/components/common/form/input/FormInput/FormDateOfBirth";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormFieldGroup } from "@/components/common/ui/FormFieldGroup";
 import { FormGroup } from "@/components/common/ui/FormGroup";
@@ -49,32 +50,13 @@ export const ProfileForm = (props: Props) => {
                   />
                 </div>
 
-                {/* <div className="grid grid-cols-3 gap-4">
-                  <FormInputText
-                    control={control}
-                    name=""
-                    label="Birthday"
-                    inputProps={{
-                      placeholder: "Type here....",
-                    }}
-                  />
-                  <FormInputText
-                    control={control}
-                    name="username"
-                    label="Username"
-                    inputProps={{
-                      placeholder: "Type here....",
-                    }}
-                  />
-                  <FormInputText
-                    control={control}
-                    name="username"
-                    label="Username"
-                    inputProps={{
-                      placeholder: "Type here....",
-                    }}
-                  />
-                </div> */}
+                <FormDateOfBirthCustom
+                  control={control}
+                  name="dateOfBirth"
+                  labelBirthday="Birthday"
+                  labelMonth="Month"
+                  labelYear="Year"
+                />
               </FlexLayout>
             }
           />
@@ -88,7 +70,7 @@ export const ProfileForm = (props: Props) => {
                   label="Username"
                   inputProps={{
                     placeholder: "Type here....",
-                    disabled: true,
+                    // disabled: true,
                   }}
                 />
                 <FormInputText
@@ -97,7 +79,7 @@ export const ProfileForm = (props: Props) => {
                   label="Email"
                   inputProps={{
                     placeholder: "Type here....",
-                    disabled: true,
+                    // disabled: true,
                   }}
                 />
               </FlexLayout>
