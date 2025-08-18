@@ -16,6 +16,7 @@ interface FormDateOfBirthProps {
   labelBirthday?: string;
   labelMonth?: string;
   labelYear?: string;
+  disabled?: boolean;
 }
 
 export const FormDateOfBirthCustom = (props: FormDateOfBirthProps) => {
@@ -26,6 +27,7 @@ export const FormDateOfBirthCustom = (props: FormDateOfBirthProps) => {
     labelGroup,
     labelMonth = "",
     labelYear = "",
+    disabled,
   } = props;
 
   return (
@@ -47,6 +49,7 @@ export const FormDateOfBirthCustom = (props: FormDateOfBirthProps) => {
                       <InputText
                         placeholder="DD"
                         className={cn("w-full")}
+                        disabled={disabled}
                         {...field}
                       />
                     </FormControl>
@@ -69,6 +72,7 @@ export const FormDateOfBirthCustom = (props: FormDateOfBirthProps) => {
                       <InputText
                         placeholder="MM"
                         className={cn("w-full")}
+                        disabled={disabled}
                         {...field}
                       />
                     </FormControl>
@@ -91,6 +95,7 @@ export const FormDateOfBirthCustom = (props: FormDateOfBirthProps) => {
                       <InputText
                         placeholder="YYYY"
                         className={cn("w-full")}
+                        disabled={disabled}
                         {...field}
                       />
                     </FormControl>

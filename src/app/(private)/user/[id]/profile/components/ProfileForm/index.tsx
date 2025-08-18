@@ -56,6 +56,7 @@ export const ProfileForm = (props: Props) => {
                   labelBirthday="Birthday"
                   labelMonth="Month"
                   labelYear="Year"
+                  disabled={disabled}
                 />
               </FlexLayout>
             }
@@ -70,7 +71,7 @@ export const ProfileForm = (props: Props) => {
                   label="Username"
                   inputProps={{
                     placeholder: "Type here....",
-                    // disabled: true,
+                    disabled: true,
                   }}
                 />
                 <FormInputText
@@ -79,7 +80,7 @@ export const ProfileForm = (props: Props) => {
                   label="Email"
                   inputProps={{
                     placeholder: "Type here....",
-                    // disabled: true,
+                    disabled: true,
                   }}
                 />
               </FlexLayout>
