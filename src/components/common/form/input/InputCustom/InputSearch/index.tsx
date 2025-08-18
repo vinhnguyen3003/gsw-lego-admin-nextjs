@@ -1,12 +1,12 @@
 import { SearchIcon } from "lucide-react";
 
-import { InputCustom, InputCustomProps } from ".";
+import { InputCustom, InputCustomProps } from "..";
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface Props extends InputCustomProps {}
 
 export const InputSearch = (props: Props) => {
-  const { classNameWrapper, ...rest } = props;
+  const { classNameWrapper = "max-w-[640px]", ...rest } = props;
 
   return (
     <InputCustom
