@@ -7,7 +7,7 @@ import {
   Settings,
 } from "lucide-react";
 
-import { SidebarProps } from "@/components/common/ui/AppSidebarCustom/SidebarContentCustom";
+import { SidebarProps } from "@/components/common/ui/SidebarCustom/SidebarContentCustom";
 
 const overviewSidebarList: SidebarProps[] = [
   {

@@ -11,16 +11,14 @@ export default function ProfileDetail() {
   const { handleSubmit } = form;
 
   return (
-    <main>
-      <Form {...form}>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <ProfileForm
-            form={form}
-            disabled
-            renderButtonForm={<SubmitButton title="Edit" />}
-          />
-        </form>
-      </Form>
-    </main>
+    <Form {...form}>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <ProfileForm
+          form={form}
+          disabled
+          renderButtonForm={<SubmitButton title="Edit" />}
+        />
+      </form>
+    </Form>
   );
 }
