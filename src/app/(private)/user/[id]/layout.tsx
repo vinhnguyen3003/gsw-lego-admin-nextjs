@@ -1,5 +1,7 @@
 "use client";
 
+import { useParams } from "next/navigation";
+
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { SidebarGroupCustom } from "@/components/common/ui/SidebarCustom/SidebarContentCustom/SidebarGroupCustom";
 import { SidebarProvider } from "@/components/ui/Sidebar";
@@ -13,6 +15,9 @@ export default function UserLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const { id } = useParams();
+  const getProfileSidebarList = id ? profileSidebarList(String(id)) : [];
+
   return (
     <>
       <AdminHeader titlePage="User detail" />
@@ -30,7 +35,7 @@ export default function UserLayout({
       >
         <FlexLayout gap="gap-6" className="w-full">
           <SidebarGroupCustom
-            menuList={profileSidebarList}
+            menuList={getProfileSidebarList}
             groupContentClassName="flex flex-col gap-4"
             sidebarMenuClassname="w-[240px]"
             SidebarGroupClassName={cn(
