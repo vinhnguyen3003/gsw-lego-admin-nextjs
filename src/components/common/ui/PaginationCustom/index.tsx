@@ -1,6 +1,7 @@
 "use client";
 
-import { ReactNode } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { ReactNode, useCallback } from "react";
 
 import {
   Pagination,
@@ -38,14 +39,31 @@ export const PaginationCustom = (props: PaginationCustomProps) => {
     classNamePageActive,
   } = props;
 
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
   const pages = getPages(totalPages, currentPage);
+
+  const updateQuery = useCallback(
+    (value: string) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (value) {
+        params.set("offset", value);
+      } else {
+        params.delete("offset");
+      }
+
+      return pathname + "?" + params.toString();
+    },
+    [pathname, searchParams],
+  );
 
   return (
     <Pagination>
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
-            href={`?page=${Math.max(currentPage - 1, 1)}`}
+            href={updateQuery(Math.max(currentPage - 1, 1).toString())}
             className={classNameIconPrevious}
           >
             {iconPrevious}
@@ -60,7 +78,7 @@ export const PaginationCustom = (props: PaginationCustomProps) => {
           ) : (
             <PaginationItem key={page}>
               <PaginationLink
-                href={`?page=${page}`}
+                href={updateQuery(page.toString())}
                 isActive={page === currentPage}
                 className={cn(
                   classNamePage,
@@ -75,7 +93,7 @@ export const PaginationCustom = (props: PaginationCustomProps) => {
 
         <PaginationItem>
           <PaginationNext
-            href={`?page=${Math.max(currentPage + 1, 1)}`}
+            href={updateQuery(Math.max(currentPage - 1, 1).toString())}
             className={classNameIconNext}
           >
             {iconNext}

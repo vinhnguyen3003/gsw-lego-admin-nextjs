@@ -1,1 +1,1 @@
-export const DD_MM_YYYY = "dd/MM/yyyy";
+export const FORM_DD_MM_YYYY = "dd-MM-yyyy";
