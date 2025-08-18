@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useContext, useState } from "react";
 
 import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
+import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
@@ -110,7 +111,7 @@ export default function User() {
       <main>
         <FlexLayout direction="column" gap="gap-8">
           <FlexLayout gap="gap-6">
-            <InputSearch classNameWrapper="max-w-[640px]" />
+            <InputSearchWithParams />
             <DateRangePicker />
           </FlexLayout>
           <div>
