@@ -3,7 +3,6 @@
 import { useSearchParams } from "next/navigation";
 import { useContext, useState } from "react";
 
-import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
