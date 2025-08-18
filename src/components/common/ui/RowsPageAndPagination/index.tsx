@@ -9,7 +9,6 @@ import { PobBrickPagination } from "../PaginationCustom/PodBrickPagination";
 interface Props {
   selectRows: string;
   setSelectRows: Dispatch<SetStateAction<string>>;
-  currentPage: string;
 }
 
 const optionList: OptionType[] = [
@@ -20,7 +19,7 @@ const optionList: OptionType[] = [
 ];
 
 export const RowsPageAndPagination = (props: Props) => {
-  const { currentPage, selectRows, setSelectRows } = props;
+  const { selectRows, setSelectRows } = props;
   return (
     <div className="grid grid-cols-3 px-6 py-10">
       <SelectRowsPageWithParams
@@ -30,11 +29,7 @@ export const RowsPageAndPagination = (props: Props) => {
         options={optionList}
       />
       <FlexLayout justifyContent="center" alignItems="center">
-        <PobBrickPagination
-          currentPage={Number(currentPage)}
-          limit={10}
-          total={700}
-        />
+        <PobBrickPagination total={700} />
       </FlexLayout>
       <div />
     </div>

@@ -1,7 +1,7 @@
 "use client";
 import { format, parse } from "date-fns";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { FORM_DD_MM_YYYY } from "@/constants/date";
 
@@ -33,6 +33,16 @@ export const DateRangePicker = () => {
 
   const [toDate, setToDate] = useState<Date | undefined>(convertToDateParams);
 
+  useEffect(() => {
+    if (!fromDateParams) {
+      setFromDate(undefined);
+    }
+
+    if (!toDateParams) {
+      setToDate(undefined);
+    }
+  }, [toDateParams, fromDateParams]);
+
   const updateQuery = useCallback(
     (key: string, value: string) => {
       const params = new URLSearchParams(searchParams.toString());
@@ -59,14 +69,12 @@ export const DateRangePicker = () => {
 
   return (
     <FlexLayout gap="gap-6">
-      <DatePickerCustom
-        value={fromDate as Date}
-        onChange={handleOnChangeFromDate}
-      />
+      <DatePickerCustom value={fromDate} onChange={handleOnChangeFromDate} />
 
       <DatePickerCustom
-        value={toDate as Date}
+        value={toDate}
         onChange={handleOnChangeToDate}
+        placeholder="To Date"
       />
     </FlexLayout>
   );

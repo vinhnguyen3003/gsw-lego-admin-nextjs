@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 
 import { SelectCustomProps } from "..";
 import { SelectRowsPage } from ".";
@@ -16,11 +16,7 @@ export const SelectRowsPageWithParams = (props: Props) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const searchParamsValue = searchParams.get("rows");
-
-  const [selectedRow, setSelectedRow] = useState<string>(
-    searchParamsValue || "10",
-  );
+  const searchParamsValue = searchParams.get("rows") || "10";
 
   const updateQuery = useCallback(
     (value: string) => {
@@ -40,12 +36,11 @@ export const SelectRowsPageWithParams = (props: Props) => {
     <SelectRowsPage
       classNameWrapper={classNameWrapper}
       onValueChange={(value) => {
-        setSelectedRow(value);
         updateQuery(value);
       }}
       options={options}
       {...rest}
-      value={selectedRow}
+      value={searchParamsValue}
     />
   );
 };

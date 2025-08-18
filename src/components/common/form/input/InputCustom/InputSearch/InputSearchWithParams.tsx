@@ -19,7 +19,7 @@ export const InputSearchWithParams = () => {
       if (value) {
         params.set("keyword", value);
         params.delete("offset");
-        params.delete("sort");
+        params.delete("rows");
         params.delete("fromDate");
         params.delete("toDate");
       } else {
