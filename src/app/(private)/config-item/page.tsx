@@ -1,8 +1,8 @@
 "use client";
-import { Plus } from "lucide-react";
+// import { Plus } from "lucide-react";
 import React from "react";
 
-import { ButtonCustom } from "@/components/common/form/button";
+// import { ButtonCustom } from "@/components/common/form/button";
 import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
@@ -19,10 +19,10 @@ const ConfigItem = () => {
           <FlexLayout gap="gap-6">
             <InputSearch classNameWrapper="max-w-[640px]" />
             <DateRangePicker />
-            <ButtonCustom className="max-w-[136px]">
+            {/* <ButtonCustom className="max-w-[136px]">
               <Plus />
               <p>Add item</p>
-            </ButtonCustom>
+            </ButtonCustom> */}
           </FlexLayout>
           <ItemList />
         </FlexLayout>
