@@ -1,7 +1,7 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useCallback } from "react";
 
+import { urlQueryParams } from "@/helpers/urlSearchParams";
 import { cn } from "@/utils";
 
 import { PaginationCustom } from ".";
@@ -20,20 +20,6 @@ export const PobBrickPagination = (props: Props) => {
 
   const totalPages = Math.ceil(total / limit);
 
-  const updateQuery = useCallback(
-    (value: string) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (value) {
-        params.set("offset", value);
-      } else {
-        params.delete("offset");
-      }
-
-      return pathname + "?" + params.toString();
-    },
-    [pathname, searchParams],
-  );
-
   return (
     <PaginationCustom
       totalPages={totalPages}
@@ -43,7 +29,12 @@ export const PobBrickPagination = (props: Props) => {
           className={cn(currentPage <= 1 ? "text-neutral-300" : "text-black")}
         />
       }
-      backLink={updateQuery(Math.max(currentPage - 1, 1).toString())}
+      backLink={urlQueryParams(
+        searchParams,
+        pathname,
+        "offset",
+        Math.max(currentPage - 1, 1).toString(),
+      )}
       classNameIconPrevious={cn(
         "aspect-square rounded-full",
         "h-8 w-8",
@@ -58,7 +49,9 @@ export const PobBrickPagination = (props: Props) => {
         "border-transparent",
         "text-neutral-500",
       )}
-      itemLink={(page: number) => updateQuery(page.toString())}
+      itemLink={(page: number) =>
+        urlQueryParams(searchParams, pathname, "offset", page.toString())
+      }
       classNamePageActive="bg-primary text-black"
       iconNext={
         <ChevronRightIcon
@@ -67,7 +60,12 @@ export const PobBrickPagination = (props: Props) => {
           )}
         />
       }
-      nextLink={updateQuery(Math.max(currentPage + 1, 1).toString())}
+      nextLink={urlQueryParams(
+        searchParams,
+        pathname,
+        "offset",
+        Math.max(currentPage + 1, 1).toString(),
+      )}
       classNameIconNext={cn(
         "aspect-square rounded-full",
         "h-8 w-8",
