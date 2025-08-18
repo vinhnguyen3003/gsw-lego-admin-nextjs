@@ -1,8 +1,7 @@
 "use client";
 
-import { debounce } from "lodash-es";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { SelectCustomProps } from "..";
 import { SelectRowsPage } from ".";
@@ -41,17 +40,12 @@ export const SelectRowsPageWithParams = (props: Props) => {
     [router, pathname, searchParams],
   );
 
-  const debouncedUpdateQuery = useMemo(
-    () => debounce(updateQuery, 500),
-    [updateQuery],
-  );
-
   return (
     <SelectRowsPage
       classNameWrapper={classNameWrapper}
       onValueChange={(value) => {
         setSelectedRow(value);
-        debouncedUpdateQuery(value);
+        updateQuery(value);
       }}
       options={options}
       {...rest}
