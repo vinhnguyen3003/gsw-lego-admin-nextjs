@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useContext, useState } from "react";
 
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
@@ -94,9 +93,6 @@ const columns: Column[] = [
 ];
 
 export default function User() {
-  const searchParams = useSearchParams();
-  const currentPage = searchParams.get("offset");
-
   const [selectRows, setSelectRows] = useState<string>("10");
 
   const { state } = useContext(AppContext);
@@ -119,7 +115,6 @@ export default function User() {
               data={data}
               renderFooter={
                 <RowsPageAndPagination
-                  currentPage={currentPage as string}
                   selectRows={selectRows}
                   setSelectRows={setSelectRows}
                 />

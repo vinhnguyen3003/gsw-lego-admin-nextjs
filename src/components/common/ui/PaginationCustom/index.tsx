@@ -1,7 +1,6 @@
 "use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
-import { ReactNode, useCallback } from "react";
+import { ReactNode } from "react";
 
 import {
   Pagination,
@@ -25,6 +24,10 @@ export interface PaginationCustomProps {
   classNameIconNext?: string;
   classNamePage?: string;
   classNamePageActive?: string;
+  nextLink?: string;
+  backLink?: string;
+  // eslint-disable-next-line no-unused-vars
+  itemLink: (page: number) => string;
 }
 
 export const PaginationCustom = (props: PaginationCustomProps) => {
@@ -37,35 +40,18 @@ export const PaginationCustom = (props: PaginationCustomProps) => {
     iconNext,
     iconPrevious,
     classNamePageActive,
+    backLink,
+    nextLink,
+    itemLink,
   } = props;
 
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
   const pages = getPages(totalPages, currentPage);
-
-  const updateQuery = useCallback(
-    (value: string) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (value) {
-        params.set("offset", value);
-      } else {
-        params.delete("offset");
-      }
-
-      return pathname + "?" + params.toString();
-    },
-    [pathname, searchParams],
-  );
 
   return (
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <PaginationPrevious
-            href={updateQuery(Math.max(currentPage - 1, 1).toString())}
-            className={classNameIconPrevious}
-          >
+          <PaginationPrevious href={backLink} className={classNameIconPrevious}>
             {iconPrevious}
           </PaginationPrevious>
         </PaginationItem>
@@ -78,7 +64,7 @@ export const PaginationCustom = (props: PaginationCustomProps) => {
           ) : (
             <PaginationItem key={page}>
               <PaginationLink
-                href={updateQuery(page.toString())}
+                href={itemLink(page)}
                 isActive={page === currentPage}
                 className={cn(
                   classNamePage,
@@ -92,10 +78,7 @@ export const PaginationCustom = (props: PaginationCustomProps) => {
         )}
 
         <PaginationItem>
-          <PaginationNext
-            href={updateQuery(Math.max(currentPage - 1, 1).toString())}
-            className={classNameIconNext}
-          >
+          <PaginationNext href={nextLink} className={classNameIconNext}>
             {iconNext}
           </PaginationNext>
         </PaginationItem>
