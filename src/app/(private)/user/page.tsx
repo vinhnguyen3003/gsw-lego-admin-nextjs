@@ -95,7 +95,7 @@ const columns: Column[] = [
 
 export default function User() {
   const searchParams = useSearchParams();
-  const currentPage = searchParams.get("page");
+  const currentPage = searchParams.get("offset");
 
   const [selectRows, setSelectRows] = useState<string>("10");
 

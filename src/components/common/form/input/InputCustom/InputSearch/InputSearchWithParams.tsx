@@ -1,6 +1,6 @@
 import { debounce } from "lodash-es";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChangeEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { ChangeEvent, useCallback, useMemo, useState } from "react";
 
 import { InputSearch } from ".";
 
@@ -10,13 +10,7 @@ export const InputSearchWithParams = () => {
   const searchParams = useSearchParams();
   const searchParamsValue = searchParams.get("keyword");
 
-  const [keyword, setKeyword] = useState<string>("");
-
-  useEffect(() => {
-    if (!searchParamsValue) return;
-
-    setKeyword(searchParamsValue);
-  }, [searchParamsValue]);
+  const [keyword, setKeyword] = useState<string>(searchParamsValue || "");
 
   const updateQuery = useCallback(
     (value: string) => {

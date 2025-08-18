@@ -12,7 +12,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { DD_MM_YYYY } from "@/constants/date";
+import { FORM_DD_MM_YYYY } from "@/constants/date";
 import { cn } from "@/utils";
 
 export interface CalendarSelectProps extends ComponentProps<FC<PopoverProps>> {
@@ -41,7 +41,7 @@ export function DatePickerCustom(props: CalendarSelectProps) {
 
   const handleSelect = (selected: Date | undefined) => {
     setDate(selected);
-    onChange?.(selected);
+    onChange(selected);
     setOpen(false);
   };
 
@@ -57,7 +57,7 @@ export function DatePickerCustom(props: CalendarSelectProps) {
           )}
         >
           <p className="text-base font-normal">
-            {date ? format(date, DD_MM_YYYY) : placeholder}
+            {date ? format(date, FORM_DD_MM_YYYY) : placeholder}
           </p>
           <CalendarIcon className="h-5 w-5" />
         </Button>
