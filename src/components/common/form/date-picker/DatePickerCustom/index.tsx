@@ -12,13 +12,13 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { DD_MM_YYYY } from "@/constants/date";
+import { FORM_DD_MM_YYYY } from "@/constants/date";
 import { cn } from "@/utils";
 
 export interface CalendarSelectProps extends ComponentProps<FC<PopoverProps>> {
   placeholder?: string;
   classNameButton?: string;
-  value: Date;
+  value: Date | undefined;
   // eslint-disable-next-line no-unused-vars
   onChange: (date: Date | undefined) => void;
 }
@@ -37,11 +37,9 @@ export function DatePickerCustom(props: CalendarSelectProps) {
   } = props;
 
   const [open, setOpen] = useState(false);
-  const [date, setDate] = useState<Date | undefined>(value);
 
   const handleSelect = (selected: Date | undefined) => {
-    setDate(selected);
-    onChange?.(selected);
+    onChange(selected);
     setOpen(false);
   };
 
@@ -57,7 +55,7 @@ export function DatePickerCustom(props: CalendarSelectProps) {
           )}
         >
           <p className="text-base font-normal">
-            {date ? format(date, DD_MM_YYYY) : placeholder}
+            {value ? format(value, FORM_DD_MM_YYYY) : placeholder}
           </p>
           <CalendarIcon className="h-5 w-5" />
         </Button>
@@ -65,7 +63,7 @@ export function DatePickerCustom(props: CalendarSelectProps) {
       <PopoverContent className="w-auto overflow-hidden p-0" align="start">
         <Calendar
           mode="single"
-          selected={date}
+          selected={value}
           captionLayout="dropdown"
           onSelect={handleSelect}
         />

@@ -1,16 +1,22 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { usePathname, useSearchParams } from "next/navigation";
 
+import { urlQueryParams } from "@/helpers/urlSearchParams";
 import { cn } from "@/utils";
 
-import { PaginationCustom, PaginationCustomProps } from ".";
+import { PaginationCustom } from ".";
 
-interface Props extends Pick<PaginationCustomProps, "currentPage"> {
+interface Props {
   total: number;
-  limit: number;
 }
 
 export const PobBrickPagination = (props: Props) => {
-  const { total, limit, currentPage } = props;
+  const { total } = props;
+
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const currentPage = Number(searchParams.get("offset")) || 1;
+  const limit = Number(searchParams.get("rows")) || 10;
 
   const totalPages = Math.ceil(total / limit);
 
@@ -23,6 +29,12 @@ export const PobBrickPagination = (props: Props) => {
           className={cn(currentPage <= 1 ? "text-neutral-300" : "text-black")}
         />
       }
+      backLink={urlQueryParams(
+        searchParams,
+        pathname,
+        "offset",
+        Math.max(currentPage - 1, 1).toString(),
+      )}
       classNameIconPrevious={cn(
         "aspect-square rounded-full",
         "h-8 w-8",
@@ -37,6 +49,9 @@ export const PobBrickPagination = (props: Props) => {
         "border-transparent",
         "text-neutral-500",
       )}
+      itemLink={(page: number) =>
+        urlQueryParams(searchParams, pathname, "offset", page.toString())
+      }
       classNamePageActive="bg-primary text-black"
       iconNext={
         <ChevronRightIcon
@@ -45,6 +60,12 @@ export const PobBrickPagination = (props: Props) => {
           )}
         />
       }
+      nextLink={urlQueryParams(
+        searchParams,
+        pathname,
+        "offset",
+        Math.max(currentPage + 1, 1).toString(),
+      )}
       classNameIconNext={cn(
         "aspect-square rounded-full",
         "h-8 w-8",
