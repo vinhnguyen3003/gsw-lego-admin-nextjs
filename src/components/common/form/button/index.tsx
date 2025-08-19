@@ -19,7 +19,7 @@ export const ButtonCustom = (props: Props) => {
     children,
     className,
     height = "h-[44px]",
-    width = "w-full",
+    width,
     bgColor,
     transition = "transition-all duration-300 hover:scale-[1.02]",
     ...rest
@@ -27,7 +27,7 @@ export const ButtonCustom = (props: Props) => {
   return (
     <Button
       className={cn(
-        "w-full cursor-pointer p-3",
+        "cursor-pointer p-3",
         className,
         height,
         width,
