@@ -21,7 +21,7 @@ export const ButtonCustom = (props: Props) => {
     children,
     className,
     height = "h-[44px]",
-    width = "w-full",
+    width,
     bgColor,
     prefixIcon,
     suffixIcon,

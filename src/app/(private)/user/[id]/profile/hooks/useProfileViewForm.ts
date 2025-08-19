@@ -4,21 +4,29 @@ import { useForm } from "react-hook-form";
 export interface EditProfileFormDTO {
   firstName: string;
   lastName: string;
-  dateOfBirth: string;
   username: string;
   email: string;
   location: string;
-  country: string;
+  // country: string;
+  dateOfBirth: {
+    day: string;
+    month: string;
+    year: string;
+  };
 }
 
-const defaultValues: EditProfileFormDTO = {
+export const editProfileDefaultValues: EditProfileFormDTO = {
   firstName: "",
   lastName: "",
-  dateOfBirth: "",
+  dateOfBirth: {
+    day: "",
+    month: "",
+    year: "",
+  },
   username: "",
   email: "",
   location: "",
-  country: "",
+  // country: "",
 };
 
 export const useProfileViewForm = () => {
@@ -28,7 +36,7 @@ export const useProfileViewForm = () => {
 
   const form = useForm<EditProfileFormDTO>({
     mode: "onChange",
-    defaultValues,
+    defaultValues: editProfileDefaultValues,
   });
 
   const onSubmit = () => {

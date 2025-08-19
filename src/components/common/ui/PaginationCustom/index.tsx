@@ -24,6 +24,10 @@ export interface PaginationCustomProps {
   classNameIconNext?: string;
   classNamePage?: string;
   classNamePageActive?: string;
+  nextLink?: string;
+  backLink?: string;
+  // eslint-disable-next-line no-unused-vars
+  itemLink: (page: number) => string;
 }
 
 export const PaginationCustom = (props: PaginationCustomProps) => {
@@ -36,6 +40,9 @@ export const PaginationCustom = (props: PaginationCustomProps) => {
     iconNext,
     iconPrevious,
     classNamePageActive,
+    backLink,
+    nextLink,
+    itemLink,
   } = props;
 
   const pages = getPages(totalPages, currentPage);
@@ -44,10 +51,7 @@ export const PaginationCustom = (props: PaginationCustomProps) => {
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <PaginationPrevious
-            href={`?page=${Math.max(currentPage - 1, 1)}`}
-            className={classNameIconPrevious}
-          >
+          <PaginationPrevious href={backLink} className={classNameIconPrevious}>
             {iconPrevious}
           </PaginationPrevious>
         </PaginationItem>
@@ -60,7 +64,7 @@ export const PaginationCustom = (props: PaginationCustomProps) => {
           ) : (
             <PaginationItem key={page}>
               <PaginationLink
-                href={`?page=${page}`}
+                href={itemLink(page)}
                 isActive={page === currentPage}
                 className={cn(
                   classNamePage,
@@ -74,10 +78,7 @@ export const PaginationCustom = (props: PaginationCustomProps) => {
         )}
 
         <PaginationItem>
-          <PaginationNext
-            href={`?page=${Math.max(currentPage + 1, 1)}`}
-            className={classNameIconNext}
-          >
+          <PaginationNext href={nextLink} className={classNameIconNext}>
             {iconNext}
           </PaginationNext>
         </PaginationItem>

@@ -10,13 +10,9 @@ interface Props {
 }
 
 export const WrapperPage = (props: Props) => {
-  const { children, className } = props;
+  const { children, className = "w-full bg-neutral-50 p-10" } = props;
   return (
-    <FlexLayout
-      direction="column"
-      gap="gap-10"
-      className={cn(className, "w-full bg-neutral-50 p-10")}
-    >
+    <FlexLayout direction="column" gap="gap-10" className={cn(className)}>
       {children}
     </FlexLayout>
   );
