@@ -12,7 +12,7 @@ import { Form } from "@/components/ui/Form";
 import { PART_CATEGORIES, PART_SELECTION } from "../../../constants";
 import { useEditItem } from "./hooks/useEditItem";
 
-const PART_OPTIONS = [
+const FAKE_DATA_PART_OPTIONS = [
   {
     value: PART_SELECTION.BODIES,
     label: PART_SELECTION.BODIES,
@@ -27,7 +27,7 @@ const PART_OPTIONS = [
   },
 ];
 
-const CATEGORY_OPTIONS = [
+const FAKE_DATA_CATEGORY_OPTIONS = [
   {
     value: PART_CATEGORIES.CASUAL,
     label: PART_CATEGORIES.CASUAL,
@@ -70,7 +70,7 @@ const EditItemForm = ({ onClose }: props) => {
                       <FormSelect
                         name="part"
                         control={control}
-                        options={PART_OPTIONS}
+                        options={FAKE_DATA_PART_OPTIONS}
                       />
                     </div>
                   </FlexLayout>
@@ -80,7 +80,7 @@ const EditItemForm = ({ onClose }: props) => {
                       <FormSelect
                         name="category"
                         control={control}
-                        options={CATEGORY_OPTIONS}
+                        options={FAKE_DATA_CATEGORY_OPTIONS}
                       />
                     </div>
                   </FlexLayout>
