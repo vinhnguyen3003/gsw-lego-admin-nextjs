@@ -1,19 +1,17 @@
-import z from "zod";
+import { z } from "zod";
 
-import {
-  PART_CATEGORIES,
-  PART_SELECTION,
-} from "@/app/(private)/config-item/constants";
+import { CATEGORY_VALUE, TAG_VALUE } from "@/constants/item";
+import { CATEGORY_NAME, TAG_NAME } from "@/types/item";
 import { alphanumericRegex } from "@/utils/regex";
 
 export const editItemSchema = z.object({
   name: z.string().trim().min(1).regex(alphanumericRegex, {
     message: "Name of item must not contain spaces or special characters",
   }),
-  part: z.enum([
-    PART_SELECTION.BODIES,
-    PART_SELECTION.HEADS,
-    PART_SELECTION.LEGS,
+  category: z.enum([
+    CATEGORY_VALUE[CATEGORY_NAME.BODIES],
+    CATEGORY_VALUE[CATEGORY_NAME.HEADS],
+    CATEGORY_VALUE[CATEGORY_NAME.LEGS],
   ]),
-  category: z.enum([PART_CATEGORIES.CASUAL, PART_CATEGORIES.UNCASUAL]),
+  tag: z.enum([TAG_VALUE[TAG_NAME.CASUAL], TAG_VALUE[TAG_NAME.UNCASUAL]]),
 });

@@ -1,5 +1,5 @@
 "use client";
-import { Label } from "@radix-ui/react-dropdown-menu";
+import { Label } from "@radix-ui/react-label";
 import React from "react";
 
 import { ButtonCustom } from "@/components/common/form/button";
@@ -8,33 +8,34 @@ import { FormSelect } from "@/components/common/form/select/FormSelect";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormGroup } from "@/components/common/ui/FormGroup";
 import { Form } from "@/components/ui/Form";
+import { CATEGORY_VALUE, TAG_VALUE } from "@/constants/item";
+import { CATEGORY_NAME, TAG_NAME } from "@/types/item";
 
-import { PART_CATEGORIES, PART_SELECTION } from "../../../constants";
 import { useEditItem } from "./hooks/useEditItem";
-
-const FAKE_DATA_PART_OPTIONS = [
-  {
-    value: PART_SELECTION.BODIES,
-    label: PART_SELECTION.BODIES,
-  },
-  {
-    value: PART_SELECTION.HEADS,
-    label: PART_SELECTION.HEADS,
-  },
-  {
-    value: PART_SELECTION.LEGS,
-    label: PART_SELECTION.LEGS,
-  },
-];
 
 const FAKE_DATA_CATEGORY_OPTIONS = [
   {
-    value: PART_CATEGORIES.CASUAL,
-    label: PART_CATEGORIES.CASUAL,
+    value: CATEGORY_VALUE[CATEGORY_NAME.HEADS],
+    label: CATEGORY_NAME.HEADS,
   },
   {
-    value: PART_CATEGORIES.UNCASUAL,
-    label: PART_CATEGORIES.UNCASUAL,
+    value: CATEGORY_VALUE[CATEGORY_NAME.LEGS],
+    label: CATEGORY_NAME.LEGS,
+  },
+  {
+    value: CATEGORY_VALUE[CATEGORY_NAME.BODIES],
+    label: CATEGORY_NAME.BODIES,
+  },
+];
+
+const FAKE_DATA_TAG_OPTIONS = [
+  {
+    value: TAG_VALUE[TAG_NAME.CASUAL],
+    label: TAG_NAME.CASUAL,
+  },
+  {
+    value: TAG_VALUE[TAG_NAME.UNCASUAL],
+    label: TAG_NAME.UNCASUAL,
   },
 ];
 
@@ -49,7 +50,7 @@ const EditItemForm = ({ onClose }: props) => {
     <Form {...form}>
       <form onSubmit={handleSubmit(onSubmit)}>
         <FormGroup
-          title="Edit Item"
+          classNameWrapper="bg-inherit"
           renderFormFieldGroup={
             <FlexLayout direction="column" gap="gap-10">
               <FormInputText
@@ -65,22 +66,22 @@ const EditItemForm = ({ onClose }: props) => {
                 </Label>
                 <FlexLayout direction="column" gap="gap-4">
                   <FlexLayout justifyContent="between" alignItems="center">
-                    <Label className="text-neutral-500">Select Part</Label>
-                    <div className="w-1/2">
-                      <FormSelect
-                        name="part"
-                        control={control}
-                        options={FAKE_DATA_PART_OPTIONS}
-                      />
-                    </div>
-                  </FlexLayout>
-                  <FlexLayout justifyContent="between" alignItems="center">
                     <Label className="text-neutral-500">Select Category</Label>
                     <div className="w-1/2">
                       <FormSelect
                         name="category"
                         control={control}
                         options={FAKE_DATA_CATEGORY_OPTIONS}
+                      />
+                    </div>
+                  </FlexLayout>
+                  <FlexLayout justifyContent="between" alignItems="center">
+                    <Label className="text-neutral-500">Select Tag</Label>
+                    <div className="w-1/2">
+                      <FormSelect
+                        name="tag"
+                        control={control}
+                        options={FAKE_DATA_TAG_OPTIONS}
                       />
                     </div>
                   </FlexLayout>
