@@ -8,21 +8,22 @@ import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { AdminHeader } from "../components/AdminHeader";
 import ItemList from "./ItemList/ItemList";
 
-const ConfigItem = () => {
+export default function ConfigItem() {
   return (
     <>
       <AdminHeader titlePage="Config Item" />
+
       <main>
         <FlexLayout direction="column" gap="gap-6">
           <FlexLayout gap="gap-6">
             <InputSearch classNameWrapper="max-w-[640px]" />
+
             <DateRangePicker />
           </FlexLayout>
+
           <ItemList />
         </FlexLayout>
       </main>
     </>
   );
-};
-
-export default ConfigItem;
+}

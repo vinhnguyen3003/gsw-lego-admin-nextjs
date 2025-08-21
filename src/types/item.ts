@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 export enum TAG_NAME {
   ALL = "All",
   CASUAL = "Casual",

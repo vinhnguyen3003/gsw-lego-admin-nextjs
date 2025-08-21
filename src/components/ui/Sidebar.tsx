@@ -15,7 +15,6 @@ import {
   useState,
 } from "react";
 
-import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Separator } from "@/components/ui/Separator";
 import {
@@ -34,6 +33,8 @@ import {
 } from "@/components/ui/Tooltip";
 import { useBreakpoints } from "@/hooks/common/useBreakePoints";
 import { cn } from "@/utils/index";
+
+import { Button } from "./button";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;

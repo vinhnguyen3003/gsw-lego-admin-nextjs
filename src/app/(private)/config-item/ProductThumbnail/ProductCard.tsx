@@ -1,3 +1,5 @@
+"use client";
+
 import { SquarePen, Trash2 } from "lucide-react";
 import React, { useState } from "react";
 
@@ -8,7 +10,7 @@ import { Card } from "@/components/ui/Card";
 import { cn } from "@/utils";
 
 import EditItemForm from "../EditItemModal/EditItemForm/EditItemForm";
-import { ThumbnailProductProps } from "./ThumbnailProduct";
+import ThumbnailProduct, { ThumbnailProductProps } from "./ThumbnailProduct";
 
 interface ProductCardProps extends ThumbnailProductProps {
   imageUrl: string;
@@ -65,7 +67,7 @@ const ProductCard = ({
           </ButtonCustom>
         </div>
 
-        <ProductCard
+        <ThumbnailProduct
           imageUrl={imageUrl}
           imageAlt={imageAlt}
           title={title}
@@ -81,7 +83,7 @@ const ProductCard = ({
         titleModal="Edit item"
         onClose={() => setIsOpenEditModal(false)}
         renderBody={<EditItemForm onClose={() => setIsOpenEditModal(false)} />}
-        classNameContent="w-1/2 bg-neutral-100"
+        classNameContent="bg-white max-w-[600px]"
       />
       <ConfirmModal
         titleConfirm="Remove"

@@ -60,15 +60,8 @@ const toolSidebarList: SidebarProps[] = [
 
       {
         title: "Config",
-        alias: "config",
+        alias: "config-item",
         icon: <Settings />,
-        children: [
-          {
-            title: "User management",
-            alias: "user-management",
-            icon: <Settings />,
-          },
-        ],
       },
     ],
   },

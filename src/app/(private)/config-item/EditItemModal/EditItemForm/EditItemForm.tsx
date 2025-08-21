@@ -51,7 +51,7 @@ const EditItemForm = ({ onClose }: props) => {
     <Form {...form}>
       <form onSubmit={handleSubmit(onSubmit)}>
         <FormGroup
-          classNameWrapper="bg-inherit"
+          classNameWrapper=""
           renderFormFieldGroup={
             <FlexLayout direction="column" gap="gap-10">
               <FormInputText
@@ -59,7 +59,7 @@ const EditItemForm = ({ onClose }: props) => {
                 name="name"
                 control={control}
                 inputProps={{ placeholder: "Type here...." }}
-                labelClassName="font-semibold  text-base"
+                labelClassName="font-semibold text-base"
               />
 
               <FlexLayout direction="column" gap="gap-4">

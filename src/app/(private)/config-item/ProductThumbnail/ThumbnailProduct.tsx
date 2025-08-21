@@ -34,8 +34,10 @@ const ThumbnailProduct = ({
           className="bg-neutral-white h-auto w-full rounded-xl"
         />
       </div>
+
       <FlexLayout direction="column">
         <h3>{title}</h3>
+
         {description && <h4>{description}</h4>}
       </FlexLayout>
     </FlexLayout>
