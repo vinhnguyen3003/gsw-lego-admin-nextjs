@@ -1,6 +1,9 @@
 import React from "react";
 
-import ProductThumbnail from "../ProductThumbnail/ProductThumbnail";
+import { FlexLayout } from "@/components/common/ui/FlexLayout";
+import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
+
+import ProductCard from "../ProductThumbnail/ProductCard";
 
 const PRODUCT_THUMBNAIL_DATA = [
   {
@@ -57,18 +60,21 @@ const PRODUCT_THUMBNAIL_DATA = [
 
 const ItemList = () => {
   return (
-    <div className="bg-neutral-white grid grid-cols-1 gap-5 gap-y-12 rounded-xl px-4 py-6 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-      {PRODUCT_THUMBNAIL_DATA.map((Card, index) => (
-        <ProductThumbnail
-          key={index}
-          title={Card.title}
-          imageUrl={Card.imageUrl}
-          imageAlt={Card.imageAlt}
-          widthImage={140}
-          heightImage={140}
-        />
-      ))}
-    </div>
+    <FlexLayout className="bg-neutral-white" direction="column">
+      <div className="grid grid-cols-1 gap-5 gap-y-12 rounded-xl px-4 py-6 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+        {PRODUCT_THUMBNAIL_DATA.map((Card, index) => (
+          <ProductCard
+            key={index}
+            title={Card.title}
+            imageUrl={Card.imageUrl}
+            imageAlt={Card.imageAlt}
+            widthImage={140}
+            heightImage={140}
+          />
+        ))}
+      </div>
+      <RowsPageAndPagination />
+    </FlexLayout>
   );
 };
 

@@ -2,16 +2,15 @@ import { SquarePen, Trash2 } from "lucide-react";
 import React, { useState } from "react";
 
 import { ButtonCustom } from "@/components/common/form/button";
-import { FlexLayout } from "@/components/common/ui/FlexLayout";
-import { AdaptiveImage } from "@/components/common/ui/ImageCustom/AdaptiveImage";
 import { ModalCustom } from "@/components/common/ui/Modal/ModalCustom";
 import { ConfirmModal } from "@/components/common/ui/Modal/ModalCustom/ConfirmModal";
 import { Card } from "@/components/ui/Card";
 import { cn } from "@/utils";
 
 import EditItemForm from "../EditItemModal/EditItemForm/EditItemForm";
+import { ThumbnailProductProps } from "./ThumbnailProduct";
 
-interface ProductThumbnailProps {
+interface ProductCardProps extends ThumbnailProductProps {
   imageUrl: string;
   imageAlt: string;
   title: string;
@@ -21,7 +20,7 @@ interface ProductThumbnailProps {
   classNameImageWrapper?: string;
 }
 
-const ProductThumbnail = ({
+const ProductCard = ({
   imageUrl,
   imageAlt,
   title,
@@ -29,7 +28,7 @@ const ProductThumbnail = ({
   heightImage,
   widthImage,
   classNameImageWrapper,
-}: ProductThumbnailProps) => {
+}: ProductCardProps) => {
   const [selected, setSelected] = useState(false);
   const [isOpenEditModal, setIsOpenEditModal] = useState(false);
   const [isOpenDeleteModal, setIsOpenDeleteModal] = useState(false);
@@ -65,21 +64,16 @@ const ProductThumbnail = ({
             <Trash2 color="white" />
           </ButtonCustom>
         </div>
-        <FlexLayout direction="column" gap="gap-4">
-          <div className={cn("h-full w-full", classNameImageWrapper)}>
-            <AdaptiveImage
-              src={imageUrl}
-              alt={imageAlt}
-              width={widthImage}
-              height={heightImage}
-              className="bg-neutral-white h-auto w-full rounded-xl"
-            />
-          </div>
-          <FlexLayout direction="column">
-            <h3>{title}</h3>
-            {description && <h4>{description}</h4>}
-          </FlexLayout>
-        </FlexLayout>
+
+        <ProductCard
+          imageUrl={imageUrl}
+          imageAlt={imageAlt}
+          title={title}
+          description={description}
+          heightImage={heightImage}
+          widthImage={widthImage}
+          classNameImageWrapper={classNameImageWrapper}
+        />
       </Card>
 
       <ModalCustom
@@ -105,4 +99,4 @@ const ProductThumbnail = ({
   );
 };
 
-export default ProductThumbnail;
+export default ProductCard;
