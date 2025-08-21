@@ -23,7 +23,7 @@ export const InputCustom = (props: InputCustomProps) => {
     <div
       className={cn(
         classNameWrapper,
-        "h-12 w-full rounded-xl",
+        "h-12 w-full rounded-lg",
         "flex items-center",
         "border-input border-[1px] border-solid p-4",
         "focus-within:border-ring focus-within:ring-ring/50 focus-visible:ring-[3px]",

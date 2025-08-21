@@ -16,7 +16,7 @@ export const editProfileFormSchema = z.object({
     }),
   email: z.email({ message: "Invalid email address" }),
   location: z.string().trim().min(1, { message: "location is required" }),
-  // country: z.string().trim().min(1, { message: "country is required" }),
+  country: z.string().trim().min(1, { message: "country is required" }),
   dateOfBirth: z
     .object({
       day: z.string().regex(/^\d+$/, "Ngày phải là số"),
