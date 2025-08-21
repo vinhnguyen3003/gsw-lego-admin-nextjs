@@ -7,24 +7,19 @@ import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPaginat
 
 import ProductCard from "../ProductThumbnail/ProductCard";
 
-const PRODUCT_THUMBNAIL_DATA = [
-  {
-    title: "Axe",
+const PRODUCT_THUMBNAIL_DATA = () => {
+  return Array.from({ length: 10 }, (el) => ({
+    title: `Axe${el}`,
     imageUrl: "/assets/images/item_mock.png",
-    imageAlt: "item_mock",
-  },
-  {
-    title: "Axe1",
-    imageUrl: "/assets/images/item_mock.png",
-    imageAlt: "item_mock",
-  },
-];
+    imageAlt: `alt${el}`,
+  }));
+};
 
 const ItemList = () => {
   return (
     <FlexLayout className="bg-neutral-white" direction="column">
       <div className="grid grid-cols-1 gap-5 gap-y-12 rounded-xl px-4 py-6 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-        {PRODUCT_THUMBNAIL_DATA.map((Card, index) => (
+        {PRODUCT_THUMBNAIL_DATA().map((Card, index) => (
           <ProductCard
             key={index}
             title={Card.title}
@@ -35,6 +30,7 @@ const ItemList = () => {
           />
         ))}
       </div>
+
       <RowsPageAndPagination />
     </FlexLayout>
   );

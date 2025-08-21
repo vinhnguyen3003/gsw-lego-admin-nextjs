@@ -4,11 +4,14 @@ import React from "react";
 
 import { ButtonCustom } from "@/components/common/form/button";
 import { FormInputText } from "@/components/common/form/input/FormInput";
+import { PodbrickInputFile } from "@/components/common/form/input/InputCustom/InputFile/PodbrickInputFile";
 import { FormSelect } from "@/components/common/form/select/FormSelect";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormGroup } from "@/components/common/ui/FormGroup";
+import { PreviewImageWithUpload } from "@/components/common/ui/PreviewImageWithUpload";
 import { Form } from "@/components/ui/Form";
 import { CATEGORY_VALUE, TAG_VALUE } from "@/constants/item";
+import { useUploadWithPreview } from "@/hooks/files/useUploadWithPreview";
 import { CATEGORY_NAME, TAG_NAME } from "@/types/item";
 
 import { useEditItem } from "./hooks/useEditItem";
@@ -46,6 +49,9 @@ interface props {
 const EditItemForm = ({ onClose }: props) => {
   const { form, onSubmit } = useEditItem();
   const { handleSubmit, control } = form;
+
+  const { handleActionImage, imageRef, onChangeFileInput, preview } =
+    useUploadWithPreview();
 
   return (
     <Form {...form}>
@@ -90,6 +96,19 @@ const EditItemForm = ({ onClose }: props) => {
                   </FlexLayout>
                 </FlexLayout>
               </FlexLayout>
+
+              <PodbrickInputFile
+                handleActionImage={handleActionImage}
+                onChangeFileInput={onChangeFileInput}
+                ref={imageRef}
+              />
+
+              <PreviewImageWithUpload
+                heightImage={140}
+                widthImage={140}
+                onClickRemove={() => console.log("abc")}
+                previewImageList={preview}
+              />
             </FlexLayout>
           }
           renderButtonForm={

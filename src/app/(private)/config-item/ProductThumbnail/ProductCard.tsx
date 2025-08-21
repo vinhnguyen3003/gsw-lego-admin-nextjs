@@ -85,6 +85,7 @@ const ProductCard = ({
         renderBody={<EditItemForm onClose={() => setIsOpenEditModal(false)} />}
         classNameContent="bg-white max-w-[600px]"
       />
+
       <ConfirmModal
         titleConfirm="Remove"
         titleModal="Remove item"
@@ -92,7 +93,7 @@ const ProductCard = ({
         isOpen={isOpenDeleteModal}
         onClose={() => setIsOpenDeleteModal(false)}
         classNameSubmitWrapper="bg-danger-500 hover:bg-danger-700"
-        classNameContent="w-1/4 bg-neutral-white"
+        classNameContent="max-w-[400px] bg-neutral-white"
         classNameTextSubmitWrapper="text-neutral-white"
         onClickConfirm={() => setIsOpenDeleteModal(false)}
         onClickCancel={() => setIsOpenDeleteModal(false)}
