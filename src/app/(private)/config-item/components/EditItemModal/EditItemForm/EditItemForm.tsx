@@ -46,6 +46,7 @@ interface props {
 const EditItemForm = ({ onClose }: props) => {
   const { form, onSubmit } = useEditItem();
   const { handleSubmit, control } = form;
+
   return (
     <Form {...form}>
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -60,6 +61,7 @@ const EditItemForm = ({ onClose }: props) => {
                 inputProps={{ placeholder: "Type here...." }}
                 labelClassName="font-semibold  text-base"
               />
+
               <FlexLayout direction="column" gap="gap-4">
                 <Label className="text-base font-semibold">
                   Part Selection
@@ -75,6 +77,7 @@ const EditItemForm = ({ onClose }: props) => {
                       />
                     </div>
                   </FlexLayout>
+
                   <FlexLayout justifyContent="between" alignItems="center">
                     <Label className="text-neutral-500">Select Tag</Label>
                     <div className="w-1/2">

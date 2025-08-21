@@ -1,21 +1,24 @@
-import { Trash2 } from "lucide-react";
-import Image from "next/image";
+import { SquarePen, Trash2 } from "lucide-react";
 import React, { useState } from "react";
 
+import { ButtonCustom } from "@/components/common/form/button";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
+import { AdaptiveImage } from "@/components/common/ui/ImageCustom/AdaptiveImage";
 import { ModalCustom } from "@/components/common/ui/Modal/ModalCustom";
 import { ConfirmModal } from "@/components/common/ui/Modal/ModalCustom/ConfirmModal";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { cn } from "@/utils";
 
 import EditItemForm from "../EditItemModal/EditItemForm/EditItemForm";
-import EditNote from "./EditNoteIcon";
 
 interface ProductThumbnailProps {
-  imageUrl?: string;
-  imageAlt?: string;
+  imageUrl: string;
+  imageAlt: string;
   title: string;
   description?: string;
+  heightImage: number;
+  widthImage: number;
+  classNameImageWrapper?: string;
 }
 
 const ProductThumbnail = ({
@@ -23,44 +26,62 @@ const ProductThumbnail = ({
   imageAlt,
   title,
   description,
+  heightImage,
+  widthImage,
+  classNameImageWrapper,
 }: ProductThumbnailProps) => {
   const [selected, setSelected] = useState(false);
+  const [isOpenEditModal, setIsOpenEditModal] = useState(false);
+  const [isOpenDeleteModal, setIsOpenDeleteModal] = useState(false);
+
   const handleSetSelected = () => {
     setSelected(!selected);
   };
-  const [isOpenEditModal, setIsOpenEditModal] = useState(false);
-  const [isOpenDeleteModal, setIsOpenDeleteModal] = useState(false);
+
   return (
     <>
       <Card
         onClick={handleSetSelected}
-        className={`relative cursor-pointer border-0 bg-neutral-100 p-4 ${selected && "border-info-500 bg-info-100 border-[1px]"}`}
+        className={`group hover:border-info-500 hover:bg-info-100 relative max-w-[236px] cursor-pointer border-transparent bg-neutral-100 p-4 transition-all duration-300 hover:scale-[1.05] hover:border-[1px] ${selected && "border-info-500 bg-info-100 border-[1px]"}`}
       >
-        {selected && (
-          <div className="absolute top-4 right-4 z-10 flex gap-3 p-2">
-            <Button
-              className="bg-primary-500 h-8 w-8 cursor-pointer rounded-full"
-              onClick={() => setIsOpenEditModal(true)}
-            >
-              <EditNote />
-            </Button>
-            <Button
-              className="bg-danger-500 h-8 w-8 cursor-pointer rounded-full"
-              onClick={() => setIsOpenDeleteModal(true)}
-            >
-              <Trash2 color="white" />
-            </Button>
-          </div>
-        )}
+        <div
+          className={cn(
+            "absolute top-4 right-4 z-10 gap-3 p-2",
+            selected ? "flex" : "hidden group-hover:flex",
+          )}
+        >
+          <ButtonCustom
+            className="bg-primary-500 hover:bg-primary-300 w-8 cursor-pointer rounded-full"
+            onClick={() => setIsOpenEditModal(true)}
+            height="h-8"
+          >
+            <SquarePen />
+          </ButtonCustom>
+          <ButtonCustom
+            className="bg-danger-500 hover:bg-danger-400 w-8 cursor-pointer rounded-full"
+            onClick={() => setIsOpenDeleteModal(true)}
+            height="h-8"
+          >
+            <Trash2 color="white" />
+          </ButtonCustom>
+        </div>
         <FlexLayout direction="column" gap="gap-4">
-          {/* <Image src={imageUrl as string} alt={imageAlt as string} /> */}
-          <div className="bg-neutral-white h-[200px] rounded-xl">ảnh item</div>
+          <div className={cn("h-full w-full", classNameImageWrapper)}>
+            <AdaptiveImage
+              src={imageUrl}
+              alt={imageAlt}
+              width={widthImage}
+              height={heightImage}
+              className="bg-neutral-white h-auto w-full rounded-xl"
+            />
+          </div>
           <FlexLayout direction="column">
             <h3>{title}</h3>
-            {/* <h4>{description}</h4> */}
+            {description && <h4>{description}</h4>}
           </FlexLayout>
         </FlexLayout>
       </Card>
+
       <ModalCustom
         isOpen={isOpenEditModal}
         titleModal="Edit item"
