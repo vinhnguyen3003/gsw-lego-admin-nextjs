@@ -18,7 +18,7 @@ export interface SelectCustomProps extends ComponentProps<FC<SelectProps>> {
   label?: string;
   placeholder?: string;
   options: OptionType[];
-  value: string;
+  value?: string;
   // eslint-disable-next-line no-unused-vars
   onChange?: (value: string) => void;
   classNameTrigger?: string;

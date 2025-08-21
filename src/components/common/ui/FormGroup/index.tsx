@@ -5,7 +5,7 @@ import { cn } from "@/utils";
 import { FlexLayout } from "../FlexLayout";
 
 interface FormFieldGroupProps {
-  title: string;
+  title?: string;
   description?: string;
   renderFormFieldGroup: ReactNode;
   renderButtonForm?: ReactNode;

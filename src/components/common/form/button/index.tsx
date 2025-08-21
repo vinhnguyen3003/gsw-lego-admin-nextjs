@@ -1,7 +1,7 @@
 import { VariantProps } from "class-variance-authority";
 import { ComponentProps, ReactNode } from "react";
 
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/Button";
 import { cn } from "@/utils";
 
 export interface Props
@@ -12,6 +12,8 @@ export interface Props
   width?: string;
   bgColor?: string;
   transition?: string;
+  prefixIcon?: ReactNode;
+  suffixIcon?: ReactNode;
 }
 
 export const ButtonCustom = (props: Props) => {
@@ -21,13 +23,16 @@ export const ButtonCustom = (props: Props) => {
     height = "h-[44px]",
     width,
     bgColor,
+    prefixIcon,
+    suffixIcon,
     transition = "transition-all duration-300 hover:scale-[1.02]",
     ...rest
   } = props;
   return (
     <Button
       className={cn(
-        "cursor-pointer p-3",
+        "w-full cursor-pointer p-3",
+        "flex items-center",
         className,
         height,
         width,
@@ -36,7 +41,9 @@ export const ButtonCustom = (props: Props) => {
       )}
       {...rest}
     >
+      {prefixIcon}
       {children}
+      {suffixIcon}
     </Button>
   );
 };
