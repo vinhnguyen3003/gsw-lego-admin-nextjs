@@ -3,6 +3,7 @@ import { UseFormReturn } from "react-hook-form";
 
 import { FormInputText } from "@/components/common/form/input/FormInput";
 import { FormDateOfBirthCustom } from "@/components/common/form/input/FormInput/FormDateOfBirth";
+import { FormSelectCountry } from "@/components/common/form/select/FormSelect/FormSelectCountry";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormFieldGroup } from "@/components/common/ui/FormFieldGroup";
 import { FormGroup } from "@/components/common/ui/FormGroup";
@@ -100,18 +101,12 @@ export const ProfileForm = (props: Props) => {
                   }}
                 />
 
-                {/* <div className="space-y-2">
-                  <Label className="m-0 text-sm text-neutral-500">
-                    Country
-                  </Label>
-                  <ReactFlagsSelect
-                    selected={currentCountry}
-                    onSelect={handleSelectCountry}
-                    className="placeholder:text-gray400 h-12 w-full placeholder:text-base"
-                    selectButtonClassName="!rounded-lg"
-                    placeholder="Select Country"
-                  />
-                </div> */}
+                <FormSelectCountry
+                  control={control}
+                  name="country"
+                  label="Country"
+                  disabled
+                />
               </FlexLayout>
             }
           />
