@@ -1,22 +1,19 @@
 "use client";
 import { Label } from "@radix-ui/react-label";
-import { Plus } from "lucide-react";
 import React from "react";
 
 import { ButtonCustom } from "@/components/common/form/button";
 import { FormInputText } from "@/components/common/form/input/FormInput";
-import { PodbrickInputFile } from "@/components/common/form/input/InputCustom/InputFile/PodbrickInputFile";
 import { FormSelect } from "@/components/common/form/select/FormSelect";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormGroup } from "@/components/common/ui/FormGroup";
-import { PreviewImageWithUpload } from "@/components/common/ui/PreviewImageWithUpload";
 import { Form } from "@/components/ui/Form";
 import { CATEGORY_VALUE, TAG_VALUE } from "@/constants/item";
 import { useUploadWithPreview } from "@/hooks/files/useUploadWithPreview";
 import { CATEGORY_NAME, TAG_NAME } from "@/types/item";
 
 import { useEditItem } from "./hooks/useEditItem";
-import InputImageZone from "./InputImageZone";
+import InputImageZone from "./InputImageZone/InputImageZone";
 
 const FAKE_DATA_CATEGORY_OPTIONS = [
   {
