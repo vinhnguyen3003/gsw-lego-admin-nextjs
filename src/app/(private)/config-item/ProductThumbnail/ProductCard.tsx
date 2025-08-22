@@ -1,3 +1,5 @@
+"use client";
+
 import { SquarePen, Trash2 } from "lucide-react";
 import React, { useState } from "react";
 
@@ -8,7 +10,7 @@ import { Card } from "@/components/ui/Card";
 import { cn } from "@/utils";
 
 import EditItemForm from "../EditItemModal/EditItemForm/EditItemForm";
-import { ThumbnailProductProps } from "./ThumbnailProduct";
+import ThumbnailProduct, { ThumbnailProductProps } from "./ThumbnailProduct";
 
 interface ProductCardProps extends ThumbnailProductProps {
   imageUrl: string;
@@ -65,7 +67,7 @@ const ProductCard = ({
           </ButtonCustom>
         </div>
 
-        <ProductCard
+        <ThumbnailProduct
           imageUrl={imageUrl}
           imageAlt={imageAlt}
           title={title}
@@ -81,8 +83,9 @@ const ProductCard = ({
         titleModal="Edit item"
         onClose={() => setIsOpenEditModal(false)}
         renderBody={<EditItemForm onClose={() => setIsOpenEditModal(false)} />}
-        classNameContent="w-1/2 bg-neutral-100"
+        classNameContent="bg-white max-w-[600px]"
       />
+
       <ConfirmModal
         titleConfirm="Remove"
         titleModal="Remove item"
@@ -90,7 +93,7 @@ const ProductCard = ({
         isOpen={isOpenDeleteModal}
         onClose={() => setIsOpenDeleteModal(false)}
         classNameSubmitWrapper="bg-danger-500 hover:bg-danger-700"
-        classNameContent="w-1/4 bg-neutral-white"
+        classNameContent="max-w-[400px] bg-neutral-white"
         classNameTextSubmitWrapper="text-neutral-white"
         onClickConfirm={() => setIsOpenDeleteModal(false)}
         onClickCancel={() => setIsOpenDeleteModal(false)}

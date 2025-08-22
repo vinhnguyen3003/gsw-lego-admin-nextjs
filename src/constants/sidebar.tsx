@@ -1,11 +1,4 @@
-import {
-  CircleUser,
-  FileClock,
-  History,
-  LayoutDashboard,
-  MessageSquareText,
-  Settings,
-} from "lucide-react";
+import { CircleUser, LayoutDashboard, Settings } from "lucide-react";
 
 import { SidebarProps } from "@/components/common/ui/SidebarCustom/SidebarContentCustom";
 
@@ -34,41 +27,9 @@ const toolSidebarList: SidebarProps[] = [
     alias: "tool",
     children: [
       {
-        title: "History",
-        alias: "history",
-        icon: <History />,
-        children: [
-          {
-            title: "User management",
-            alias: "user-management",
-            icon: <FileClock />,
-          },
-        ],
-      },
-      {
-        title: "Live chat",
-        alias: "live-chat",
-        icon: <MessageSquareText />,
-        children: [
-          {
-            title: "User management",
-            alias: "user-management",
-            icon: <Settings />,
-          },
-        ],
-      },
-
-      {
         title: "Config",
-        alias: "config",
+        alias: "config-item",
         icon: <Settings />,
-        children: [
-          {
-            title: "User management",
-            alias: "user-management",
-            icon: <Settings />,
-          },
-        ],
       },
     ],
   },

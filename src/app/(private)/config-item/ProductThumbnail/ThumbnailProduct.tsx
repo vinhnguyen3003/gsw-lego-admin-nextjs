@@ -14,15 +14,17 @@ export interface ThumbnailProductProps {
   classNameImageWrapper?: string;
 }
 
-const ThumbnailProduct = ({
-  imageUrl,
-  imageAlt,
-  title,
-  description,
-  heightImage,
-  widthImage,
-  classNameImageWrapper,
-}: ThumbnailProductProps) => {
+const ThumbnailProduct = (props: ThumbnailProductProps) => {
+  const {
+    imageUrl,
+    imageAlt,
+    title,
+    description,
+    heightImage,
+    widthImage,
+    classNameImageWrapper,
+  } = props;
+
   return (
     <FlexLayout direction="column" gap="gap-4">
       <div className={cn("h-full w-full", classNameImageWrapper)}>
@@ -34,8 +36,10 @@ const ThumbnailProduct = ({
           className="bg-neutral-white h-auto w-full rounded-xl"
         />
       </div>
+
       <FlexLayout direction="column">
         <h3>{title}</h3>
+
         {description && <h4>{description}</h4>}
       </FlexLayout>
     </FlexLayout>
