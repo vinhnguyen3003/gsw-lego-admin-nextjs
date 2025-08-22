@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { AppContext } from "@/contexts/app/app.context";
 import { cn } from "@/utils";
 
-import { AdminHeader } from "../components/AdminHeader";
+import { AdminHeader } from "../AdminHeader";
 
 const data = [
   {

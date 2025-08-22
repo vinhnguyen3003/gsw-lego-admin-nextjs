@@ -5,7 +5,7 @@ import { InputSearch } from "@/components/common/form/input/InputCustom/InputSea
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 
-import { AdminHeader } from "../components/AdminHeader";
+import { AdminHeader } from "../AdminHeader";
 import ItemList from "./ItemList/ItemList";
 
 export default function ConfigItem() {

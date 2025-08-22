@@ -8,7 +8,7 @@ import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormFieldGroup } from "@/components/common/ui/FormFieldGroup";
 import { FormGroup } from "@/components/common/ui/FormGroup";
 
-import { EditProfileFormDTO } from "../../hooks/useProfileViewForm";
+import { EditProfileFormDTO } from "../hooks/useProfileViewForm";
 
 interface Props {
   form: UseFormReturn<EditProfileFormDTO>;

@@ -6,7 +6,7 @@ import { CancelButton } from "@/components/common/form/button/CancelButton";
 import { SubmitButton } from "@/components/common/form/button/SubmitButton";
 import { Form } from "@/components/ui/Form";
 
-import { ProfileForm } from "../components/ProfileForm";
+import { ProfileForm } from "../ProfileForm";
 import { useEditProfile } from "./hooks";
 
 export default function EditProfileDetail() {
