@@ -26,7 +26,7 @@ const InputImageZone = ({
       ref={imageRef}
       showImage={
         <div
-          className="border-primary-500 bg-primary-100 flex h-40 w-full cursor-pointer items-center justify-center rounded-lg border-2 border-dashed transition-colors hover:bg-yellow-200"
+          className="border-primary-500 bg-primary-100 hover:bg-primary-200 flex h-40 w-full cursor-pointer items-center justify-center rounded-lg border-2 border-dashed transition-colors"
           onClick={handleActionImage}
         >
           {preview && preview.length > 0 ? (
