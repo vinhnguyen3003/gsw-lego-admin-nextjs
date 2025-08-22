@@ -31,5 +31,27 @@ export const useUploadWithPreview = () => {
     return imageRef.current && imageRef.current.click();
   };
 
-  return { imageRef, preview, fileData, onChangeFileInput, handleActionImage };
+  const onRemoveImage = (index: number) => {
+    setPreview((prev) => {
+      const newPreview = [...prev];
+      URL.revokeObjectURL(newPreview[index]);
+      newPreview.splice(index, 1);
+      return newPreview;
+    });
+
+    setFileData((prev) => {
+      const newFiles = [...prev];
+      newFiles.splice(index, 1);
+      return newFiles;
+    });
+  };
+
+  return {
+    imageRef,
+    preview,
+    fileData,
+    onChangeFileInput,
+    handleActionImage,
+    onRemoveImage,
+  };
 };

@@ -1,5 +1,6 @@
 "use client";
 import { Label } from "@radix-ui/react-label";
+import { Plus } from "lucide-react";
 import React from "react";
 
 import { ButtonCustom } from "@/components/common/form/button";
@@ -15,6 +16,7 @@ import { useUploadWithPreview } from "@/hooks/files/useUploadWithPreview";
 import { CATEGORY_NAME, TAG_NAME } from "@/types/item";
 
 import { useEditItem } from "./hooks/useEditItem";
+import InputImageZone from "./InputImageZone";
 
 const FAKE_DATA_CATEGORY_OPTIONS = [
   {
@@ -50,8 +52,13 @@ const EditItemForm = ({ onClose }: props) => {
   const { form, onSubmit } = useEditItem();
   const { handleSubmit, control } = form;
 
-  const { handleActionImage, imageRef, onChangeFileInput, preview } =
-    useUploadWithPreview();
+  const {
+    handleActionImage,
+    imageRef,
+    onChangeFileInput,
+    preview,
+    onRemoveImage,
+  } = useUploadWithPreview();
 
   return (
     <Form {...form}>
@@ -97,18 +104,16 @@ const EditItemForm = ({ onClose }: props) => {
                 </FlexLayout>
               </FlexLayout>
 
-              <PodbrickInputFile
-                handleActionImage={handleActionImage}
-                onChangeFileInput={onChangeFileInput}
-                ref={imageRef}
-              />
-
-              <PreviewImageWithUpload
-                heightImage={140}
-                widthImage={140}
-                onClickRemove={() => console.log("abc")}
-                previewImageList={preview}
-              />
+              <FlexLayout direction="column" gap="gap-4">
+                <Label className="text-base font-semibold">Image Upload</Label>
+                <InputImageZone
+                  handleActionImage={handleActionImage}
+                  onChangeFileInput={onChangeFileInput}
+                  onRemoveImage={onRemoveImage}
+                  preview={preview}
+                  imageRef={imageRef}
+                />
+              </FlexLayout>
             </FlexLayout>
           }
           renderButtonForm={

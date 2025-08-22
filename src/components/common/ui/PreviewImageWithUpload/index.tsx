@@ -8,7 +8,7 @@ interface Props {
   previewImageList: string[];
   heightImage: number;
   widthImage: number;
-  onClickRemove: () => void;
+  onClickRemove: (index: number) => void;
   sizeCloseIcon?: number;
   classNameIcon?: string;
   classNameWrapper?: string;
@@ -51,7 +51,7 @@ export const PreviewImageWithUpload = (props: Props) => {
             "flex items-center justify-center",
             classNameIcon,
           )}
-          onClick={onClickRemove}
+          onClick={() => onClickRemove(index)}
         >
           <XIcon size={sizeCloseIcon} className="cursor-pointer" />
         </div>
