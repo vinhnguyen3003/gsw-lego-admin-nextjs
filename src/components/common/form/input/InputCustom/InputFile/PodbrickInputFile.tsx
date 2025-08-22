@@ -1,5 +1,5 @@
 import { ImageIcon } from "lucide-react";
-import { ChangeEvent, RefObject } from "react";
+import { ChangeEvent, ReactNode, RefObject } from "react";
 
 import { InputFileCustom } from ".";
 
@@ -8,14 +8,17 @@ interface Props {
   // eslint-disable-next-line no-unused-vars
   onChangeFileInput: (e: ChangeEvent<HTMLInputElement>) => void;
   handleActionImage: () => void;
+  showImage?: ReactNode;
 }
 
 export const PodbrickInputFile = (props: Props) => {
-  const { ref, handleActionImage, onChangeFileInput } = props;
+  const { ref, handleActionImage, onChangeFileInput, showImage } = props;
   return (
     <InputFileCustom
       ref={ref}
-      showImage={<ImageIcon onClick={handleActionImage} />}
+      showImage={
+        showImage ? showImage : <ImageIcon onClick={handleActionImage} />
+      }
       onChangeFileInput={onChangeFileInput}
     />
   );

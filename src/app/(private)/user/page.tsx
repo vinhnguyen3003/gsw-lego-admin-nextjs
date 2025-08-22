@@ -9,7 +9,7 @@ import { ConfirmModal } from "@/components/common/ui/Modal/ModalCustom/ConfirmMo
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/Button";
 import { AppContext } from "@/contexts/app/app.context";
 import { cn } from "@/utils";
 
