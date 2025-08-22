@@ -16,37 +16,37 @@ interface DataType {
 const data = [
   {
     name: "Dogbiker",
-    image: "/assets/images/character_mock.png",
+    image: "/assets/images/item_mock.png",
     createdAt: "16:00 26/08/2025",
   },
   {
     name: "Dogbiker1",
-    image: "/assets/images/character_mock.png",
+    image: "/assets/images/item_mock.png",
     createdAt: "16:00 26/08/2025",
   },
   {
     name: "Dogbiker2",
-    image: "/assets/images/character_mock.png",
+    image: "/assets/images/item_mock.png",
     createdAt: "16:00 26/08/2025",
   },
   {
     name: "Dogbiker3",
-    image: "/assets/images/character_mock.png",
+    image: "/assets/images/item_mock.png",
     createdAt: "16:00 26/08/2025",
   },
   {
     name: "Dogbiker4",
-    image: "/assets/images/character_mock.png",
+    image: "/assets/images/item_mock.png",
     createdAt: "16:00 26/08/2025",
   },
   {
     name: "Dogbiker5",
-    image: "/assets/images/character_mock.png",
+    image: "/assets/images/item_mock.png",
     createdAt: "16:00 26/08/2025",
   },
   {
     name: "Dogbiker6",
-    image: "/assets/images/character_mock.png",
+    image: "/assets/images/item_mock.png",
     createdAt: "16:00 26/08/2025",
   },
 ];
