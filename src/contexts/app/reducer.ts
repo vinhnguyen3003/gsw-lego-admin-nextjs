@@ -11,7 +11,7 @@ export const reducer = (
       return {
         ...state,
         isAuthenticated: action.payload.isAuthenticated,
-        username: action.payload.username,
+        systemUser: action.payload.systemUser,
       };
 
     default:
