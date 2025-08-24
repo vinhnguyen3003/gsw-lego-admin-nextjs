@@ -1,8 +1,10 @@
 import axios from "axios";
 import { getCookie } from "cookies-next/client";
+import { deleteCookie } from "cookies-next/server";
 
 import { ACCESS_TOKEN } from "@/constants/auth";
 import { IS_PRODUCTION, STATIC_API_URL } from "@/constants/common";
+import { ApiError } from "@/types/api";
 
 const axiosClient = axios.create({
   baseURL: STATIC_API_URL,
@@ -34,15 +36,14 @@ axiosClient.interceptors.response.use(
     const message = error.response?.data?.message;
 
     if (status === 401) {
-      // deleteCookie(ACCESS_TOKEN);
-      // window.location.reload();
+      deleteCookie(ACCESS_TOKEN);
+      window.location.reload();
     }
     if (!IS_PRODUCTION) console.log(error);
 
-    return Promise.reject({
-      message,
-      status,
-    });
+    const apiError: ApiError = { message, status };
+
+    return Promise.reject(apiError);
   },
 );
 

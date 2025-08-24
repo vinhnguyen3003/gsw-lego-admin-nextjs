@@ -3,9 +3,11 @@ import { setCookie } from "cookies-next/client";
 import { useRouter } from "next/navigation";
 import { useContext } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 import { ACCESS_TOKEN } from "@/constants/auth";
 import { AppContext } from "@/contexts/app/app.context";
+import { handleAxiosError } from "@/helpers/axios";
 import { signInWithCredentialHandlers } from "@/services/auth/authHandlers";
 import { ApiResponse } from "@/types/api";
 import { LoginFormPayload } from "@/types/auth/auth.payload";
@@ -33,7 +35,7 @@ export const useLogin = () => {
         await signInWithCredentialHandlers(data);
 
       if (!response.success) {
-        console.log(response.message);
+        toast.error(response.message);
         return;
       }
 
@@ -48,9 +50,10 @@ export const useLogin = () => {
         },
       });
 
+      toast.success("Login success!");
       router.push("/dashboard");
     } catch (error) {
-      console.log(error);
+      toast.error(handleAxiosError(error));
     }
   };
   return { form, onSubmit };

@@ -10,4 +10,9 @@ export interface SuccessResponse<T> {
   data: T;
 }
 
+export interface ApiError {
+  message: string;
+  status: number;
+}
+
 export type ApiResponse<T> = SuccessResponse<T> | ErrorResponse;
