@@ -1,4 +1,8 @@
+import { deleteCookie } from "cookies-next/client";
 import { SettingsIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useContext } from "react";
+import { toast } from "sonner";
 
 import {
   DropdownMenu,
@@ -8,6 +12,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/DropdownMenu";
+import { ACCESS_TOKEN } from "@/constants/auth";
+import { AppContext } from "@/contexts/app/app.context";
 
 interface DropdownItemType {
   label: string;
@@ -23,8 +29,26 @@ const DROPDOWN_ITEMS: DropdownItemType[] = [
 ];
 
 export const DropdownMenuHeader = () => {
+  const router = useRouter();
+  const { dispatch, state } = useContext(AppContext);
+
+  const handleLogout = () => {
+    deleteCookie(ACCESS_TOKEN);
+    dispatch({
+      type: "SET_AUTHENTICATED",
+      payload: {
+        ...state,
+        isAuthenticated: false,
+        systemUser: state.systemUser,
+      },
+    });
+
+    toast.success("Logout successful!");
+    router.push("/login");
+  };
+
   const handleAction = (item: DropdownItemType) => {
-    console.log(item);
+    if (item.alias === "logout") handleLogout();
   };
 
   return (
