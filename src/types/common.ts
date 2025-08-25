@@ -8,5 +8,5 @@ export enum PAGE_NAMES {
 
 export enum SETTING_DROPDOWN_ALLIAS {
   LOGOUT = "logout",
-  CHANGE_PASSWORD = "chaange-password",
+  CHANGE_PASSWORD = "change-password",
 }
