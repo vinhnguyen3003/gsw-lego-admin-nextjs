@@ -7,15 +7,23 @@ import React, {
   useReducer,
 } from "react";
 
+import { SystemUserType } from "@/types/auth/auth.type";
 import { ContextAction } from "@/types/context";
 
 import { reducer } from "./reducer";
 
 export type ContextActionType = "SET_AUTHENTICATED";
 
+const initialSystemUserValues: SystemUserType = {
+  fullName: "",
+  id: "",
+  status: "",
+  username: "",
+};
+
 export interface AppState {
   isAuthenticated: boolean;
-  username: string;
+  systemUser: SystemUserType;
 }
 
 interface IAppContext {
@@ -25,7 +33,7 @@ interface IAppContext {
 
 const initialState: AppState = {
   isAuthenticated: false,
-  username: "",
+  systemUser: initialSystemUserValues,
 };
 
 export const AppContext = createContext<IAppContext>({

@@ -10,11 +10,5 @@ export const userFormSchema = z.object({
     .regex(usernameRegex, {
       message: "Username must not contain spaces or special characters",
     }),
-  password: z
-    .string()
-    .trim()
-    .min(1, { message: "Password is required" })
-    .regex(usernameRegex, {
-      message: "Username must not contain spaces or special characters",
-    }),
+  password: z.string().trim().min(1, { message: "Password is required" }),
 });

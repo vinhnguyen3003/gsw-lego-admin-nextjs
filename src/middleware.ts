@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable no-unused-vars */
 import { getCookie } from "cookies-next/server";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -23,29 +21,29 @@ export async function middleware(request: NextRequest) {
   const isAuthenticated = Boolean(user) && !checkTokenExpired(user);
 
   // If accessing root '/', redirect based on authentication status
-  // if (pathname === "/") {
-  //   if (isAuthenticated) {
-  //     return NextResponse.redirect(
-  //       new URL(`/${PAGE_LINKS.dashboard}`, request.url),
-  //     );
-  //   } else {
-  //     return NextResponse.redirect(
-  //       new URL(`/${PAGE_LINKS.login}`, request.url),
-  //     );
-  //   }
-  // }
+  if (pathname === "/") {
+    if (isAuthenticated) {
+      return NextResponse.redirect(
+        new URL(`/${PAGE_LINKS.dashboard}`, request.url),
+      );
+    } else {
+      return NextResponse.redirect(
+        new URL(`/${PAGE_LINKS.login}`, request.url),
+      );
+    }
+  }
 
   // If on a public route and already logged in => redirect to dashboard
-  // if (PUBLIC_ROUTES.includes(cleanPath) && isAuthenticated) {
-  //   return NextResponse.redirect(
-  //     new URL(`/${PAGE_LINKS.dashboard}`, request.url),
-  //   );
-  // }
+  if (PUBLIC_ROUTES.includes(cleanPath) && isAuthenticated) {
+    return NextResponse.redirect(
+      new URL(`/${PAGE_LINKS.dashboard}`, request.url),
+    );
+  }
 
   // If on a protected route and not logged in => redirect to login
-  // if (PROTECTED_ROUTES.includes(cleanPath) && !isAuthenticated) {
-  //   return NextResponse.redirect(new URL(`/${PAGE_LINKS.login}`, request.url));
-  // }
+  if (PROTECTED_ROUTES.includes(cleanPath) && !isAuthenticated) {
+    return NextResponse.redirect(new URL(`/${PAGE_LINKS.login}`, request.url));
+  }
 
   // Allow normal access
   return NextResponse.next();
