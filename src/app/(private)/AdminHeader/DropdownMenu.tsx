@@ -8,6 +8,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/DropdownMenu";
+import { useLogout } from "@/hooks/auth/useLogout";
+import { SETTING_DROPDOWN_ALLIAS } from "@/types/common";
 
 interface DropdownItemType {
   label: string;
@@ -17,14 +19,16 @@ interface DropdownItemType {
 const DROPDOWN_ITEMS: DropdownItemType[] = [
   {
     label: "Change Password",
-    alias: "change-password",
+    alias: SETTING_DROPDOWN_ALLIAS.CHANGE_PASSWORD,
   },
-  { label: "Logout", alias: "logout" },
+  { label: "Logout", alias: SETTING_DROPDOWN_ALLIAS.LOGOUT },
 ];
 
 export const DropdownMenuHeader = () => {
+  const { handleLogout } = useLogout();
+
   const handleAction = (item: DropdownItemType) => {
-    console.log(item);
+    if (item.alias === SETTING_DROPDOWN_ALLIAS.LOGOUT) handleLogout();
   };
 
   return (
