@@ -7,7 +7,7 @@ import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPaginat
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
-import { AdminHeader } from "../components/AdminHeader";
+import { AdminHeader } from "../AdminHeader";
 
 const data = [
   {

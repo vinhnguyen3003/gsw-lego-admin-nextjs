@@ -7,7 +7,7 @@ import { SidebarGroupCustom } from "@/components/common/ui/SidebarCustom/Sidebar
 import { SidebarProvider } from "@/components/ui/Sidebar";
 import { cn } from "@/utils";
 
-import { AdminHeader } from "../../components/AdminHeader";
+import { AdminHeader } from "../../AdminHeader";
 import { profileSidebarList } from "./contants/sidebar";
 
 export default function UserLayout({

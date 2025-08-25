@@ -3,8 +3,8 @@
 import { SubmitButton } from "@/components/common/form/button/SubmitButton";
 import { Form } from "@/components/ui/Form";
 
-import { ProfileForm } from "./components/ProfileForm";
 import { useProfileViewForm } from "./hooks/useProfileViewForm";
+import { ProfileForm } from "./ProfileForm";
 
 export default function ProfileDetail() {
   const { form, onSubmit } = useProfileViewForm();

@@ -1,4 +1,4 @@
-import { AdminHeader } from "../components/AdminHeader";
+import { AdminHeader } from "../AdminHeader";
 
 export default function Dashboard() {
   return (
