@@ -14,7 +14,7 @@ import { reducer } from "./reducer";
 
 export type ContextActionType = "SET_AUTHENTICATED";
 
-const initialSystemUserValues: SystemUserType = {
+export const initialSystemUserValues: SystemUserType = {
   fullName: "",
   id: "",
   status: "",

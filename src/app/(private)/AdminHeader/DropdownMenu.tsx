@@ -1,8 +1,4 @@
-import { deleteCookie } from "cookies-next/client";
 import { SettingsIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useContext } from "react";
-import { toast } from "sonner";
 
 import {
   DropdownMenu,
@@ -12,8 +8,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/DropdownMenu";
-import { ACCESS_TOKEN } from "@/constants/auth";
-import { AppContext } from "@/contexts/app/app.context";
+import { useLogout } from "@/hooks/auth/useLogout";
+import { SETTING_DROPDOWN_ALLIAS } from "@/types/common";
 
 interface DropdownItemType {
   label: string;
@@ -23,32 +19,16 @@ interface DropdownItemType {
 const DROPDOWN_ITEMS: DropdownItemType[] = [
   {
     label: "Change Password",
-    alias: "change-password",
+    alias: SETTING_DROPDOWN_ALLIAS.CHANGE_PASSWORD,
   },
-  { label: "Logout", alias: "logout" },
+  { label: "Logout", alias: SETTING_DROPDOWN_ALLIAS.LOGOUT },
 ];
 
 export const DropdownMenuHeader = () => {
-  const router = useRouter();
-  const { dispatch, state } = useContext(AppContext);
-
-  const handleLogout = () => {
-    deleteCookie(ACCESS_TOKEN);
-    dispatch({
-      type: "SET_AUTHENTICATED",
-      payload: {
-        ...state,
-        isAuthenticated: false,
-        systemUser: state.systemUser,
-      },
-    });
-
-    toast.success("Logout successful!");
-    router.push("/login");
-  };
+  const { handleLogout } = useLogout();
 
   const handleAction = (item: DropdownItemType) => {
-    if (item.alias === "logout") handleLogout();
+    if (item.alias === SETTING_DROPDOWN_ALLIAS.LOGOUT) handleLogout();
   };
 
   return (
