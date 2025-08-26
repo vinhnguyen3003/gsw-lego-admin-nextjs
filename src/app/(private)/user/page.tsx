@@ -1,51 +1,17 @@
 "use client";
 
+import { useEffect } from "react";
+
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
+import { SelectRowsPageWithParams } from "@/components/common/form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
-import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
+import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
 import { AdminHeader } from "../AdminHeader";
-
-const data = [
-  {
-    username: "dogbiker",
-    email: "dogbiker123@gmail.com",
-    totalCharacters: "6",
-    orderHistory: "6",
-    action: "Action",
-    leader: { username: "binh", code: "1001203123" },
-  },
-
-  {
-    username: "dogbiker 2",
-    email: "dogbiker123@gmail.com",
-    totalCharacters: "6",
-    orderHistory: "6",
-    action: "Action",
-    leader: { username: "khoa", code: "123123" },
-  },
-
-  {
-    username: "dogbiker 3",
-    email: "dogbiker123@gmail.com",
-    totalCharacters: "6",
-    orderHistory: "6",
-    action: "Action",
-    leader: { username: "tiet", code: "02302" },
-  },
-
-  {
-    username: "dogbiker 4",
-    email: "dogbiker123@gmail.com",
-    totalCharacters: "6",
-    orderHistory: "6",
-    action: "Action",
-    leader: { username: "hau", code: "2323" },
-  },
-];
+import { useGetAllUser } from "./hooks";
 
 const columns: Column[] = [
   { title: "Username", value: "username" },
@@ -82,14 +48,23 @@ const columns: Column[] = [
       </button>
     ),
   },
-  {
-    title: "leader",
-    value: "leader",
-    render: (value) => <p>{value.username}</p>,
-  },
 ];
 
 export default function User() {
+  const { userData, fetchData } = useGetAllUser();
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const tableData = userData.rows.map((user) => ({
+    username: user.user.username,
+    email: user.user.email,
+    totalCharacters: user.totalCharacters,
+    orderHistory: "N/A",
+    status: user.user.status,
+  }));
+
   return (
     <>
       <AdminHeader titlePage="User management" />
@@ -103,8 +78,17 @@ export default function User() {
           <div>
             <PodBrickTable
               columns={columns}
-              data={data}
-              renderFooter={<RowsPageAndPagination />}
+              data={tableData}
+              renderFooter={
+                <div className="grid grid-cols-3 px-6 py-10">
+                  <div className="flex items-center">
+                    <SelectRowsPageWithParams />
+                  </div>
+                  <div className="flex justify-center">
+                    <PobBrickPagination total={userData.total} />
+                  </div>
+                </div>
+              }
             />
           </div>
         </FlexLayout>
