@@ -15,36 +15,33 @@ export const useGetAllUser = () => {
   );
   const searchParams = useSearchParams();
 
-  const fetchData = async () => {
-    try {
-      const queryParams = Object.fromEntries(searchParams.entries());
-
-      const searchValue: GetAllUsersParams = {
-        ...queryParams,
-        offset: queryParams.offset ? Number(queryParams.offset) : undefined,
-        limit: queryParams.rows ? Number(queryParams.rows) : undefined,
-        status: (queryParams.status as USER_STATUS) || undefined,
-      };
-
-      const response = await getAllUsers(searchValue);
-
-      if (!response.success) {
-        toast.error(response.message || "Failed to load users");
-        return;
-      } else {
-        setUserData(response.data);
-        return;
-      }
-    } catch (error) {
-      const errorMessage = handleAxiosError(error);
-      setUserData(DEFAULT_PAGINATION_RESPONSE);
-      toast.error(errorMessage);
-    }
-  };
-
   useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const queryParams = Object.fromEntries(searchParams.entries());
+
+        const searchValue: GetAllUsersParams = {
+          ...queryParams,
+          offset: queryParams.offset ? Number(queryParams.offset) : undefined,
+          limit: queryParams.rows ? Number(queryParams.rows) : undefined,
+          status: (queryParams.status as USER_STATUS) || undefined,
+        };
+
+        const response = await getAllUsers(searchValue);
+
+        if (!response.success) {
+          toast.error(response.message || "Failed to load users");
+          return;
+        }
+        setUserData(response.data);
+      } catch (error) {
+        const errorMessage = handleAxiosError(error);
+        toast.error(errorMessage);
+      }
+    };
+
     fetchData();
   }, [searchParams]);
 
-  return { userData, fetchData };
+  return { userData };
 };
