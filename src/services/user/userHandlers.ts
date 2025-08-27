@@ -1,11 +1,11 @@
 import { ApiResponse } from "@/types/api";
-import { GetAllUsersPayload } from "@/types/user/user.payload";
+import { GetAllUsersParams } from "@/types/user/user.payload";
 import { GetAllUsersResponse } from "@/types/user/user.response";
 
 import { userService } from "./userServices";
 
 export const getAllUsers = async (
-  params?: GetAllUsersPayload,
+  params?: GetAllUsersParams,
 ): Promise<ApiResponse<GetAllUsersResponse>> => {
   const response = await userService.getAllUsers(params);
 
