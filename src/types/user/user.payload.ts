@@ -1,11 +1,6 @@
+import { SearchParamsPayload } from "../common";
 import { USER_STATUS } from "./user.type";
 
-export interface IAllUsersProps {
-  limit?: number;
-  total?: number;
-  offset?: number;
-  fromDate?: string;
-  toDate?: string;
+export interface GetAllUsersPayload extends SearchParamsPayload {
   status?: USER_STATUS;
-  keyword?: string;
 }

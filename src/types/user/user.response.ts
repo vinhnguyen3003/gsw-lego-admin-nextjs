@@ -1,7 +1,7 @@
-import { IUsersProps } from "./user.type";
+import { UserType } from "./user.type";
 
-export interface IGetAllUserProps {
-  rows: IUsersProps[];
+export interface GetAllUsersResponse {
+  rows: UserType[];
   limit: number;
   total: number;
   offset: number;

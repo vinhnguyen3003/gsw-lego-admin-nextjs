@@ -25,8 +25,16 @@ export const MEDIA_QUERY = {
   "2XL": 1536,
   "3XL": 1920,
 };
+
 export const BREAKPOINT = {
   MOBILE: "mobile",
   TABLET: "tablet",
   DESKTOP: "desktop",
+};
+
+export const DEFAULT_PAGINATION_RESPONSE = {
+  rows: [],
+  limit: 0,
+  offset: 0,
+  total: 0,
 };

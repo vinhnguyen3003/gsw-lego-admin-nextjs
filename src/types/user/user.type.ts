@@ -3,7 +3,7 @@ export enum USER_STATUS {
   INACTIVE = "inactive",
 }
 
-export interface IUsersProps {
+export interface UserType {
   user: {
     id: string;
     username: string;
