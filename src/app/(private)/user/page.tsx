@@ -51,18 +51,14 @@ const columns: Column[] = [
 ];
 
 export default function User() {
-  const { userData, fetchData } = useGetAllUser();
+  const { userData } = useGetAllUser();
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const tableData = userData.rows.map((user) => ({
-    username: user.user.username,
-    email: user.user.email,
-    totalCharacters: user.totalCharacters,
+  const tableData = userData.rows.map((item) => ({
+    username: item.user.username,
+    email: item.user.email,
+    totalCharacters: item.totalCharacters,
     orderHistory: "N/A",
-    status: user.user.status,
+    status: item.user.status,
   }));
 
   return (

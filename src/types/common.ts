@@ -11,7 +11,7 @@ export enum SETTING_DROPDOWN_ALLIAS {
   CHANGE_PASSWORD = "change-password",
 }
 
-export interface SearchParamsPayload {
+export interface UserSearchParams {
   limit?: number;
   total?: number;
   offset?: number;
