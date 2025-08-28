@@ -91,21 +91,21 @@ export const ProfileForm = (props: Props) => {
             title="Geographic Information"
             renderFields={
               <FlexLayout direction="column" gap="gap-4">
-                <FormInputText
+                {/* <FormInputText
                   control={control}
                   name="location"
                   label="Location"
                   inputProps={{
                     placeholder: "Type here....",
-                    disabled,
+                    disabled: true,
                   }}
-                />
+                /> */}
 
                 <FormSelectCountry
                   control={control}
                   name="country"
                   label="Country"
-                  disabled
+                  disabled={disabled}
                 />
               </FlexLayout>
             }

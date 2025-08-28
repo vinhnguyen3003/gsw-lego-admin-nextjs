@@ -34,7 +34,7 @@ export default function EditProfileDetail() {
                   onClick={handleCancel}
                   type="button"
                 />
-                <SubmitButton title="Save" />
+                <SubmitButton title="Save" type="submit" />
               </div>
             }
           />

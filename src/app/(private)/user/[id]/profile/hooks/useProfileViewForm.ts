@@ -10,12 +10,12 @@ import { UserDetailResponse } from "@/types/user/user.response";
 import { USER_STATUS } from "@/types/user/user.type";
 
 export interface EditProfileFormDTO {
-  firstName?: string;
-  lastName?: string;
+  firstName: string;
+  lastName: string;
   username: string;
   email: string;
-  location: string;
-  country?: string;
+  // location: string;
+  country: string;
   dateOfBirth: {
     day: string;
     month: string;
@@ -33,7 +33,6 @@ export const editProfileDefaultValues: EditProfileFormDTO = {
   },
   username: "",
   email: "",
-  location: "",
   country: "VN",
 };
 
@@ -76,11 +75,11 @@ export const useProfileViewForm = () => {
         const user = response.data.user;
         const { setValue } = form;
 
-        setValue("firstName", user.firstName);
-        setValue("lastName", user.lastName);
+        setValue("firstName", user.firstName ?? "");
+        setValue("lastName", user.lastName ?? "");
         setValue("username", user.username);
         setValue("email", user.email);
-        setValue("country", user.country);
+        setValue("country", user.country ?? "VN");
         setValue("dateOfBirth.day", String(getDate(convertBirthdate)));
         setValue("dateOfBirth.month", String(getMonth(convertBirthdate) + 1));
         setValue("dateOfBirth.year", String(getYear(convertBirthdate)));
