@@ -1,7 +1,7 @@
 import { VariantProps } from "class-variance-authority";
 import { ComponentProps, ReactNode } from "react";
 
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/Button";
 import { cn } from "@/utils";
 
 export interface Props
