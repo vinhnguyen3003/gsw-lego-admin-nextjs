@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
 import { SelectRowsPageWithParams } from "@/components/common/form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
@@ -24,14 +26,14 @@ const columns: Column[] = [
   },
   {
     title: "Action",
-    value: "username",
-    render: (value: string) => (
-      <p
+    value: "id",
+    render: (userId: string) => (
+      <Link
         className="text-base font-semibold underline"
-        onClick={() => console.log(value)}
+        href={`/user/${userId}/profile`}
       >
         View profile
-      </p>
+      </Link>
     ),
   },
   {
@@ -57,6 +59,7 @@ export default function User() {
     totalCharacters: item.totalCharacters,
     orderHistory: "N/A",
     status: item.user.status,
+    id: item.user.id,
   }));
 
   return (
