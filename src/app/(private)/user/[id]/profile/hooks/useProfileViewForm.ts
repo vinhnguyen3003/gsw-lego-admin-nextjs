@@ -88,7 +88,6 @@ export const useProfileViewForm = () => {
           country: response.data.user.country,
         };
 
-        console.log(userDetailForm);
         form.reset(userDetailForm);
       } catch (error) {
         const errorMessage = handleAxiosError(error);
