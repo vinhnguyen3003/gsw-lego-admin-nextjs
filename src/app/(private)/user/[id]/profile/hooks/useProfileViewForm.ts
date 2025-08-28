@@ -73,22 +73,17 @@ export const useProfileViewForm = () => {
         }
         setUserDetailData(response.data);
         const convertBirthdate = new Date(String(response.data.user.birthdate));
+        const user = response.data.user;
+        const { setValue } = form;
 
-        const userDetailForm: EditProfileFormDTO = {
-          firstName: response.data.user.firstName,
-          lastName: response.data.user.lastName,
-          dateOfBirth: {
-            day: String(getDate(convertBirthdate)),
-            month: String(getMonth(convertBirthdate) + 1),
-            year: String(getYear(convertBirthdate)),
-          },
-          username: response.data.user.username,
-          email: response.data.user.email,
-          location: "",
-          country: response.data.user.country,
-        };
-
-        form.reset(userDetailForm);
+        setValue("firstName", user.firstName);
+        setValue("lastName", user.lastName);
+        setValue("username", user.username);
+        setValue("email", user.email);
+        setValue("country", user.country);
+        setValue("dateOfBirth.day", String(getDate(convertBirthdate)));
+        setValue("dateOfBirth.month", String(getMonth(convertBirthdate) + 1));
+        setValue("dateOfBirth.year", String(getYear(convertBirthdate)));
       } catch (error) {
         const errorMessage = handleAxiosError(error);
         toast.error(errorMessage);

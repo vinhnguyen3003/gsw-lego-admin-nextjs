@@ -34,7 +34,7 @@ import {
 import { useBreakpoints } from "@/hooks/common/useBreakePoints";
 import { cn } from "@/utils/index";
 
-import { Button } from "./Button";
+import { Button } from "./button";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
