@@ -8,6 +8,7 @@ interface Props {
   previewImageList: string[];
   heightImage: number;
   widthImage: number;
+  // eslint-disable-next-line no-unused-vars
   onClickRemove: (index: number) => void;
   sizeCloseIcon?: number;
   classNameIcon?: string;

@@ -6,9 +6,11 @@ import { PreviewImageWithUpload } from "@/components/common/ui/PreviewImageWithU
 
 interface InputImageZoneProps {
   handleActionImage: () => void;
+  // eslint-disable-next-line no-unused-vars
   onChangeFileInput: (e: ChangeEvent<HTMLInputElement>) => void;
   imageRef: RefObject<HTMLInputElement | null>;
   preview: string[];
+  // eslint-disable-next-line no-unused-vars
   onRemoveImage: (index: number) => void;
 }
 
