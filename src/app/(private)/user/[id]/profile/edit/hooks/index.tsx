@@ -43,7 +43,6 @@ export const useEditProfile = () => {
   }, [userDetailData, setValue]);
 
   const onSubmit = async () => {
-    console.log("Submit button was clicked. Form is valid.");
     const { firstName, lastName, dateOfBirth, country } = getValues();
 
     const dataFormPayload: UserInfoPayLoad = {
@@ -58,7 +57,6 @@ export const useEditProfile = () => {
         userDetailData.user.id,
         dataFormPayload,
       );
-      console.log(response);
       if (!response.success) {
         toast.error(response.message || "Failed to update user!");
         return;
