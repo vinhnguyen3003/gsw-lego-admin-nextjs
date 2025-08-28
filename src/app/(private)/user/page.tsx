@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import { useEffect } from "react";
+
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
 import { SelectRowsPageWithParams } from "@/components/common/form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
@@ -11,45 +14,44 @@ import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable"
 import { AdminHeader } from "../AdminHeader";
 import { useGetAllUser } from "./hooks";
 
-const columns: Column[] = [
-  { title: "Username", value: "username" },
-  {
-    title: "Email",
-    value: "email",
-  },
-  { title: "Total Characters", value: "totalCharacters" },
-  {
-    title: "Order history",
-    value: "orderHistory",
-  },
-  {
-    title: "Action",
-    value: "username",
-    render: (value: string) => (
-      <p
-        className="text-base font-semibold underline"
-        onClick={() => console.log(value)}
-      >
-        View profile
-      </p>
-    ),
-  },
-  {
-    title: "Action",
-    value: "",
-    render: (_, row) => (
-      <button
-        className="rounded bg-blue-500 px-3 py-1 text-white"
-        onClick={() => console.log("Edit row:", row)}
-      >
-        Edit
-      </button>
-    ),
-  },
-];
-
 export default function User() {
   const { userData } = useGetAllUser();
+  const columns: Column[] = [
+    { title: "Username", value: "username" },
+    {
+      title: "Email",
+      value: "email",
+    },
+    { title: "Total Characters", value: "totalCharacters" },
+    {
+      title: "Order history",
+      value: "orderHistory",
+    },
+    {
+      title: "Action",
+      value: "id",
+      render: (userId: string) => (
+        <Link
+          className="text-base font-semibold underline"
+          href={`/user/${userId}/profile`}
+        >
+          View profile
+        </Link>
+      ),
+    },
+    {
+      title: "Action",
+      value: "",
+      render: (_, row) => (
+        <button
+          className="rounded bg-blue-500 px-3 py-1 text-white"
+          onClick={() => console.log("Edit row:", row)}
+        >
+          Edit
+        </button>
+      ),
+    },
+  ];
 
   const tableData = userData.rows.map((item) => ({
     username: item.user.username,
@@ -57,6 +59,7 @@ export default function User() {
     totalCharacters: item.totalCharacters,
     orderHistory: "N/A",
     status: item.user.status,
+    id: item.user.id,
   }));
 
   return (
