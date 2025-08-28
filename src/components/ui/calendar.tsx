@@ -8,7 +8,7 @@ import {
 import { ComponentProps, useEffect, useRef } from "react";
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker";
 
-import { Button, buttonVariants } from "@/components/ui/Button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/utils/index";
 
 function Calendar({

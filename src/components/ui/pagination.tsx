@@ -4,7 +4,7 @@ import { ComponentProps } from "react";
 
 import { cn } from "@/utils/index";
 
-import { Button, buttonVariants } from "./Button";
+import { Button, buttonVariants } from "./button";
 
 function Pagination({ className, ...props }: ComponentProps<"nav">) {
   return (

@@ -7,12 +7,6 @@ import { Column } from "@/components/common/ui/TableCustom/DataTable";
 
 import CharacterListTable from "./CharacterListTable";
 
-interface DataType {
-  name: string;
-  image: string;
-  createdAt: string;
-}
-
 const data = [
   {
     name: "Dogbiker",
