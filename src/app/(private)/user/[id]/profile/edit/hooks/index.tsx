@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { getDate, getMonth, getYear } from "date-fns";
+import { format, getDate, getMonth, getYear } from "date-fns";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -11,12 +11,12 @@ import { UserInfoPayLoad } from "@/types/user/user.payload";
 import {
   editProfileDefaultValues,
   EditProfileFormDTO,
-  useProfileViewForm,
 } from "../../hooks/useProfileViewForm";
+import { useUserData } from "../../hooks/useUserData";
 import { editProfileFormSchema } from "../validationSchema";
 
 export const useEditProfile = () => {
-  const { userDetailData } = useProfileViewForm();
+  const { userDetailData } = useUserData();
 
   const form = useForm<EditProfileFormDTO>({
     resolver: zodResolver(editProfileFormSchema),
@@ -44,11 +44,17 @@ export const useEditProfile = () => {
 
   const onSubmit = async () => {
     const { firstName, lastName, dateOfBirth, country } = getValues();
+    const birthdateObject = new Date(
+      Number(dateOfBirth.year),
+      Number(dateOfBirth.month) - 1,
+      Number(dateOfBirth.day),
+    );
+    const formattedBirthdate = format(birthdateObject, "yyyy-MM-dd");
 
     const dataFormPayload: UserInfoPayLoad = {
       firstName,
       lastName,
-      birthdate: `${dateOfBirth.year}-${dateOfBirth.month}-${dateOfBirth.day}`,
+      birthdate: formattedBirthdate,
       country,
     };
 
