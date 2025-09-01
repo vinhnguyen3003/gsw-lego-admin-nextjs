@@ -2,9 +2,6 @@ import { getDate, getMonth, getYear } from "date-fns";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
-
-import { handleAxiosError } from "@/helpers/axios";
 
 import { useUserData } from "./useUserData";
 
@@ -39,7 +36,6 @@ export const useProfileViewForm = () => {
   const router = useRouter();
   const pathname = usePathname();
   const { userDetailData } = useUserData();
-  const user = userDetailData.user;
 
   const form = useForm<EditProfileFormDTO>({
     mode: "onChange",
@@ -49,8 +45,11 @@ export const useProfileViewForm = () => {
   useEffect(() => {
     if (!userDetailData.user.id) return;
 
-    const convertBirthdate = new Date(String(user.birthdate));
+    const user = userDetailData.user;
+
     const { setValue } = form;
+
+    const convertBirthdate = new Date(String(user.birthdate));
 
     setValue("firstName", user.firstName ?? "");
     setValue("lastName", user.lastName ?? "");
@@ -60,7 +59,7 @@ export const useProfileViewForm = () => {
     setValue("dateOfBirth.day", String(getDate(convertBirthdate)));
     setValue("dateOfBirth.month", String(getMonth(convertBirthdate) + 1));
     setValue("dateOfBirth.year", String(getYear(convertBirthdate)));
-  }, [userDetailData]);
+  }, [userDetailData, form]);
 
   const onSubmit = () => {
     router.push(`${pathname}/edit`);

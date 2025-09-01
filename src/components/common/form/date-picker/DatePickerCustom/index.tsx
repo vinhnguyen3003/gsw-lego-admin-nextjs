@@ -12,7 +12,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { FORM_DD_MM_YYYY } from "@/constants/date";
+import { FORMAT_DASH_DD_MM_YYYY } from "@/constants/date";
 import { cn } from "@/utils";
 
 export interface CalendarSelectProps extends ComponentProps<FC<PopoverProps>> {
@@ -55,7 +55,7 @@ export function DatePickerCustom(props: CalendarSelectProps) {
           )}
         >
           <p className="text-base font-normal">
-            {value ? format(value, FORM_DD_MM_YYYY) : placeholder}
+            {value ? format(value, FORMAT_DASH_DD_MM_YYYY) : placeholder}
           </p>
           <CalendarIcon className="h-5 w-5" />
         </Button>

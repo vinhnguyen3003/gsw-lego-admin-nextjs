@@ -23,14 +23,14 @@ const initialValues: UserDetailResponse = {
 export const useUserData = () => {
   const [userDetailData, setUserDetailData] =
     useState<UserDetailResponse>(initialValues);
-  const { id } = useParams();
+  const { id }: { id: string } = useParams();
 
   useEffect(() => {
     if (!id) return;
 
     const fetchData = async () => {
       try {
-        const response = await getUserDetail(String(id));
+        const response = await getUserDetail(id);
 
         if (!response.success) {
           toast.error(response.message || "Failed to load users");
