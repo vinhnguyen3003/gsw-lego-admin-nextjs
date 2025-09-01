@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
+import { FORMAT_DASH_YYYY_MM_DD } from "@/constants/date";
 import { handleAxiosError } from "@/helpers/axios";
 import { updateUserInfo } from "@/services/user/userHandlers";
 import { UserInfoPayLoad } from "@/types/user/user.payload";
@@ -24,12 +25,14 @@ export const useEditProfile = () => {
     defaultValues: editProfileDefaultValues,
   });
 
-  const { setValue, getValues } = form;
+  const { getValues } = form;
 
   useEffect(() => {
     if (!userDetailData.user.id) return;
 
     const user = userDetailData.user;
+    const { setValue } = form;
+
     const convertBirthdate = new Date(String(user.birthdate));
 
     setValue("firstName", user.firstName ?? "");
@@ -40,7 +43,7 @@ export const useEditProfile = () => {
     setValue("dateOfBirth.day", String(getDate(convertBirthdate)));
     setValue("dateOfBirth.month", String(getMonth(convertBirthdate) + 1));
     setValue("dateOfBirth.year", String(getYear(convertBirthdate)));
-  }, [userDetailData, setValue]);
+  }, [userDetailData, form]);
 
   const onSubmit = async () => {
     const { firstName, lastName, dateOfBirth, country } = getValues();
@@ -49,7 +52,8 @@ export const useEditProfile = () => {
       Number(dateOfBirth.month) - 1,
       Number(dateOfBirth.day),
     );
-    const formattedBirthdate = format(birthdateObject, "yyyy-MM-dd");
+
+    const formattedBirthdate = format(birthdateObject, FORMAT_DASH_YYYY_MM_DD);
 
     const dataFormPayload: UserInfoPayLoad = {
       firstName,
@@ -63,10 +67,12 @@ export const useEditProfile = () => {
         userDetailData.user.id,
         dataFormPayload,
       );
+
       if (!response.success) {
         toast.error(response.message || "Failed to update user!");
         return;
       }
+
       toast.success("Information updated successfully!");
     } catch (error) {
       const errorMessage = handleAxiosError(error);

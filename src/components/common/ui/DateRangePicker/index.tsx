@@ -3,7 +3,7 @@ import { format, parse } from "date-fns";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
-import { FORM_DD_MM_YYYY } from "@/constants/date";
+import { FORMAT_DASH_DD_MM_YYYY } from "@/constants/date";
 import { urlQueryParams } from "@/helpers/urlSearchParams";
 
 import { DatePickerCustom } from "../../form/date-picker/DatePickerCustom";
@@ -12,7 +12,7 @@ import { FlexLayout } from "../FlexLayout";
 const convertDateParams = (dateParams: string | null) => {
   if (!dateParams) return undefined;
 
-  return parse(dateParams, FORM_DD_MM_YYYY, new Date());
+  return parse(dateParams, FORMAT_DASH_DD_MM_YYYY, new Date());
 };
 
 export const DateRangePicker = () => {
@@ -53,12 +53,12 @@ export const DateRangePicker = () => {
 
   const handleOnChangeFromDate = (date: Date | undefined) => {
     setFromDate(date);
-    updateQuery("fromDate", date ? format(date, FORM_DD_MM_YYYY) : "");
+    updateQuery("fromDate", date ? format(date, FORMAT_DASH_DD_MM_YYYY) : "");
   };
 
   const handleOnChangeToDate = (date: Date | undefined) => {
     setToDate(date);
-    updateQuery("toDate", date ? format(date, FORM_DD_MM_YYYY) : "");
+    updateQuery("toDate", date ? format(date, FORMAT_DASH_DD_MM_YYYY) : "");
   };
 
   return (
