@@ -15,7 +15,7 @@ export const editProfileFormSchema = z.object({
       message: "Username must not contain spaces or special characters",
     }),
   email: z.email({ message: "Invalid email address" }),
-  location: z.string().trim().min(1, { message: "location is required" }),
+  // location: z.string().trim().min(1, { message: "location is required" }),
   country: z.string().trim().min(1, { message: "country is required" }),
   dateOfBirth: z
     .object({

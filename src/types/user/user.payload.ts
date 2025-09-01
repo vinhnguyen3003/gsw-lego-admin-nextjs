@@ -4,3 +4,10 @@ import { USER_STATUS } from "./user.type";
 export interface GetAllUsersParams extends UserSearchParams {
   status?: USER_STATUS;
 }
+
+export interface UserInfoPayLoad {
+  lastName?: string;
+  firstName?: string;
+  birthdate?: string;
+  country?: string;
+}

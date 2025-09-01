@@ -1,0 +1,51 @@
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+
+import { handleAxiosError } from "@/helpers/axios";
+import { getUserDetail } from "@/services/user/userHandlers";
+import { UserDetailResponse } from "@/types/user/user.response";
+import { USER_STATUS } from "@/types/user/user.type";
+
+const initialValues: UserDetailResponse = {
+  user: {
+    id: "",
+    firstName: "",
+    lastName: "",
+    birthdate: "",
+    username: "",
+    email: "",
+    status: USER_STATUS.ACTIVE,
+    country: "VN",
+  },
+};
+
+export const useUserData = () => {
+  const [userDetailData, setUserDetailData] =
+    useState<UserDetailResponse>(initialValues);
+  const { id } = useParams();
+
+  useEffect(() => {
+    if (!id) return;
+
+    const fetchData = async () => {
+      try {
+        const response = await getUserDetail(String(id));
+
+        if (!response.success) {
+          toast.error(response.message || "Failed to load users");
+          return;
+        }
+
+        setUserDetailData(response.data);
+      } catch (error) {
+        const errorMessage = handleAxiosError(error);
+        toast.error(errorMessage);
+      }
+    };
+
+    fetchData();
+  }, [id]);
+
+  return { userDetailData };
+};
