@@ -26,6 +26,8 @@ export const useUserData = () => {
   const { id } = useParams();
 
   useEffect(() => {
+    if (!id) return;
+
     const fetchData = async () => {
       try {
         const response = await getUserDetail(String(id));
