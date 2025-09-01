@@ -19,3 +19,6 @@ export interface UserSearchParams {
   toDate?: string;
   keyword?: string;
 }
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface putResponse {}

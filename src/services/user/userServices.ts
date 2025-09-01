@@ -9,7 +9,7 @@ export const userService = {
     axiosClient.get("/users", { params }),
   getUserDetail: (params: string): Promise<AxiosResponse> =>
     axiosClient.get(`/users/${params}/details`),
-  putUserInfo: (
+  updateUserInfo: (
     params: UserInfoPayLoad,
     userId: string,
   ): Promise<AxiosResponse> => axiosClient.put(`/users/${userId}`, params),

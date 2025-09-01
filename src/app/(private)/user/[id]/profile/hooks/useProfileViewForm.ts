@@ -47,22 +47,19 @@ export const useProfileViewForm = () => {
   });
 
   useEffect(() => {
-    try {
-      const convertBirthdate = new Date(String(user.birthdate));
-      const { setValue } = form;
+    if (!userDetailData.user.id) return;
 
-      setValue("firstName", user.firstName ?? "");
-      setValue("lastName", user.lastName ?? "");
-      setValue("username", user.username);
-      setValue("email", user.email);
-      setValue("country", user.country ?? "VN");
-      setValue("dateOfBirth.day", String(getDate(convertBirthdate)));
-      setValue("dateOfBirth.month", String(getMonth(convertBirthdate) + 1));
-      setValue("dateOfBirth.year", String(getYear(convertBirthdate)));
-    } catch (error) {
-      const errorMessage = handleAxiosError(error);
-      toast.error(errorMessage);
-    }
+    const convertBirthdate = new Date(String(user.birthdate));
+    const { setValue } = form;
+
+    setValue("firstName", user.firstName ?? "");
+    setValue("lastName", user.lastName ?? "");
+    setValue("username", user.username);
+    setValue("email", user.email);
+    setValue("country", user.country ?? "VN");
+    setValue("dateOfBirth.day", String(getDate(convertBirthdate)));
+    setValue("dateOfBirth.month", String(getMonth(convertBirthdate) + 1));
+    setValue("dateOfBirth.year", String(getYear(convertBirthdate)));
   }, [userDetailData]);
 
   const onSubmit = () => {

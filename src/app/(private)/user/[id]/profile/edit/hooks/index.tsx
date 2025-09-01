@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { handleAxiosError } from "@/helpers/axios";
-import { putUserInfo } from "@/services/user/userHandlers";
+import { updateUserInfo } from "@/services/user/userHandlers";
 import { UserInfoPayLoad } from "@/types/user/user.payload";
 
 import {
@@ -27,19 +27,19 @@ export const useEditProfile = () => {
   const { setValue, getValues } = form;
 
   useEffect(() => {
-    if (userDetailData.user.id) {
-      const user = userDetailData.user;
-      const convertBirthdate = new Date(String(user.birthdate));
+    if (!userDetailData.user.id) return;
 
-      setValue("firstName", user.firstName ?? "");
-      setValue("lastName", user.lastName ?? "");
-      setValue("username", user.username);
-      setValue("email", user.email);
-      setValue("country", user.country ?? "VN");
-      setValue("dateOfBirth.day", String(getDate(convertBirthdate)));
-      setValue("dateOfBirth.month", String(getMonth(convertBirthdate) + 1));
-      setValue("dateOfBirth.year", String(getYear(convertBirthdate)));
-    }
+    const user = userDetailData.user;
+    const convertBirthdate = new Date(String(user.birthdate));
+
+    setValue("firstName", user.firstName ?? "");
+    setValue("lastName", user.lastName ?? "");
+    setValue("username", user.username);
+    setValue("email", user.email);
+    setValue("country", user.country ?? "VN");
+    setValue("dateOfBirth.day", String(getDate(convertBirthdate)));
+    setValue("dateOfBirth.month", String(getMonth(convertBirthdate) + 1));
+    setValue("dateOfBirth.year", String(getYear(convertBirthdate)));
   }, [userDetailData, setValue]);
 
   const onSubmit = async () => {
@@ -59,7 +59,7 @@ export const useEditProfile = () => {
     };
 
     try {
-      const response = await putUserInfo(
+      const response = await updateUserInfo(
         userDetailData.user.id,
         dataFormPayload,
       );

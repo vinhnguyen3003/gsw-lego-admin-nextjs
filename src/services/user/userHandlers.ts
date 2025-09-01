@@ -1,4 +1,5 @@
 import { ApiResponse } from "@/types/api";
+import { putResponse } from "@/types/common";
 import { GetAllUsersParams, UserInfoPayLoad } from "@/types/user/user.payload";
 import {
   GetAllUsersResponse,
@@ -23,11 +24,11 @@ export const getUserDetail = async (
   return response.data;
 };
 
-export const putUserInfo = async (
+export const updateUserInfo = async (
   userId: string,
   params: UserInfoPayLoad,
-): Promise<ApiResponse<Record<string, never>>> => {
-  const response = await userService.putUserInfo(params, userId);
+): Promise<ApiResponse<putResponse>> => {
+  const response = await userService.updateUserInfo(params, userId);
 
   return response.data;
 };
