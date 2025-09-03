@@ -6,7 +6,6 @@ import { toast } from "sonner";
 
 import { handleAxiosError } from "@/helpers/axios";
 import { banAccount, unbanAccount } from "@/services/user/userHandlers";
-import { BanAccountPayLoad } from "@/types/user/user.payload";
 import { USER_STATUS } from "@/types/user/user.type";
 
 import { useUserData } from "../../profile/hooks/useUserData";
@@ -50,9 +49,15 @@ export const useBanAccount = () => {
     setCurrentStatus(user.status);
   }, [userDetailData, form, setValue]);
 
-  const handleBanAccount = async (dataBanAccountPayLoad: BanAccountPayLoad) => {
+  const handleBanAccount = async ({
+    userId,
+    status,
+  }: {
+    userId: string;
+    status: USER_STATUS;
+  }) => {
     try {
-      const response = await banAccount(dataBanAccountPayLoad);
+      const response = await banAccount({ userId, status });
       if (!response.success) {
         toast.error("Can't ban account!");
         return;
@@ -67,11 +72,15 @@ export const useBanAccount = () => {
     }
   };
 
-  const handleUnbanAccount = async (
-    dataUnbanAccountPayLoad: BanAccountPayLoad,
-  ) => {
+  const handleUnbanAccount = async ({
+    userId,
+    status,
+  }: {
+    userId: string;
+    status: USER_STATUS;
+  }) => {
     try {
-      const response = await unbanAccount(dataUnbanAccountPayLoad);
+      const response = await unbanAccount({ userId, status });
       if (!response.success) {
         toast.error("Can't unban account!");
         return;
@@ -91,20 +100,10 @@ export const useBanAccount = () => {
 
     const user = userDetailData.user;
 
-    const dataBanAccountPayLoad: BanAccountPayLoad = {
-      userId: user.id,
-      status: USER_STATUS.SUSPENDED,
-    };
-
-    const dataUnbanAccountPayLoad: BanAccountPayLoad = {
-      userId: user.id,
-      status: USER_STATUS.ACTIVE,
-    };
-
     if (currentStatus === USER_STATUS.SUSPENDED) {
-      handleUnbanAccount(dataUnbanAccountPayLoad);
+      handleUnbanAccount({ userId: user.id, status: USER_STATUS.ACTIVE });
     } else {
-      handleBanAccount(dataBanAccountPayLoad);
+      handleBanAccount({ userId: user.id, status: USER_STATUS.SUSPENDED });
     }
   };
 

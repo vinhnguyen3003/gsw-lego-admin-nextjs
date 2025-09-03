@@ -10,7 +10,6 @@ import {
   BanAccountResponse,
   getAllCharacterByUserIdResponse,
   GetAllUsersResponse,
-  UnbanAccountResponse,
   UserDetailResponse,
 } from "@/types/user/user.response";
 
@@ -57,7 +56,7 @@ export const banAccount = async (
 
 export const unbanAccount = async (
   params: BanAccountPayLoad,
-): Promise<ApiResponse<UnbanAccountResponse>> => {
+): Promise<ApiResponse<null>> => {
   const response = await userService.unbanAccount(params);
 
   return response.data;

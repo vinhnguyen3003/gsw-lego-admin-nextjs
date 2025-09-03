@@ -1,0 +1,33 @@
+import Link from "next/link";
+import React from "react";
+
+import { USER_STATUS } from "@/types/user/user.type";
+
+const UserInfoAction = ({
+  id,
+  status,
+}: {
+  id: string;
+  status: USER_STATUS;
+}) => {
+  return (
+    <div className="flex items-center gap-2 text-base font-semibold">
+      <Link className="underline" href={`/user/${id}/profile`}>
+        View Profile
+      </Link>
+      <span>|</span>
+      <Link
+        className={
+          status === USER_STATUS.SUSPENDED
+            ? "text-success-700 font-semibold"
+            : "text-danger-500 font-semibold"
+        }
+        href={`/user/${id}/ban-account`}
+      >
+        {status === USER_STATUS.SUSPENDED ? "UnBan Account" : "Ban Account"}
+      </Link>
+    </div>
+  );
+};
+
+export default UserInfoAction;

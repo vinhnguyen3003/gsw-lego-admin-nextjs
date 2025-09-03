@@ -18,6 +18,43 @@ const BanAccountPage = () => {
 
   const isBanAccount = watch("isBanAccount");
 
+  const renderStatusButton =
+    currentStatus === USER_STATUS.SUSPENDED ? (
+      <ButtonCustom
+        className={cn(
+          !isBanAccount
+            ? "bg-neutral-300 hover:bg-neutral-300"
+            : "bg-neutral-black hover:bg-neutral-700",
+        )}
+        disabled={!isBanAccount}
+      >
+        <p
+          className={cn(
+            "text-base font-semibold",
+            !isBanAccount ? "text-neutral-500" : "text-white",
+          )}
+        >
+          Unban account
+        </p>
+      </ButtonCustom>
+    ) : (
+      <ButtonCustom
+        className={cn(
+          !isBanAccount ? "bg-neutral-300 hover:bg-neutral-300" : "",
+        )}
+        disabled={!isBanAccount}
+      >
+        <p
+          className={cn(
+            "text-base font-semibold",
+            !isBanAccount ? "text-neutral-500" : "text-black",
+          )}
+        >
+          Ban account
+        </p>
+      </ButtonCustom>
+    );
+
   return (
     <main>
       <Form {...form}>
@@ -51,43 +88,7 @@ const BanAccountPage = () => {
                 />
               </FlexLayout>
             }
-            renderButtonForm={
-              currentStatus === USER_STATUS.SUSPENDED ? (
-                <ButtonCustom
-                  className={cn(
-                    !isBanAccount
-                      ? "bg-neutral-300 hover:bg-neutral-300"
-                      : "bg-neutral-black hover:bg-neutral-700",
-                  )}
-                  disabled={!isBanAccount}
-                >
-                  <p
-                    className={cn(
-                      "text-base font-semibold",
-                      !isBanAccount ? "text-neutral-500" : "text-white",
-                    )}
-                  >
-                    Unban account
-                  </p>
-                </ButtonCustom>
-              ) : (
-                <ButtonCustom
-                  className={cn(
-                    !isBanAccount ? "bg-neutral-300 hover:bg-neutral-300" : "",
-                  )}
-                  disabled={!isBanAccount}
-                >
-                  <p
-                    className={cn(
-                      "text-base font-semibold",
-                      !isBanAccount ? "text-neutral-500" : "text-black",
-                    )}
-                  >
-                    Ban account
-                  </p>
-                </ButtonCustom>
-              )
-            }
+            renderButtonForm={renderStatusButton}
           />
         </form>
       </Form>

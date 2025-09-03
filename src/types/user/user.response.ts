@@ -14,6 +14,3 @@ export interface getAllCharacterByUserIdResponse
 export interface BanAccountResponse {
   reason: string;
 }
-
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface UnbanAccountResponse {}

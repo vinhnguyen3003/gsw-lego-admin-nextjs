@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
 import { SelectRowsPageWithParams } from "@/components/common/form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
@@ -13,6 +11,7 @@ import { USER_STATUS } from "@/types/user/user.type";
 
 import { AdminHeader } from "../AdminHeader";
 import { useGetAllUser } from "./hooks";
+import UserInfoAction from "./UserInfoAction";
 
 const columns: Column[] = [
   { title: "Username", value: "username" },
@@ -29,24 +28,7 @@ const columns: Column[] = [
     title: "Action",
     value: "",
     render: (_, row: { id: string; status: USER_STATUS }) => (
-      <div className="flex items-center gap-2 text-base font-semibold">
-        <Link className="underline" href={`/user/${row.id}/profile`}>
-          View Profile
-        </Link>
-        <span>|</span>
-        <Link
-          className={
-            row.status === USER_STATUS.SUSPENDED
-              ? "text-success-700 font-semibold"
-              : "text-danger-500 font-semibold"
-          }
-          href={`/user/${row.id}/ban-account`}
-        >
-          {row.status === USER_STATUS.SUSPENDED
-            ? "UnBan Account"
-            : "Ban Account"}
-        </Link>
-      </div>
+      <UserInfoAction id={row.id} status={row.status} />
     ),
   },
 ];
