@@ -1,4 +1,4 @@
-import { UserDetailType, UserType } from "./user.type";
+import { CharacterType, UserDetailType, UserType } from "./user.type";
 
 export interface GetAllUsersResponse {
   rows: UserType[];
@@ -9,4 +9,10 @@ export interface GetAllUsersResponse {
 
 export interface UserDetailResponse {
   user: UserDetailType;
+}
+export interface getAllCharacterByUserIdResponse {
+  rows: CharacterType[];
+  limit: number;
+  total: number;
+  offset: number;
 }

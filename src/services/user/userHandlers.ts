@@ -1,7 +1,12 @@
 import { ApiResponse } from "@/types/api";
 import { putResponse } from "@/types/common";
-import { GetAllUsersParams, UserInfoPayLoad } from "@/types/user/user.payload";
 import {
+  GetAllCharacterByUserIdParams,
+  GetAllUsersParams,
+  UserInfoPayLoad,
+} from "@/types/user/user.payload";
+import {
+  getAllCharacterByUserIdResponse,
   GetAllUsersResponse,
   UserDetailResponse,
 } from "@/types/user/user.response";
@@ -29,6 +34,13 @@ export const updateUserInfo = async (
   params: UserInfoPayLoad,
 ): Promise<ApiResponse<putResponse>> => {
   const response = await userService.updateUserInfo(params, userId);
+
+  return response.data;
+};
+export const getAllCharacterByUserId = async (
+  params: GetAllCharacterByUserIdParams,
+): Promise<ApiResponse<getAllCharacterByUserIdResponse>> => {
+  const response = await userService.getAllCharacterByUserId(params);
 
   return response.data;
 };
