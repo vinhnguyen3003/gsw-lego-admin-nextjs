@@ -11,3 +11,9 @@ export interface UserDetailResponse {
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface getAllCharacterByUserIdResponse
   extends PaginatedResponse<CharacterType[]> {}
+export interface BanAccountResponse {
+  reason: string;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface UnbanAccountResponse {}

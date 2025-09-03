@@ -2,6 +2,7 @@
 export enum USER_STATUS {
   ACTIVE = "active",
   INACTIVE = "inactive",
+  SUSPENDED = "suspended",
 }
 
 export interface UserDetailType {

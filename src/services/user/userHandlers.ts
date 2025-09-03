@@ -1,13 +1,16 @@
 import { ApiResponse } from "@/types/api";
 import { putResponse } from "@/types/common";
 import {
+  BanAccountPayLoad,
   GetAllCharacterByUserIdParams,
   GetAllUsersParams,
   UserInfoPayLoad,
 } from "@/types/user/user.payload";
 import {
+  BanAccountResponse,
   getAllCharacterByUserIdResponse,
   GetAllUsersResponse,
+  UnbanAccountResponse,
   UserDetailResponse,
 } from "@/types/user/user.response";
 
@@ -41,6 +44,21 @@ export const getAllCharacterByUserId = async (
   params: GetAllCharacterByUserIdParams,
 ): Promise<ApiResponse<getAllCharacterByUserIdResponse>> => {
   const response = await userService.getAllCharacterByUserId(params);
+
+  return response.data;
+};
+export const banAccount = async (
+  params: BanAccountPayLoad,
+): Promise<ApiResponse<BanAccountResponse>> => {
+  const response = await userService.banAccount(params);
+
+  return response.data;
+};
+
+export const unbanAccount = async (
+  params: BanAccountPayLoad,
+): Promise<ApiResponse<UnbanAccountResponse>> => {
+  const response = await userService.unbanAccount(params);
 
   return response.data;
 };
