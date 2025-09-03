@@ -33,12 +33,12 @@ const columns: Column[] = [
         <Link className="underline" href={`/user/${row.id}/profile`}>
           View Profile
         </Link>
-        <span className="text-gray-400">|</span>
+        <span>|</span>
         <Link
           className={
             row.status === USER_STATUS.SUSPENDED
-              ? "text-green-600"
-              : "text-red-500"
+              ? "text-success-700 font-semibold"
+              : "text-danger-500 font-semibold"
           }
           href={`/user/${row.id}/ban-account`}
         >
