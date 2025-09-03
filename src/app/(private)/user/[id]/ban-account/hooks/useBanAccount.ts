@@ -101,10 +101,10 @@ export const useBanAccount = () => {
       status: USER_STATUS.ACTIVE,
     };
 
-    if (currentStatus !== USER_STATUS.SUSPENDED) {
-      handleBanAccount(dataBanAccountPayLoad);
-    } else {
+    if (currentStatus === USER_STATUS.SUSPENDED) {
       handleUnbanAccount(dataUnbanAccountPayLoad);
+    } else {
+      handleBanAccount(dataBanAccountPayLoad);
     }
   };
 

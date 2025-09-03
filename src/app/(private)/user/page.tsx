@@ -9,6 +9,7 @@ import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
+import { USER_STATUS } from "@/types/user/user.type";
 
 import { AdminHeader } from "../AdminHeader";
 import { useGetAllUser } from "./hooks";
@@ -26,26 +27,26 @@ const columns: Column[] = [
   },
   {
     title: "Action",
-    value: "id",
-    render: (userId: string) => (
-      <Link
-        className="text-base font-semibold underline"
-        href={`/user/${userId}/profile`}
-      >
-        View profile
-      </Link>
-    ),
-  },
-  {
-    title: "Action",
     value: "",
-    render: (_, row) => (
-      <button
-        className="rounded bg-blue-500 px-3 py-1 text-white"
-        onClick={() => console.log("Edit row:", row)}
-      >
-        Edit
-      </button>
+    render: (_, row: { id: string; status: USER_STATUS }) => (
+      <div className="flex items-center gap-2 text-base font-semibold">
+        <Link className="underline" href={`/user/${row.id}/profile`}>
+          View Profile
+        </Link>
+        <span className="text-gray-400">|</span>
+        <Link
+          className={
+            row.status === USER_STATUS.SUSPENDED
+              ? "text-green-600"
+              : "text-red-500"
+          }
+          href={`/user/${row.id}/ban-account`}
+        >
+          {row.status === USER_STATUS.SUSPENDED
+            ? "UnBan Account"
+            : "Ban Account"}
+        </Link>
+      </div>
     ),
   },
 ];

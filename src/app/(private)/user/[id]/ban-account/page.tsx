@@ -44,31 +44,15 @@ const BanAccountPage = () => {
                   name="isBanAccount"
                   control={control}
                   checkboxLabel={
-                    currentStatus !== USER_STATUS.SUSPENDED
-                      ? "I want to ban this account"
-                      : "I want to unban this account"
+                    currentStatus === USER_STATUS.SUSPENDED
+                      ? "I want to unban this account"
+                      : "I want to ban this account"
                   }
                 />
               </FlexLayout>
             }
             renderButtonForm={
-              currentStatus !== USER_STATUS.SUSPENDED ? (
-                <ButtonCustom
-                  className={cn(
-                    !isBanAccount ? "bg-neutral-300 hover:bg-neutral-300" : "",
-                  )}
-                  disabled={!isBanAccount}
-                >
-                  <p
-                    className={cn(
-                      "text-base font-semibold",
-                      !isBanAccount ? "text-neutral-500" : "text-black",
-                    )}
-                  >
-                    Ban account
-                  </p>
-                </ButtonCustom>
-              ) : (
+              currentStatus === USER_STATUS.SUSPENDED ? (
                 <ButtonCustom
                   className={cn(
                     !isBanAccount
@@ -84,6 +68,22 @@ const BanAccountPage = () => {
                     )}
                   >
                     Unban account
+                  </p>
+                </ButtonCustom>
+              ) : (
+                <ButtonCustom
+                  className={cn(
+                    !isBanAccount ? "bg-neutral-300 hover:bg-neutral-300" : "",
+                  )}
+                  disabled={!isBanAccount}
+                >
+                  <p
+                    className={cn(
+                      "text-base font-semibold",
+                      !isBanAccount ? "text-neutral-500" : "text-black",
+                    )}
+                  >
+                    Ban account
                   </p>
                 </ButtonCustom>
               )
