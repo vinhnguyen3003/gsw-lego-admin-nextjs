@@ -11,7 +11,7 @@ import { USER_STATUS } from "@/types/user/user.type";
 
 import { AdminHeader } from "../AdminHeader";
 import { useGetAllUser } from "./hooks";
-import UserInfoAction from "./UserInfoAction";
+import UserInfoAction, { UserType } from "./UserInfoAction";
 
 const columns: Column[] = [
   { title: "Username", value: "username" },
@@ -27,9 +27,7 @@ const columns: Column[] = [
   {
     title: "Action",
     value: "",
-    render: (_, row: { id: string; status: USER_STATUS }) => (
-      <UserInfoAction id={row.id} status={row.status} />
-    ),
+    render: (_, row: UserType) => <UserInfoAction UserInfo={row} />,
   },
 ];
 

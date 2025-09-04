@@ -36,18 +36,16 @@ export const useBanAccount = () => {
     defaultValues,
   });
 
-  const { setValue } = form;
-
   useEffect(() => {
     if (!userDetailData.user.id) return;
-
+    const { setValue } = form;
     const user = userDetailData.user;
 
     setValue("username", user.username);
     setValue("email", user.email);
 
     setCurrentStatus(user.status);
-  }, [userDetailData, form, setValue]);
+  }, [userDetailData, form]);
 
   const handleBanAccount = async ({
     userId,
@@ -102,9 +100,10 @@ export const useBanAccount = () => {
 
     if (currentStatus === USER_STATUS.SUSPENDED) {
       handleUnbanAccount({ userId: user.id, status: USER_STATUS.ACTIVE });
-    } else {
-      handleBanAccount({ userId: user.id, status: USER_STATUS.SUSPENDED });
+      return;
     }
+
+    handleBanAccount({ userId: user.id, status: USER_STATUS.SUSPENDED });
   };
 
   return { form, onSubmit, currentStatus };

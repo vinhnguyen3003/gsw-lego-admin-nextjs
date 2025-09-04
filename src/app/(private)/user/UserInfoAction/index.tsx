@@ -3,13 +3,13 @@ import React from "react";
 
 import { USER_STATUS } from "@/types/user/user.type";
 
-const UserInfoAction = ({
-  id,
-  status,
-}: {
+export interface UserType {
   id: string;
   status: USER_STATUS;
-}) => {
+}
+
+const UserInfoAction = ({ UserInfo }: { UserInfo: UserType }) => {
+  const { id, status } = UserInfo;
   return (
     <div className="flex items-center gap-2 text-base font-semibold">
       <Link className="underline" href={`/user/${id}/profile`}>
