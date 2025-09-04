@@ -3,7 +3,7 @@ import "@/styles/index.css";
 import type { Metadata } from "next";
 import { ReactNode } from "react";
 
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/Sonner";
 import { AppContextProvider } from "@/contexts/app/app.context";
 
 export const metadata: Metadata = {

@@ -5,7 +5,7 @@ import {
   TableBody,
   TableCaption,
   TableHeader,
-} from "@/components/ui/table";
+} from "@/components/ui/Table";
 
 interface TableProps {
   tableRowHeader: ReactNode;

@@ -6,7 +6,7 @@ import {
   TableFooter,
   TableHead,
   TableRow,
-} from "@/components/ui/table";
+} from "@/components/ui/Table";
 import { cn } from "@/utils";
 
 import { TableCustom } from ".";
