@@ -1,6 +1,6 @@
 import { CheckboxProps } from "@radix-ui/react-checkbox";
 
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@/components/ui/Checkbox";
 import { cn } from "@/utils";
 
 interface Props extends CheckboxProps {
