@@ -1,6 +1,10 @@
 import { AxiosResponse } from "axios";
 
-import { GetAllUsersParams, UserInfoPayLoad } from "@/types/user/user.payload";
+import {
+  GetAllCharacterByUserIdParams,
+  GetAllUsersParams,
+  UserInfoPayLoad,
+} from "@/types/user/user.payload";
 
 import axiosClient from "..";
 
@@ -13,4 +17,7 @@ export const userService = {
     params: UserInfoPayLoad,
     userId: string,
   ): Promise<AxiosResponse> => axiosClient.put(`/users/${userId}`, params),
+  getAllCharacterByUserId: (
+    params: GetAllCharacterByUserIdParams,
+  ): Promise<AxiosResponse> => axiosClient.get("/characters", { params }),
 };

@@ -11,3 +11,7 @@ export interface UserInfoPayLoad {
   birthdate?: string;
   country?: string;
 }
+
+export interface GetAllCharacterByUserIdParams extends UserSearchParams {
+  userId: string;
+}

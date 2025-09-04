@@ -1,12 +1,13 @@
-import { UserDetailType, UserType } from "./user.type";
+import { PaginatedResponse } from "../common";
+import { CharacterType, UserDetailType, UserType } from "./user.type";
 
-export interface GetAllUsersResponse {
-  rows: UserType[];
-  limit: number;
-  total: number;
-  offset: number;
-}
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface GetAllUsersResponse extends PaginatedResponse<UserType[]> {}
 
 export interface UserDetailResponse {
   user: UserDetailType;
 }
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface getAllCharacterByUserIdResponse
+  extends PaginatedResponse<CharacterType[]> {}
