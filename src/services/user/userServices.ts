@@ -1,6 +1,7 @@
 import { AxiosResponse } from "axios";
 
 import {
+  BanAccountPayLoad,
   GetAllCharacterByUserIdParams,
   GetAllUsersParams,
   UserInfoPayLoad,
@@ -20,4 +21,8 @@ export const userService = {
   getAllCharacterByUserId: (
     params: GetAllCharacterByUserIdParams,
   ): Promise<AxiosResponse> => axiosClient.get("/characters", { params }),
+  banAccount: (params: BanAccountPayLoad): Promise<AxiosResponse> =>
+    axiosClient.post("/users/ban", params),
+  unbanAccount: (params: BanAccountPayLoad): Promise<AxiosResponse> =>
+    axiosClient.post("/users/unban", params),
 };

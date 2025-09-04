@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
 import { SelectRowsPageWithParams } from "@/components/common/form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
@@ -12,6 +10,7 @@ import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable"
 
 import { AdminHeader } from "../AdminHeader";
 import { useGetAllUser } from "./hooks";
+import UserInfoAction, { UserType } from "./UserInfoAction";
 
 const columns: Column[] = [
   { title: "Username", value: "username" },
@@ -26,27 +25,8 @@ const columns: Column[] = [
   },
   {
     title: "Action",
-    value: "id",
-    render: (userId: string) => (
-      <Link
-        className="text-base font-semibold underline"
-        href={`/user/${userId}/profile`}
-      >
-        View profile
-      </Link>
-    ),
-  },
-  {
-    title: "Action",
     value: "",
-    render: (_, row) => (
-      <button
-        className="rounded bg-blue-500 px-3 py-1 text-white"
-        onClick={() => console.log("Edit row:", row)}
-      >
-        Edit
-      </button>
-    ),
+    render: (_, row: UserType) => <UserInfoAction userInfo={row} />,
   },
 ];
 

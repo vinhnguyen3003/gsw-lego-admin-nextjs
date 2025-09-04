@@ -15,3 +15,9 @@ export interface UserInfoPayLoad {
 export interface GetAllCharacterByUserIdParams extends UserSearchParams {
   userId: string;
 }
+
+export interface BanAccountPayLoad {
+  userId: string;
+  status: USER_STATUS;
+  reason?: string;
+}
