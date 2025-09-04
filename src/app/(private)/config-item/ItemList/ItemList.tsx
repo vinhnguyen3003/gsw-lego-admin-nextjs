@@ -5,18 +5,12 @@ import { toast } from "sonner";
 
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
+import { STATIC_ASSETS_URL } from "@/constants/common";
+import { handleAxiosError } from "@/helpers/axios";
 import { getAllItems } from "@/services/user/userHandlers";
 import { ResponseItemType } from "@/types/user/user.type";
 
 import ProductCard from "../ProductThumbnail/ProductCard";
-
-const PRODUCT_THUMBNAIL_DATA = () => {
-  return Array.from({ length: 10 }, (el) => ({
-    title: `Axe${el}`,
-    imageUrl: "/assets/images/item_mock.png",
-    imageAlt: `alt${el}`,
-  }));
-};
 
 const defaultValues = {
   _id: "",
@@ -38,30 +32,35 @@ const defaultValues = {
 const ItemList = () => {
   const [items, setItems] = useState<ResponseItemType[]>([defaultValues]);
 
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       const response = await getAllItems();
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await getAllItems();
 
-  //       if (!response.success) {
-  //         toast.error("Faile to load items!");
-  //         return;
-  //       }
+        if (!response.success) {
+          toast.error("Faile to load items!");
+          return;
+        }
+        console.log(response.data);
+        setItems(response.data.rows);
+      } catch (error) {
+        const errorMessage = handleAxiosError(error);
+        toast.error(errorMessage);
+      }
+    };
 
-  //       setItems(response.data);
-  //     } catch (error) {}
-  //   };
-  // }, [third]);
+    fetchData();
+  }, []);
 
   return (
     <FlexLayout className="bg-neutral-white" direction="column">
       <div className="grid grid-cols-1 gap-5 gap-y-12 rounded-xl px-4 py-6 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-        {PRODUCT_THUMBNAIL_DATA().map((Card, index) => (
+        {items.map((Card, index) => (
           <ProductCard
             key={index}
-            title={Card.title}
-            imageUrl={Card.imageUrl}
-            imageAlt={Card.imageAlt}
+            title={Card.name}
+            imageUrl={`${STATIC_ASSETS_URL}${Card.image.display}`}
+            imageAlt={Card.name}
             widthImage={140}
             heightImage={140}
           />
