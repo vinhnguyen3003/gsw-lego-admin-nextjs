@@ -1,18 +1,13 @@
+import { UserTableResponse } from "../common";
 import { CharacterType, UserDetailType, UserType } from "./user.type";
 
-export interface GetAllUsersResponse {
-  rows: UserType[];
-  limit: number;
-  total: number;
-  offset: number;
-}
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface GetAllUsersResponse extends UserTableResponse<UserType[]> {}
 
 export interface UserDetailResponse {
   user: UserDetailType;
 }
-export interface getAllCharacterByUserIdResponse {
-  rows: CharacterType[];
-  limit: number;
-  total: number;
-  offset: number;
-}
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface getAllCharacterByUserIdResponse
+  extends UserTableResponse<CharacterType[]> {}

@@ -55,7 +55,13 @@ const CharacterList = () => {
     { title: "Created time", value: "createdAt" },
   ];
 
-  return <CharacterListTable data={tableData} columns={column} />;
+  return (
+    <CharacterListTable
+      data={tableData}
+      columns={column}
+      total={characterItem.total}
+    />
+  );
 };
 
 export default CharacterList;

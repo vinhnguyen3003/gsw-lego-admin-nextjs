@@ -13,6 +13,8 @@ export const useGetCharactersByUserId = () => {
   const { id }: { id: string } = useParams();
 
   useEffect(() => {
+    if (!id) return;
+
     const fetchData = async () => {
       try {
         const response = await getAllCharacterByUserId({ userId: id });

@@ -22,3 +22,10 @@ export interface UserSearchParams {
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface putResponse {}
+
+export interface UserTableResponse<T> {
+  rows: T;
+  limit: number;
+  total: number;
+  offset: number;
+}

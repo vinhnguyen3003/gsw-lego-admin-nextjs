@@ -1,19 +1,27 @@
 "use client";
 import React from "react";
 
-import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
+import { SelectRowsPageWithParams } from "@/components/common/form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
+import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
 import { TableCustomProps } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 import { cn } from "@/utils";
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-interface Props<T> extends TableCustomProps<T> {}
+interface Props<T> extends TableCustomProps<T> {
+  total: number;
+}
 
 export const CharacterListTable = <T extends Record<string, unknown>>(
   props: Props<T>,
 ) => {
-  const { columns, data, classNameBody, classNameFooter, classNameHead } =
-    props;
+  const {
+    columns,
+    data,
+    classNameBody,
+    classNameFooter,
+    classNameHead,
+    total,
+  } = props;
 
   return (
     <PodBrickTable
@@ -22,7 +30,16 @@ export const CharacterListTable = <T extends Record<string, unknown>>(
       classNameHead={cn(classNameHead, "!border-b-0 bg-neutral-100")}
       classNameBody={cn(classNameBody, "border-neutral-100 bg-white")}
       classNameFooter={cn(classNameFooter, "border-t-neutral-50 bg-white")}
-      renderFooter={<RowsPageAndPagination />}
+      renderFooter={
+        <div className="grid grid-cols-3 px-6 py-10">
+          <div className="flex items-center">
+            <SelectRowsPageWithParams />
+          </div>
+          <div className="flex justify-center">
+            <PobBrickPagination total={total} />
+          </div>
+        </div>
+      }
     />
   );
 };
