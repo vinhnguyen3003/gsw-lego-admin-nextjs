@@ -3,12 +3,14 @@ import { putResponse } from "@/types/common";
 import {
   BanAccountPayLoad,
   GetAllCharacterByUserIdParams,
+  GetAllItemsParams,
   GetAllUsersParams,
   UserInfoPayLoad,
 } from "@/types/user/user.payload";
 import {
   BanAccountResponse,
   getAllCharacterByUserIdResponse,
+  GetAllItemsResponse,
   GetAllUsersResponse,
   UserDetailResponse,
 } from "@/types/user/user.response";
@@ -58,6 +60,14 @@ export const unbanAccount = async (
   params: BanAccountPayLoad,
 ): Promise<ApiResponse<null>> => {
   const response = await userService.unbanAccount(params);
+
+  return response.data;
+};
+
+export const getAllItems = async (
+  params?: GetAllItemsParams,
+): Promise<ApiResponse<GetAllItemsResponse>> => {
+  const response = await userService.getAllItems(params);
 
   return response.data;
 };

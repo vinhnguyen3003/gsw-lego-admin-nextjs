@@ -61,7 +61,7 @@ export interface MetadataType {
   i18n: I18nTextType;
 }
 
-export interface ResponseItem {
+export interface ResponseItemType {
   _id: string;
   image: ImagePathsType;
   name: string;
