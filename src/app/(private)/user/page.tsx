@@ -7,7 +7,6 @@ import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
-import { USER_STATUS } from "@/types/user/user.type";
 
 import { AdminHeader } from "../AdminHeader";
 import { useGetAllUser } from "./hooks";
@@ -27,7 +26,7 @@ const columns: Column[] = [
   {
     title: "Action",
     value: "",
-    render: (_, row: UserType) => <UserInfoAction UserInfo={row} />,
+    render: (_, row: UserType) => <UserInfoAction userInfo={row} />,
   },
 ];
 
