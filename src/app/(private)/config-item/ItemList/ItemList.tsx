@@ -7,8 +7,8 @@ import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { STATIC_ASSETS_URL } from "@/constants/common";
 import { handleAxiosError } from "@/helpers/axios";
-import { getAllItems } from "@/services/user/userHandlers";
-import { ResponseItemType } from "@/types/user/user.type";
+import { getAllItems } from "@/services/items/itemsHandlers";
+import { ResponseItemType } from "@/types/items/items.type";
 
 import ProductCard from "../ProductThumbnail/ProductCard";
 
@@ -50,14 +50,15 @@ const ItemList = () => {
     };
 
     fetchData();
-  }, []);
+  }, [items]);
 
   return (
     <FlexLayout className="bg-neutral-white" direction="column">
       <div className="grid grid-cols-1 gap-5 gap-y-12 rounded-xl px-4 py-6 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-        {items.map((Card, index) => (
+        {items.map((Card) => (
           <ProductCard
-            key={index}
+            key={Card._id}
+            id={Card._id}
             title={Card.name}
             imageUrl={`${STATIC_ASSETS_URL}${Card.image.display}`}
             imageAlt={Card.name}
