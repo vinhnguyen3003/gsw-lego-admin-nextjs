@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
-
-import { STATIC_ASSETS_URL } from "@/constants/common";
+import { ImageWithLoader } from "@/components/common/ui/ImageCustom/ImageWithLoader";
+import imageLoader from "@/utils/image-loader";
 
 import { LoginForm } from "./form/LoginForm";
 
@@ -22,9 +21,10 @@ export default function LoginPage() {
       </div>
 
       <div className="h-full w-full">
-        <Image
-          src={`${STATIC_ASSETS_URL}/images/banners/banner-profile-2.png`}
-          alt=""
+        <ImageWithLoader
+          src="images/banners/banner-profile-2.png"
+          alt="banner"
+          loader={imageLoader}
           height={1000}
           width={1000}
           className="h-full w-full object-cover"
