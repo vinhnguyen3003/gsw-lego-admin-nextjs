@@ -56,7 +56,7 @@ export const SelectCustom = (props: SelectCustomProps) => {
       {...rest}
     >
       <SelectTrigger
-        className={cn(classNameTrigger, "h-full w-full cursor-pointer")}
+        className={cn(classNameTrigger, "!h-12 w-full cursor-pointer")}
         suffixTriggerIcon={suffixTriggerIcon}
         prefixTriggerIcon={prefixTriggerIcon}
       >

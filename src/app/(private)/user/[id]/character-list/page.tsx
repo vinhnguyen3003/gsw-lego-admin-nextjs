@@ -1,18 +1,16 @@
 "use client";
 import { format } from "date-fns";
-import React, { useState } from "react";
+import React from "react";
 
-import { AdaptiveImage } from "@/components/common/ui/ImageCustom/AdaptiveImage";
-import { FullScreenImage } from "@/components/common/ui/ImageCustom/FullScreenImage";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { FORMAT_SLASH_HH_MM_DD_MM_YYYY } from "@/constants/date";
+import { useGetAllCategory } from "@/hooks/category/useGetAllCategory";
 import { CharacterType } from "@/types/user/user.type";
 
 import CharacterListTable from "./CharacterListTable";
 import { RenderFullCharacterScreen } from "./components/RenderFullCharacterScreen";
 import { RenderImageCharacter } from "./components/RenderImageCharacter";
 import { useGetCharactersByUserId } from "./hooks";
-import { useGetAllCategory } from "./hooks/useGetAllCategory";
 
 const CharacterList = () => {
   const { characterItem } = useGetCharactersByUserId();

@@ -1,4 +1,4 @@
-import { CircleUser, LayoutDashboard, Settings } from "lucide-react";
+import { CircleUser, Settings, TagIcon } from "lucide-react";
 
 import { SidebarProps } from "@/components/common/ui/SidebarCustom/SidebarContentCustom";
 
@@ -7,11 +7,11 @@ const overviewSidebarList: SidebarProps[] = [
     title: "Overview",
     alias: "overview",
     children: [
-      {
-        title: "Dashboard",
-        alias: "dashboard",
-        icon: <LayoutDashboard />,
-      },
+      // {
+      //   title: "Dashboard",
+      //   alias: "dashboard",
+      //   icon: <LayoutDashboard />,
+      // },
       {
         title: "User",
         alias: "user",
@@ -26,6 +26,11 @@ const toolSidebarList: SidebarProps[] = [
     title: "Tool",
     alias: "tool",
     children: [
+      {
+        title: "Tag",
+        alias: "tag",
+        icon: <TagIcon />,
+      },
       {
         title: "Config",
         alias: "config-item",

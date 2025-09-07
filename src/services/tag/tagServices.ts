@@ -1,0 +1,20 @@
+import { AxiosResponse } from "axios";
+
+import {
+  CreateTagPayload,
+  GetAllTagsParams,
+  UpdateTagPayload,
+} from "@/types/tags/tag.payload";
+
+import axiosClient from "..";
+
+export const tagService = {
+  getAllTags: (params?: GetAllTagsParams): Promise<AxiosResponse> =>
+    axiosClient.get("/tags", { params }),
+  getTagDetail: (tagId: string) => axiosClient.get(`/tags/${tagId}/details`),
+  createTag: (createData: CreateTagPayload): Promise<AxiosResponse> =>
+    axiosClient.post(`/tags`, createData),
+  deleteTag: (tagId: string) => axiosClient.delete(`/tags/${tagId}`),
+  updateTag: (updateData: UpdateTagPayload) =>
+    axiosClient.put(`/tags/${updateData}`, updateData),
+};
