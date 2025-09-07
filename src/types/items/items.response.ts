@@ -1,8 +1,10 @@
-import { ResponseItemType } from "./items.type";
+import { PaginatedResponse } from "../common";
+import { CategoryType, ResponseItemType, TagType } from "./items.type";
 
-export interface GetAllItemsResponse {
-  rows: ResponseItemType[];
-  limit: number;
-  total: number;
-  offset: number;
-}
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface GetAllItemsResponse
+  extends PaginatedResponse<ResponseItemType[]> {}
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface GetAllCategoriesResponse
+  extends PaginatedResponse<CategoryType[]> {}

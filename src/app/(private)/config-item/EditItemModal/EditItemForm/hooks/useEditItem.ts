@@ -1,34 +1,68 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
-import { CATEGORY_VALUE, TAG_VALUE } from "@/constants/item";
-import { CATEGORY_NAME, TAG_NAME } from "@/types/item";
+import { handleAxiosError } from "@/helpers/axios";
+import { updateItemById } from "@/services/items/itemsHandlers";
+import { UpdateItemPayload } from "@/types/items/items.payload";
 
 import { editItemSchema } from "../validationSchema";
-
-type CategoryValue = (typeof CATEGORY_VALUE)[keyof typeof CATEGORY_VALUE];
-type TagValue = (typeof TAG_VALUE)[keyof typeof TAG_VALUE];
+import { useItemIfo } from "./useItemInfo";
 
 export interface EditItemForm {
   name: string;
-  category: CategoryValue;
-  tag: TagValue;
+  category: string;
+  tag: string;
 }
 
 const defaultValues: EditItemForm = {
   name: "",
-  category: CATEGORY_VALUE[CATEGORY_NAME.HEADS],
-  tag: TAG_VALUE[TAG_NAME.CASUAL],
+  category: "",
+  tag: "",
 };
 
-export const useEditItem = () => {
+export const useEditItem = (id: string) => {
+  const { itemInfo } = useItemIfo(id);
+
   const form = useForm<EditItemForm>({
     resolver: zodResolver(editItemSchema),
     mode: "onChange",
     defaultValues,
   });
-  const onSubmit = (data: EditItemForm) => {
-    console.log(data);
+
+  useEffect(() => {
+    if (itemInfo._id) {
+      const { setValue } = form;
+
+      setValue("name", itemInfo.metadata.i18n.en);
+      setValue("category", itemInfo.categoryId);
+      setValue("tag", itemInfo.tagIds[0] || "");
+    }
+  }, [form, itemInfo]);
+
+  const onSubmit = async (data: EditItemForm) => {
+    try {
+      console.log(data);
+      const payload: UpdateItemPayload = {
+        name: data.name,
+        categoryId: data.category,
+        tagIds: [data.tag],
+        image: itemInfo.image,
+      };
+
+      const response = await updateItemById(id, payload);
+
+      if (!response.success) {
+        toast.error(response.message || "Failed to update item");
+        return;
+      }
+
+      toast.success("Item updated successfully");
+    } catch (error) {
+      const errorMessage = handleAxiosError(error);
+      toast.error(errorMessage);
+    }
   };
   return { form, onSubmit };
 };

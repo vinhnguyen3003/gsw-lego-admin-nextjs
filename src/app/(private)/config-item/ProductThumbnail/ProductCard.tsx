@@ -107,7 +107,9 @@ const ProductCard = ({
         isOpen={isOpenEditModal}
         titleModal="Edit item"
         onClose={() => setIsOpenEditModal(false)}
-        renderBody={<EditItemForm onClose={() => setIsOpenEditModal(false)} />}
+        renderBody={
+          <EditItemForm onClose={() => setIsOpenEditModal(false)} id={id} />
+        }
         classNameContent="bg-white max-w-[600px]"
       />
 

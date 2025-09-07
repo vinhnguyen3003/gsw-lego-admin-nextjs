@@ -12,7 +12,7 @@ export interface UserInfoPayLoad {
   country?: string;
 }
 
-export interface GetAllCharacterByUserIdParams extends UserSearchParams {
+export interface GetAllCharacterByUserIdParams extends TableSearchParams {
   userId: string;
 }
 
@@ -20,16 +20,4 @@ export interface BanAccountPayLoad {
   userId: string;
   status: USER_STATUS;
   reason?: string;
-}
-
-export interface GetAllItemsParams extends UserSearchParams {
-  categoryId?: string;
-}
-export interface GetAllItemsParams extends UserSearchParams {
-  categoryId?: string;
-  tags?: string[];
-}
-export interface GetAllItemsParams extends UserSearchParams {
-  categoryId?: string;
-  tags?: string[];
 }

@@ -1,6 +1,6 @@
 "use client";
 import { Label } from "@radix-ui/react-label";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import { ButtonCustom } from "@/components/common/form/button";
 import { FormInputText } from "@/components/common/form/input/FormInput";
@@ -8,46 +8,53 @@ import { FormSelect } from "@/components/common/form/select/FormSelect";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormGroup } from "@/components/common/ui/FormGroup";
 import { Form } from "@/components/ui/Form";
-import { CATEGORY_VALUE, TAG_VALUE } from "@/constants/item";
 import { useUploadWithPreview } from "@/hooks/files/useUploadWithPreview";
-import { CATEGORY_NAME, TAG_NAME } from "@/types/item";
+import { CategoryType, TagType } from "@/types/items/items.type";
+import imageLoader from "@/utils/image-loader";
 
+import { useGetAllCategories } from "../../hooks/useGetAllCategories";
+import { useGetAllTags } from "../../hooks/useGetAllTags";
 import { useEditItem } from "./hooks/useEditItem";
+import { useItemIfo } from "./hooks/useItemInfo";
 import InputImageZone from "./InputImageZone/InputImageZone";
 
-const FAKE_DATA_CATEGORY_OPTIONS = [
-  {
-    value: CATEGORY_VALUE[CATEGORY_NAME.HEADS],
-    label: CATEGORY_NAME.HEADS,
-  },
-  {
-    value: CATEGORY_VALUE[CATEGORY_NAME.LEGS],
-    label: CATEGORY_NAME.LEGS,
-  },
-  {
-    value: CATEGORY_VALUE[CATEGORY_NAME.BODIES],
-    label: CATEGORY_NAME.BODIES,
-  },
-];
-
-const FAKE_DATA_TAG_OPTIONS = [
-  {
-    value: TAG_VALUE[TAG_NAME.CASUAL],
-    label: TAG_NAME.CASUAL,
-  },
-  {
-    value: TAG_VALUE[TAG_NAME.UNCASUAL],
-    label: TAG_NAME.UNCASUAL,
-  },
-];
-
 interface props {
+  id: string;
   onClose: () => void;
 }
 
-const EditItemForm = ({ onClose }: props) => {
-  const { form, onSubmit } = useEditItem();
+const EditItemForm = ({ onClose, id }: props) => {
+  const { form, onSubmit } = useEditItem(id);
+  const { itemInfo } = useItemIfo(id);
   const { handleSubmit, control } = form;
+
+  const { categories } = useGetAllCategories();
+  const { tags } = useGetAllTags();
+
+  const [initialImages, setInitialImages] = useState<string[]>([]);
+
+  const categoryOptions = categories.rows.map((category: CategoryType) => ({
+    value: category._id,
+    label: category.metadata.i18n.en,
+  }));
+
+  const tagOptions = tags.map((tag: TagType) => ({
+    value: tag._id,
+    label: tag.metadata.i18n.en,
+  }));
+
+  useEffect(() => {
+    if (itemInfo?.image?.thumbnail) {
+      setInitialImages([
+        imageLoader({
+          src: `/images/build-your-figs${itemInfo.image.thumbnail}`,
+          width: 140,
+        }),
+      ]);
+    } else {
+      setInitialImages([]);
+    }
+  }, [itemInfo]);
 
   const {
     handleActionImage,
@@ -55,7 +62,7 @@ const EditItemForm = ({ onClose }: props) => {
     onChangeFileInput,
     preview,
     onRemoveImage,
-  } = useUploadWithPreview();
+  } = useUploadWithPreview(initialImages);
 
   return (
     <Form {...form}>
@@ -83,7 +90,7 @@ const EditItemForm = ({ onClose }: props) => {
                       <FormSelect
                         name="category"
                         control={control}
-                        options={FAKE_DATA_CATEGORY_OPTIONS}
+                        options={categoryOptions}
                       />
                     </div>
                   </FlexLayout>
@@ -94,7 +101,7 @@ const EditItemForm = ({ onClose }: props) => {
                       <FormSelect
                         name="tag"
                         control={control}
-                        options={FAKE_DATA_TAG_OPTIONS}
+                        options={tagOptions}
                       />
                     </div>
                   </FlexLayout>

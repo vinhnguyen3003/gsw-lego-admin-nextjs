@@ -20,3 +20,28 @@ export interface ResponseItemType {
   tagIds: string[];
   metadata: MetadataType;
 }
+
+export interface CategoryType {
+  _id: string;
+  name: string;
+  metadata: MetadataType;
+}
+
+export interface TagType {
+  _id: string;
+  name: string;
+  categoryIds?: string[];
+  metadata: MetadataType;
+}
+
+export interface GetTagsGroupByCategoryType {
+  categoryId: string;
+  categoryName: string;
+  tags: [
+    {
+      id: string;
+      name: string;
+      metadata: MetadataType;
+    },
+  ];
+}
