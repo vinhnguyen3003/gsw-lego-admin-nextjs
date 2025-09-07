@@ -1,4 +1,4 @@
-import { CircleUser, LayoutDashboard, Settings, TagIcon } from "lucide-react";
+import { CircleUser, Settings, TagIcon } from "lucide-react";
 
 import { SidebarProps } from "@/components/common/ui/SidebarCustom/SidebarContentCustom";
 
