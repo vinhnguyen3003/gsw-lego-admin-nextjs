@@ -62,7 +62,7 @@ export const DateRangePicker = () => {
   };
 
   return (
-    <FlexLayout gap="gap-6">
+    <FlexLayout gap="gap-6" className="w-[424px]">
       <DatePickerCustom value={fromDate} onChange={handleOnChangeFromDate} />
 
       <DatePickerCustom

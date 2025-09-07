@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonCustom } from "@/components/common/form/button";
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
 import { SelectRowsPageWithParams } from "@/components/common/form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
@@ -33,9 +34,13 @@ export default function User() {
 
       <main>
         <FlexLayout direction="column" gap="gap-8">
-          <FlexLayout gap="gap-6">
+          <FlexLayout gap="gap-6" alignItems="center">
             <InputSearchWithParams />
             <DateRangePicker />
+
+            <ButtonCustom className="max-w-40">
+              <p>Add tag</p>
+            </ButtonCustom>
           </FlexLayout>
           <div>
             <PodBrickTable
