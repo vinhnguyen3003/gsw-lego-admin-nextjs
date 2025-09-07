@@ -22,7 +22,6 @@ export const useGetProfile = () => {
         const response = await getProfile();
 
         if (!response.success) {
-          console.log(response.message);
           return;
         }
 

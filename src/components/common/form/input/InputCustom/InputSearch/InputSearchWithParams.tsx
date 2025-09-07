@@ -15,7 +15,6 @@ export const InputSearchWithParams = () => {
   const updateQuery = useCallback(
     (value: string) => {
       const params = new URLSearchParams(searchParams.toString());
-      console.log(value);
       if (value) {
         params.set("keyword", value);
         params.delete("offset");
