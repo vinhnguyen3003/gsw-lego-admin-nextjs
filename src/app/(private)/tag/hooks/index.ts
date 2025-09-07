@@ -1,5 +1,5 @@
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { DEFAULT_PAGINATION_RESPONSE } from "@/constants/common";
@@ -15,37 +15,37 @@ export const useGetAllTags = () => {
   );
   const searchParams = useSearchParams();
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const queryParams = Object.fromEntries(searchParams.entries());
+  const fetchData = useCallback(async () => {
+    try {
+      const queryParams = Object.fromEntries(searchParams.entries());
 
-        const searchValue: GetAllUsersParams = {
-          ...queryParams,
-          offset: queryParams.offset ? Number(queryParams.offset) : undefined,
-          limit: queryParams.rows ? Number(queryParams.rows) : undefined,
-          status: (queryParams.status as USER_STATUS) || undefined,
-        };
+      const searchValue: GetAllUsersParams = {
+        ...queryParams,
+        offset: queryParams.offset ? Number(queryParams.offset) : undefined,
+        limit: queryParams.rows ? Number(queryParams.rows) : undefined,
+        status: (queryParams.status as USER_STATUS) || undefined,
+      };
 
-        const response = await getAllTags(searchValue);
+      const response = await getAllTags(searchValue);
 
-        if (!response.success) {
-          toast.error(response.message || "Failed to load users");
-          return;
-        }
-
-        setTagList({
-          ...tagList,
-          rows: response.data as any,
-        });
-      } catch (error) {
-        const errorMessage = handleAxiosError(error);
-        toast.error(errorMessage);
+      if (!response.success) {
+        toast.error(response.message || "Failed to load users");
+        return;
       }
-    };
 
+      setTagList({
+        ...tagList,
+        rows: response.data as any,
+      });
+    } catch (error) {
+      const errorMessage = handleAxiosError(error);
+      toast.error(errorMessage);
+    }
+  }, [searchParams, tagList]);
+
+  useEffect(() => {
     fetchData();
-  }, [searchParams]);
+  }, [fetchData]);
 
-  return { tagList };
+  return { tagList, fetchData };
 };

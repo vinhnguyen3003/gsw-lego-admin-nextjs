@@ -28,19 +28,25 @@ export const FormGroup = (props: FormFieldGroupProps) => {
     textStyle = "text-2xl font-semibold text-neutral-700",
     classNameFormHeader = "gap-2",
   } = props;
+
+  const renderHeader = () => {
+    if (title && description) {
+      return (
+        <FormGroupHeader
+          title={title}
+          classNameFormHeader={classNameFormHeader}
+          classNameTitle={classNameTitle}
+          description={description}
+        />
+      );
+    }
+
+    return title && <h2 className={cn(textStyle, classNameTitle)}>{title}</h2>;
+  };
   return (
     <article>
       <FlexLayout direction="column" className={cn(classNameWrapper, gap)}>
-        {description ? (
-          <FormGroupHeader
-            title={title}
-            classNameFormHeader={classNameFormHeader}
-            classNameTitle={classNameTitle}
-            description={description}
-          />
-        ) : (
-          <h2 className={cn(textStyle, classNameTitle)}>{title}</h2>
-        )}
+        {renderHeader()}
 
         {renderFormFieldGroup}
 
