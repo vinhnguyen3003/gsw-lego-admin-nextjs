@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
     ],
+    loader: "custom",
+    loaderFile: "./src/utils/image-loader.ts",
   },
 };
 
