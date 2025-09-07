@@ -6,11 +6,12 @@ import { TagModal } from "../TagModal";
 interface Props {
   isOpen: boolean;
   onClose: () => void;
+  fetchData: () => Promise<void>;
 }
 
 export const CreateTag = (props: Props) => {
-  const { isOpen, onClose } = props;
-  const { form, onSubmit, categoryOptions } = useCreateTag();
+  const { isOpen, onClose, fetchData } = props;
+  const { form, onSubmit, categoryOptions } = useCreateTag(fetchData);
 
   return (
     <TagModal

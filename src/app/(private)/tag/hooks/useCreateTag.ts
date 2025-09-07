@@ -1,6 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import slugify from "slugify";
+import { toast } from "sonner";
+
+import { handleAxiosError } from "@/helpers/axios";
+import { createTag } from "@/services/tag/tagHandlers";
 
 import { tagFormSchema } from "../validationSchema";
 import { useGetCategoryOptions } from "./useGetCategoryOptions";
@@ -21,7 +25,7 @@ export const tagDefaultValue: TagFormPayLoad = {
   },
 };
 
-export const useCreateTag = () => {
+export const useCreateTag = (fetchData: () => Promise<void>) => {
   const form = useForm<TagFormPayLoad>({
     resolver: zodResolver(tagFormSchema),
     mode: "onChange",
@@ -31,7 +35,32 @@ export const useCreateTag = () => {
   const { categoryOptions } = useGetCategoryOptions();
 
   const onSubmit = async (data: TagFormPayLoad) => {
-    console.log(data);
+    try {
+      const {
+        categoryId,
+        i18n: { en: englishName, vi: vietnameseName },
+      } = data;
+
+      const response = await createTag({
+        categoryIds: [categoryId],
+        name: slugify(englishName),
+        i18n: {
+          vi: vietnameseName,
+          en: englishName,
+        },
+      });
+
+      if (!response.success) {
+        toast.error(response.message);
+        return;
+      }
+
+      fetchData();
+      toast.success("Creating tag success!!");
+    } catch (error) {
+      const errorMessage = handleAxiosError(error);
+      toast.error(errorMessage);
+    }
   };
 
   return { form, onSubmit, categoryOptions };

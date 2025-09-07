@@ -77,7 +77,11 @@ export default function User() {
         </FlexLayout>
       </main>
 
-      <CreateTag isOpen={isOpenCreateModal} onClose={handleToggleCreateModal} />
+      <CreateTag
+        isOpen={isOpenCreateModal}
+        onClose={handleToggleCreateModal}
+        fetchData={fetchData}
+      />
     </>
   );
 }

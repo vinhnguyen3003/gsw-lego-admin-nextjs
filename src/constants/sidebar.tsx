@@ -7,11 +7,11 @@ const overviewSidebarList: SidebarProps[] = [
     title: "Overview",
     alias: "overview",
     children: [
-      {
-        title: "Dashboard",
-        alias: "dashboard",
-        icon: <LayoutDashboard />,
-      },
+      // {
+      //   title: "Dashboard",
+      //   alias: "dashboard",
+      //   icon: <LayoutDashboard />,
+      // },
       {
         title: "User",
         alias: "user",

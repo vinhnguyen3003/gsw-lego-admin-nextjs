@@ -9,6 +9,10 @@ export interface GetAllTagsParams extends UserSearchParams {
 export interface CreateTagPayload {
   categoryIds: string[];
   name: string;
+  i18n: {
+    en: string;
+    vi: string;
+  };
 }
 
 export interface UpdateTagPayload extends CreateTagPayload {}
