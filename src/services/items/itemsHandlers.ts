@@ -10,9 +10,8 @@ import {
   GetAllItemsResponse,
 } from "@/types/items/items.response";
 import {
-  GetTagsGroupByCategoryType,
+  GetTagsByFilterType,
   ResponseItemType,
-  TagType,
 } from "@/types/items/items.type";
 
 import { itemsSerVices } from "./itemsServices";
@@ -68,16 +67,8 @@ export const getAllCategories = async (
 
 export const getAllTagsByfilter = async (
   params?: GetAllTagsByFilterParams,
-): Promise<ApiResponse<TagType[]>> => {
+): Promise<ApiResponse<GetTagsByFilterType[]>> => {
   const response = await itemsSerVices.getAllTagsByfilter(params);
-
-  return response.data;
-};
-
-export const getTagsGroupByCategory = async (): Promise<
-  ApiResponse<GetTagsGroupByCategoryType[]>
-> => {
-  const response = await itemsSerVices.getTagsGroupByCategory();
 
   return response.data;
 };

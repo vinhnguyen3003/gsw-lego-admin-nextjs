@@ -9,11 +9,10 @@ import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormGroup } from "@/components/common/ui/FormGroup";
 import { Form } from "@/components/ui/Form";
 import { useUploadWithPreview } from "@/hooks/files/useUploadWithPreview";
-import { CategoryType, TagType } from "@/types/items/items.type";
-import imageLoader from "@/utils/image-loader";
+import { CategoryType, GetTagsByFilterType } from "@/types/items/items.type";
 
 import { useGetAllCategories } from "../../hooks/useGetAllCategories";
-import { useGetAllTags } from "../../hooks/useGetAllTags";
+import { useGetAllTagsByfilter } from "../../hooks/useGetAllTagsByFilter";
 import { useEditItem } from "./hooks/useEditItem";
 import { useItemIfo } from "./hooks/useItemInfo";
 import InputImageZone from "./InputImageZone/InputImageZone";
@@ -29,32 +28,54 @@ const EditItemForm = ({ onClose, id }: props) => {
   const { handleSubmit, control } = form;
 
   const { categories } = useGetAllCategories();
-  const { tags } = useGetAllTags();
+  const { tags } = useGetAllTagsByfilter({ groupBy: "category" });
 
   const [initialImages, setInitialImages] = useState<string[]>([]);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
 
   const categoryOptions = categories.rows.map((category: CategoryType) => ({
     value: category._id,
     label: category.metadata.i18n.en,
   }));
 
-  const tagOptions = tags.map((tag: TagType) => ({
-    value: tag._id,
-    label: tag.metadata.i18n.en,
-  }));
+  const getTagOptions = () => {
+    if (!selectedCategoryId) return [];
+
+    const categoryTags = tags.find(
+      (tagGroup: GetTagsByFilterType) =>
+        tagGroup.categoryId === selectedCategoryId,
+    );
+
+    if (!categoryTags) return [];
+
+    return categoryTags.tags.map((tag) => ({
+      value: tag.id,
+      label: tag.metadata.i18n.en,
+    }));
+  };
+
+  const tagOptions = getTagOptions();
 
   useEffect(() => {
     if (itemInfo?.image?.thumbnail) {
-      setInitialImages([
-        imageLoader({
-          src: `/images/build-your-figs${itemInfo.image.thumbnail}`,
-          width: 140,
-        }),
-      ]);
+      setInitialImages([`/images/build-your-figs${itemInfo.image.thumbnail}`]);
     } else {
       setInitialImages([]);
     }
   }, [itemInfo]);
+
+  useEffect(() => {
+    if (itemInfo.categoryId) {
+      setSelectedCategoryId(itemInfo.categoryId);
+    }
+  }, [itemInfo.categoryId]);
+
+  const watchedCategory = form.watch("category");
+  useEffect(() => {
+    if (watchedCategory) {
+      setSelectedCategoryId(watchedCategory);
+    }
+  }, [watchedCategory, form]);
 
   const {
     handleActionImage,

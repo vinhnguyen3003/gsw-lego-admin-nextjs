@@ -8,7 +8,7 @@ interface LoaderProps {
 
 const imageLoader = (props: LoaderProps) => {
   const { src, width, quality = 80 } = props;
-  return `${STATIC_IMAGE_URL}/${src}?w=${width}&q=${quality}`;
+  return `${STATIC_IMAGE_URL}${src}?w=${width}&q=${quality}`;
 };
 
 export default imageLoader;

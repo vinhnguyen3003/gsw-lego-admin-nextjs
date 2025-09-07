@@ -1,6 +1,7 @@
 import { XIcon } from "lucide-react";
 
 import { cn } from "@/utils";
+import imageLoader from "@/utils/image-loader";
 
 import { AdaptiveImage } from "../ImageCustom/AdaptiveImage";
 
@@ -41,6 +42,7 @@ export const PreviewImageWithUpload = (props: Props) => {
         height={heightImage}
         width={widthImage}
         className="aspect-square h-auto w-full object-cover"
+        loader={imageLoader}
       />
 
       {isShowIcon && (

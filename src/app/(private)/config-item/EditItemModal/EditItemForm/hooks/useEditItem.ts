@@ -33,11 +33,11 @@ export const useEditItem = (id: string) => {
 
   useEffect(() => {
     if (itemInfo._id) {
-      const { setValue } = form;
-
-      setValue("name", itemInfo.metadata.i18n.en);
-      setValue("category", itemInfo.categoryId);
-      setValue("tag", itemInfo.tagIds[0] || "");
+      form.reset({
+        name: itemInfo.metadata?.i18n?.en ?? "",
+        category: itemInfo.categoryId ?? "",
+        tag: itemInfo.tagIds?.[0] ?? "",
+      });
     }
   }, [form, itemInfo]);
 

@@ -10,7 +10,7 @@ export interface UpdateItemPayload {
   name: string;
   categoryId: string;
   tagIds: string[];
-  image: ImagePathsType;
+  image?: ImagePathsType;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type

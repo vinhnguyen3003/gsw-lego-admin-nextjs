@@ -34,7 +34,7 @@ export interface TagType {
   metadata: MetadataType;
 }
 
-export interface GetTagsGroupByCategoryType {
+export interface GetTagsByFilterType {
   categoryId: string;
   categoryName: string;
   tags: [

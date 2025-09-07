@@ -27,6 +27,4 @@ export const itemsSerVices = {
   getAllTagsByfilter: (
     params?: GetAllTagsByFilterParams,
   ): Promise<AxiosResponse> => axiosClient.get("/tags", { params }),
-  getTagsGroupByCategory: (): Promise<AxiosResponse> =>
-    axiosClient.get("/items/tags/grouped-by-category"),
 };

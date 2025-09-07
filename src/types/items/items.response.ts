@@ -1,5 +1,5 @@
 import { PaginatedResponse } from "../common";
-import { CategoryType, ResponseItemType, TagType } from "./items.type";
+import { CategoryType, ResponseItemType } from "./items.type";
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface GetAllItemsResponse
