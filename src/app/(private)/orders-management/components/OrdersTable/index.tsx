@@ -4,7 +4,7 @@ import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPaginat
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
 import { useGetOrders } from "../../hooks";
-import { ORDER_HEADERS } from "./columns";
+import { orderTableColumns } from "../../table-columns";
 import { FilterToolsBar } from "./FilterToolsBar";
 
 export const OrderTable = () => {
@@ -12,7 +12,7 @@ export const OrderTable = () => {
 
   return (
     <PodBrickTable
-      columns={ORDER_HEADERS}
+      columns={orderTableColumns}
       data={orders.rows}
       classNameTableWrapper="rounded-none"
       classNameHead="!border-b-0 !bg-info-50"

@@ -6,12 +6,12 @@ import { FORMAT_SLASH_HH_MM_DD_MM_YYYY } from "@/constants/date";
 import { OrderItemResponse } from "@/types/orders/orders.response";
 import { cn } from "@/utils";
 
-import { getStatusClassName } from "../../../helpers";
-import { CustomerDropdown } from "../components/CustomerDropdown";
-import { ItemFieldDropdown } from "../components/ItemFieldDropdown";
-import ViewDetailButton from "../components/ViewDetailButton";
+import { CustomerDropdown } from "../components/OrdersTable/components/CustomerDropdown";
+import { ItemFieldDropdown } from "../components/OrdersTable/components/ItemFieldDropDown";
+import ViewDetailButton from "../components/OrdersTable/components/ViewDetailButton";
+import { getStatusClassName } from "../helpers";
 
-export const ORDER_HEADERS: Column[] = [
+export const orderTableColumns: Column[] = [
   { title: "Order ID", value: "name" },
   {
     title: "Date",
