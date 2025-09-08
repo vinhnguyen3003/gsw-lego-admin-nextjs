@@ -33,15 +33,12 @@ export const useGetAllTags = () => {
         return;
       }
 
-      setTagList({
-        ...tagList,
-        rows: response.data as any,
-      });
+      setTagList(response.data);
     } catch (error) {
       const errorMessage = handleAxiosError(error);
       toast.error(errorMessage);
     }
-  }, [searchParams, tagList]);
+  }, [searchParams]);
 
   useEffect(() => {
     fetchData();

@@ -10,25 +10,49 @@ import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
+import { TagType } from "@/types/tags/tag.type";
 
 import { AdminHeader } from "../AdminHeader";
+import { ActionEdit } from "./components/ActionEdit";
 import { CreateTag } from "./components/CreateTag";
 import { useGetAllTags } from "./hooks";
-
-const columns: Column[] = [
-  { title: "Vietnamese Name", value: "vnName" },
-  {
-    title: "English Name",
-    value: "enName",
-  },
-];
 
 export default function User() {
   const { tagList, fetchData } = useGetAllTags();
 
   const [isOpenCreateModal, setIsOpenCreateModal] = useState<boolean>(false);
 
+  const columns: Column[] = [
+    { title: "Vietnamese Name", value: "vnName" },
+    {
+      title: "English Name",
+      value: "enName",
+    },
+    {
+      title: "Edit Tag",
+      value: "editTag",
+      render: (_, row: TagType) => (
+        <ActionEdit row={row} fetchData={fetchData} />
+      ),
+    },
+    {
+      title: "Delete Tag",
+      value: "deleteTag",
+      render: () => (
+        <div className="flex items-center justify-center">
+          <ButtonCustom
+            className="bg-danger-100 text-danger-600 hover:bg-danger-200 w-fit cursor-pointer items-center rounded px-4 py-2"
+            onClick={() => setIsOpenCreateModal(true)}
+          >
+            Delete
+          </ButtonCustom>
+        </div>
+      ),
+    },
+  ];
+
   const tableData = tagList.rows.map((item) => ({
+    _id: item._id,
     vnName: item.metadata.i18n.vi,
     enName: item.metadata.i18n.en,
   }));
