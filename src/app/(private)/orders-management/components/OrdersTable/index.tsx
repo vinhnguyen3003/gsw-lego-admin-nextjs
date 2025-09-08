@@ -1,7 +1,6 @@
 "use client";
 
-import { SelectRowsPageWithParams } from "@/components/common/form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
-import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
+import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
 import { useGetOrders } from "../../hooks";
@@ -21,19 +20,11 @@ export const OrderTable = () => {
       classNameFooter="border-t-neutral-50 bg-neutral-white"
       headerCustom={
         <>
+          <RowsPageAndPagination total={orders.total} />
           <FilterToolsBar />
         </>
       }
-      footerCustom={
-        <div className="grid grid-cols-3 px-6 py-10">
-          <div className="flex items-center">
-            <SelectRowsPageWithParams />
-          </div>
-          <div className="flex justify-center">
-            <PobBrickPagination total={orders.total} />
-          </div>
-        </div>
-      }
+      footerCustom={<RowsPageAndPagination total={orders.total} />}
     />
   );
 };

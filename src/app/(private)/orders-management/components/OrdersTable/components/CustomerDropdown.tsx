@@ -3,7 +3,6 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 
-import { ButtonCustom } from "@/components/common/form/button";
 import { Button } from "@/components/ui/Button";
 import {
   DropdownMenu,
@@ -44,26 +43,33 @@ export const CustomerDropdown = (props: CustomerDropdownProps) => {
         align="start"
         className="bg-neutral-white w-fit space-y-4 rounded-2xl border border-neutral-200 p-3 shadow-[0_6px_20px_rgba(0,0,0,0.12)]"
       >
-        <DropdownMenuLabel className="text-base">
-          {customerName}
+        <DropdownMenuLabel className="flex items-center justify-start p-0">
+          <p className="text-base">{customerName}</p>
         </DropdownMenuLabel>
-        <div className="flex items-center justify-center gap-2 text-sm">
+
+        <div className="flex items-center justify-start gap-2 text-sm">
           {address1 && <span>{address1}, </span>}
           {city && <span> {city}, </span>}
           {countryCode && <span> {countryCode}</span>}
         </div>
 
-        <Link className="text-info-700 block" href={`tel:${phone}`}>
+        <Link
+          className="text-info-700 flex items-center justify-start"
+          href={`tel:${phone}`}
+        >
           {phone}
         </Link>
 
-        <Link className="text-info-700 block" href={`mailto:${email}`}>
+        <Link
+          className="text-info-700 flex items-center justify-start"
+          href={`mailto:${email}`}
+        >
           {email}
         </Link>
 
-        <ButtonCustom variant="outline" className="w-full bg-transparent">
+        {/* <ButtonCustom variant="outline" className="w-full bg-transparent">
           View Customer
-        </ButtonCustom>
+        </ButtonCustom> */}
       </DropdownMenuContent>
     </DropdownMenu>
   );
