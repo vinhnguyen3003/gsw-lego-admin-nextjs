@@ -1,6 +1,10 @@
 /* eslint-disable no-unused-vars */
 
-export type ShopifyStatus = FinancialStatus | FulfillmentStatus;
+export type ShopifyStatus =
+  | FinancialStatus
+  | FulfillmentStatus
+  | OrderStatus
+  | DeliveryStatus;
 
 export enum FulfillmentStatus {
   FULFILLED = "fulfilled",
@@ -24,6 +28,34 @@ export enum FinancialStatus {
   REFUNDED = "refunded",
   VOIDED = "voided",
 }
+
+export enum OrderStatus {
+  SUBMITTED = "submitted",
+  SHOPIFY_PROCESSING = "shopify_processing",
+  ORDER_CREATED = "order_created",
+  FAILED = "failed",
+}
+
+export enum DeliveryStatus {
+  ATTEMPTED_DELIVERY = "attempted_delivery",
+  CANCELED = "canceled",
+  CONFIRMED = "confirmed",
+  DELAYED = "delayed",
+  DELIVERED = "delivered",
+  FAILURE = "failure",
+  FULFILLED = "fulfilled",
+  IN_TRANSIT = "in_transit",
+  LABEL_PRINTED = "label_printed",
+  LABEL_PURCHASED = "label_purchased",
+  LABEL_VOIDED = "label_voided",
+  MARKED_AS_FULFILLED = "marked_as_fulfilled",
+  NOT_DELIVERED = "not_delivered",
+  OUT_FOR_DELIVERY = "out_for_delivery",
+  PICKED_UP = "picked_up",
+  READY_FOR_PICKUP = "ready_for_pickup",
+  SUBMITTED = "submitted",
+}
+
 export interface OrderItem {
   id: string;
   title: string;
