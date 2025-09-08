@@ -2,19 +2,14 @@
 
 import { SquarePen, Trash2 } from "lucide-react";
 import React, { useState } from "react";
-import { toast } from "sonner";
 
 import { ButtonCustom } from "@/components/common/form/button";
-import { ConfirmModal } from "@/components/common/ui/Modal/ModalCustom/ConfirmModal";
 import { Card } from "@/components/ui/Card";
-import { handleAxiosError } from "@/helpers/axios";
-import { deleteItemById } from "@/services/items/itemsHandlers";
 import { cn } from "@/utils";
 
 import ThumbnailProduct, { ThumbnailProductProps } from "./ThumbnailProduct";
 
 interface ProductCardProps extends ThumbnailProductProps {
-  id: string;
   imageUrl: string;
   imageAlt: string;
   title: string;
@@ -23,10 +18,11 @@ interface ProductCardProps extends ThumbnailProductProps {
   widthImage?: number;
   classNameImageWrapper?: string;
   classNameImage?: string;
+  onClickEdit?: () => void;
+  onClickRemove?: () => void;
 }
 
 const ProductCard = ({
-  id,
   imageUrl,
   imageAlt,
   title,
@@ -35,31 +31,31 @@ const ProductCard = ({
   widthImage,
   classNameImageWrapper,
   classNameImage,
+  onClickEdit,
+  onClickRemove,
 }: ProductCardProps) => {
   const [selected, setSelected] = useState(false);
-  const [isOpenEditModal, setIsOpenEditModal] = useState(false);
-  const [isOpenDeleteModal, setIsOpenDeleteModal] = useState(false);
 
   const handleSetSelected = () => {
     setSelected(!selected);
   };
 
-  const handleDeleteItem = async (id: string) => {
-    try {
-      const response = await deleteItemById(id);
+  // const handleDeleteItem = async (id: string) => {
+  //   try {
+  //     const response = await deleteItemById(id);
 
-      setIsOpenDeleteModal(false);
-      if (!response.success) {
-        toast.error("Failed to remove item!");
-        return;
-      }
+  //     setIsOpenDeleteModal(false);
+  //     if (!response.success) {
+  //       toast.error("Failed to remove item!");
+  //       return;
+  //     }
 
-      toast.success("Removed!");
-    } catch (error) {
-      const errorMessage = handleAxiosError(error);
-      toast.error(errorMessage);
-    }
-  };
+  //     toast.success("Removed!");
+  //   } catch (error) {
+  //     const errorMessage = handleAxiosError(error);
+  //     toast.error(errorMessage);
+  //   }
+  // };
 
   return (
     <>
@@ -75,14 +71,14 @@ const ProductCard = ({
         >
           <ButtonCustom
             className="bg-primary-500 hover:bg-primary-300 w-8 cursor-pointer rounded-full"
-            onClick={() => setIsOpenEditModal(true)}
+            onClick={onClickEdit}
             height="h-8"
           >
             <SquarePen />
           </ButtonCustom>
           <ButtonCustom
             className="bg-danger-500 hover:bg-danger-400 w-8 cursor-pointer rounded-full"
-            onClick={() => setIsOpenDeleteModal(true)}
+            onClick={onClickRemove}
             height="h-8"
           >
             <Trash2 color="white" />
@@ -100,19 +96,6 @@ const ProductCard = ({
           classNameImage={classNameImage}
         />
       </Card>
-
-      <ConfirmModal
-        titleConfirm="Remove"
-        titleModal="Remove item"
-        descriptionModal="Are you sure you want to remove this item? This action can’t be undone"
-        isOpen={isOpenDeleteModal}
-        onClose={() => setIsOpenDeleteModal(false)}
-        classNameSubmitWrapper="bg-danger-500 hover:bg-danger-700"
-        classNameContent="max-w-[400px] bg-neutral-white"
-        classNameTextSubmitWrapper="text-neutral-white"
-        onClickConfirm={() => handleDeleteItem(id)}
-        onClickCancel={() => setIsOpenDeleteModal(false)}
-      />
     </>
   );
 };

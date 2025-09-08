@@ -3,16 +3,12 @@ import {
   CharacterItemPayload,
   GetAllCategoriesParams,
   GetAllItemsParams,
-  GetAllTagsByFilterParams,
 } from "@/types/items/items.payload";
 import {
   GetAllCategoriesResponse,
   GetAllItemsResponse,
 } from "@/types/items/items.response";
-import {
-  GetTagsByFilterType,
-  ResponseItemType,
-} from "@/types/items/items.type";
+import { ResponseItemType } from "@/types/items/items.type";
 
 import { itemsSerVices } from "./itemsServices";
 
@@ -42,9 +38,9 @@ export const getItemById = async (
 
 export const updateItemById = async (
   itemId: string,
-  params: CharacterItemPayload,
+  payload: CharacterItemPayload,
 ): Promise<ApiResponse<null>> => {
-  const response = await itemsSerVices.updateItemById(itemId, params);
+  const response = await itemsSerVices.updateItemById(itemId, payload);
 
   return response.data;
 };
@@ -61,14 +57,6 @@ export const getAllCategories = async (
   params?: GetAllCategoriesParams,
 ): Promise<ApiResponse<GetAllCategoriesResponse>> => {
   const response = await itemsSerVices.getAllCategories(params);
-
-  return response.data;
-};
-
-export const getAllTagsByfilter = async (
-  params?: GetAllTagsByFilterParams,
-): Promise<ApiResponse<GetTagsByFilterType[]>> => {
-  const response = await itemsSerVices.getAllTagsByfilter(params);
 
   return response.data;
 };

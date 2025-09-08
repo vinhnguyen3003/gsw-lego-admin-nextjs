@@ -92,7 +92,7 @@ export const ConfigItemForm = (props: Props) => {
                   name="tagId"
                   options={tagOptions}
                   selectProps={{
-                    placeholder: "Select category",
+                    placeholder: "Select tag",
                     options: tagOptions,
                   }}
                 />
