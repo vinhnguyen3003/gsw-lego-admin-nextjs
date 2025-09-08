@@ -16,16 +16,16 @@ const ActionDelete = ({ row, fetchData }: ActionDeleteProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleDeleteTag = async () => {
-    setIsOpen(true);
     try {
-      const respoonse = await deleteTag(row._id);
+      const response = await deleteTag(row._id);
 
-      if (!respoonse.success) {
-        toast.error(respoonse.message || "Failed to delete tag");
+      if (!response.success) {
+        toast.error(response.message || "Failed to delete tag");
         return;
       }
 
       fetchData();
+      setIsOpen(false);
       toast.success("Delete tag success!!");
     } catch (error) {
       const errorMessage = handleAxiosError(error);

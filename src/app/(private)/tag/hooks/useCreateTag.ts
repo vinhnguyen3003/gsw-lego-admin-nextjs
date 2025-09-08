@@ -25,7 +25,10 @@ export const tagDefaultValue: TagFormPayLoad = {
   },
 };
 
-export const useCreateTag = (fetchData: () => Promise<void>) => {
+export const useCreateTag = (
+  fetchData: () => Promise<void>,
+  onClose: () => void,
+) => {
   const form = useForm<TagFormPayLoad>({
     resolver: zodResolver(tagFormSchema),
     mode: "onChange",
@@ -55,6 +58,10 @@ export const useCreateTag = (fetchData: () => Promise<void>) => {
         return;
       }
 
+      const { reset } = form;
+
+      reset();
+      onClose();
       fetchData();
       toast.success("Creating tag success!!");
     } catch (error) {

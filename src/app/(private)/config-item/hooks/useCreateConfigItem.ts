@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import slugify from "slugify";
 import { toast } from "sonner";
 
+import { STATIC_ALI_OSS_DOMAIN } from "@/constants/common";
 import { handleAliUpload } from "@/helpers/ali-oss";
 import { handleAxiosError } from "@/helpers/axios";
 import { createItem } from "@/services/items/itemsHandlers";
@@ -90,6 +91,13 @@ export const useCreateConfigItem = (
         return;
       }
 
+      const replaceImage = imageList.map((image: string) =>
+        image.replace(
+          `${STATIC_ALI_OSS_DOMAIN}/assets/images/build-your-figs`,
+          "",
+        ),
+      );
+
       const response = await createItem({
         categoryId,
         i18n: {
@@ -97,8 +105,8 @@ export const useCreateConfigItem = (
           vi: vietnameseName,
         },
         image: {
-          display: imageList[0] || "",
-          thumbnail: imageList[0] || "",
+          display: replaceImage[0],
+          thumbnail: replaceImage[0],
         },
         name: slugify(englishName),
         tagIds: [tagId],
@@ -136,7 +144,8 @@ export const useCreateConfigItem = (
 
     const urlImage = await handleAliUpload(
       fileData,
-      "messageImage",
+      "characterPartImage",
+      "character-part-image",
       findCategory.name,
     );
 

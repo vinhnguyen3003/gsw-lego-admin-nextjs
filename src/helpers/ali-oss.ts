@@ -8,13 +8,16 @@ import {
   getTempUploadCredentials,
 } from "@/services/cloud/cloudServices";
 
-export const convertName = (formatFile: string, fileName: string) => {
+export const convertName = (
+  formatFile: string,
+  fileName: string,
+  folder: string,
+) => {
   const extension = fileName.split(".").pop();
   const uuid = createId();
 
-  return `/character-part/lego/${formatFile}-${uuid}.${extension}`;
+  return `/assets/images/build-your-figs/${folder}/${formatFile}-${uuid}.${extension}`;
 };
-
 export const handleGetSessionToken = async () => {
   try {
     const { data } = await getSessionToken();
@@ -51,6 +54,7 @@ export const handleAliUpload = async (
   fileImg: File[],
   field: string,
   nameImg: string,
+  folder: string,
 ) => {
   try {
     const dataTempUploadCredentials = await handleGetTempUploadCredentials();
@@ -76,7 +80,7 @@ export const handleAliUpload = async (
     if (fileImg.length === 0) return;
 
     const promises = fileImg.map(async (file) => {
-      const fileName = convertName(nameImg, file.name);
+      const fileName = convertName(nameImg, file.name, folder);
       const data = await client.put(fileName, file);
       return { ...data, field };
     });

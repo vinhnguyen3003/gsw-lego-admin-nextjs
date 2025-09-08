@@ -10,10 +10,17 @@ import { CreateTagPayload } from "@/types/tags/tag.payload";
 
 import { tagFormSchema } from "../validationSchema";
 import { tagDefaultValue, TagFormPayLoad } from "./useCreateTag";
+import { useGetCategoryOptions } from "./useGetCategoryOptions";
 import { useGetTagDetail } from "./useGetTagDetail";
 
-export const useEditTag = (tagId: string, fetchData: () => Promise<void>) => {
+export const useEditTag = (
+  tagId: string,
+  fetchData: () => Promise<void>,
+  onClose: () => void,
+) => {
   const { tagDetail } = useGetTagDetail(tagId);
+
+  const { categoryOptions } = useGetCategoryOptions();
 
   const form = useForm<TagFormPayLoad>({
     resolver: zodResolver(tagFormSchema),
@@ -24,12 +31,16 @@ export const useEditTag = (tagId: string, fetchData: () => Promise<void>) => {
   const { setValue, getValues } = form;
 
   useEffect(() => {
+    if (categoryOptions.length === 0) return;
+
     if (!tagDetail || !tagDetail._id) return;
 
-    setValue("categoryId", tagDetail.categoryIds[0] || "");
-    setValue("i18n.en", tagDetail.metadata.i18n.en || "");
-    setValue("i18n.vi", tagDetail.metadata.i18n.vi || "");
-  }, [tagDetail, setValue]);
+    if (tagDetail.categoryIds.length === 0) return;
+
+    setValue("categoryId", tagDetail.categoryIds[0]);
+    setValue("i18n.en", tagDetail.metadata.i18n.en);
+    setValue("i18n.vi", tagDetail.metadata.i18n.vi);
+  }, [tagDetail, setValue, categoryOptions]);
 
   const onSubmit = async () => {
     const { categoryId, i18n } = getValues();
@@ -52,6 +63,7 @@ export const useEditTag = (tagId: string, fetchData: () => Promise<void>) => {
       }
 
       fetchData();
+      onClose();
       toast.success("Update tag success!!");
     } catch (error) {
       const errorMessage = handleAxiosError(error);
@@ -59,5 +71,5 @@ export const useEditTag = (tagId: string, fetchData: () => Promise<void>) => {
     }
   };
 
-  return { form, onSubmit };
+  return { form, onSubmit, categoryOptions };
 };

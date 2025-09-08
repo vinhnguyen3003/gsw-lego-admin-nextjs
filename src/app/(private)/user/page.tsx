@@ -19,10 +19,10 @@ const columns: Column[] = [
     value: "email",
   },
   { title: "Total Characters", value: "totalCharacters" },
-  {
-    title: "Order history",
-    value: "orderHistory",
-  },
+  // {
+  //   title: "Order history",
+  //   value: "orderHistory",
+  // },
   {
     title: "Action",
     value: "",
@@ -37,7 +37,7 @@ export default function User() {
     username: item.user.username,
     email: item.user.email,
     totalCharacters: item.totalCharacters,
-    orderHistory: "N/A",
+    // orderHistory: "N/A",
     status: item.user.status,
     id: item.user.id,
   }));
@@ -50,7 +50,6 @@ export default function User() {
         <FlexLayout direction="column" gap="gap-8">
           <FlexLayout gap="gap-6">
             <InputSearchWithParams />
-            <DateRangePicker />
           </FlexLayout>
           <div>
             <PodBrickTable
