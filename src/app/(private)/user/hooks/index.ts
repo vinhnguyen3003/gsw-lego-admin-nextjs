@@ -2,7 +2,10 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-import { DEFAULT_PAGINATION_RESPONSE } from "@/constants/common";
+import {
+  DEFAULT_PAGE_SIZE,
+  DEFAULT_PAGINATION_RESPONSE,
+} from "@/constants/common";
 import { handleAxiosError } from "@/helpers/axios";
 import { getAllUsers } from "@/services/user/userHandlers";
 import { GetAllUsersParams } from "@/types/user/user.payload";
@@ -20,10 +23,17 @@ export const useGetAllUser = () => {
       try {
         const queryParams = Object.fromEntries(searchParams.entries());
 
+        const offsetParam = searchParams.get("offset");
+        const rowsParam = searchParams.get("rows");
+
+        const offset = offsetParam
+          ? (Number(offsetParam) - 1) * (Number(rowsParam) || DEFAULT_PAGE_SIZE)
+          : undefined;
+
         const searchValue: GetAllUsersParams = {
           ...queryParams,
-          offset: queryParams.offset ? Number(queryParams.offset) : undefined,
-          limit: queryParams.rows ? Number(queryParams.rows) : undefined,
+          offset,
+          limit: rowsParam ? Number(rowsParam) : undefined,
           status: (queryParams.status as USER_STATUS) || undefined,
         };
 
