@@ -27,7 +27,7 @@ export function DatePickerCustom(props: CalendarSelectProps) {
   const {
     placeholder = "From Date",
     classNameButton = cn(
-      "h-12 w-full max-w-[200px]",
+      "h-12 w-[200px] min-w-[140px] max-w-[200px]",
       "solid border-[1px] border-neutral-100",
       "bg-white hover:bg-white",
     ),

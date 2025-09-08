@@ -21,3 +21,7 @@ export interface BanAccountPayLoad {
   status: USER_STATUS;
   reason?: string;
 }
+
+export interface GetAllItemsParams extends UserSearchParams {
+  categoryId?: string;
+}

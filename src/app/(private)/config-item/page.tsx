@@ -5,18 +5,15 @@ import { InputSearch } from "@/components/common/form/input/InputCustom/InputSea
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 
-import { AdminHeader } from "../AdminHeader";
 import ItemList from "./ItemList/ItemList";
 
 export default function ConfigItem() {
   return (
     <>
-      <AdminHeader titlePage="Config Item" />
-
       <main>
         <FlexLayout direction="column" gap="gap-6">
           <FlexLayout gap="gap-6">
-            <InputSearch classNameWrapper="max-w-[640px]" />
+            <InputSearch classNameWrapper="w-auto" />
 
             <DateRangePicker />
           </FlexLayout>
