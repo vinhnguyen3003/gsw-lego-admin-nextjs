@@ -1,13 +1,17 @@
 "use client";
 import { PlusIcon } from "lucide-react";
 import React, { useState } from "react";
+import { toast } from "sonner";
 
 import { ButtonCustom } from "@/components/common/form/button";
 import { InputSearch } from "@/components/common/form/input/InputCustom/InputSearch";
 import { SelectRowsPageWithParams } from "@/components/common/form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
+import { ConfirmModal } from "@/components/common/ui/Modal/ModalCustom/ConfirmModal";
 import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
+import { handleAxiosError } from "@/helpers/axios";
+import { deleteItemById } from "@/services/items/itemsHandlers";
 import { ResponseItemType } from "@/types/items/items.type";
 
 import { CreateConfigItem } from "./components/CreateConfigItem";
@@ -37,6 +41,8 @@ export default function ConfigItem() {
 
   const [isOpenEditModal, setIsOpenEditModal] = useState<boolean>(false);
 
+  const [isOpenDeleteModal, setIsOpenDeleteModal] = useState<boolean>(false);
+
   const [selectedCharacterParts, setSelectedCharacterParts] =
     useState<ResponseItemType>(defaultCharacterPartDetail);
 
@@ -61,10 +67,44 @@ export default function ConfigItem() {
     setIsOpenEditModal(true);
   };
 
-  const handleEditCard = (characterParts: ResponseItemType) => {
+  const handleToggleRemoveModal = () => {
+    if (isOpenDeleteModal) {
+      setIsOpenDeleteModal(false);
+      setSelectedCharacterParts(defaultCharacterPartDetail);
+      return;
+    }
+
+    setIsOpenDeleteModal(true);
+  };
+
+  const handleEditCharacterParts = (characterParts: ResponseItemType) => {
     handleToggleEditModal();
 
     setSelectedCharacterParts(characterParts);
+  };
+
+  const handleRemoveCharacterParts = (characterParts: ResponseItemType) => {
+    handleToggleRemoveModal();
+
+    setSelectedCharacterParts(characterParts);
+  };
+
+  const handleDeleteItem = async () => {
+    try {
+      const response = await deleteItemById(selectedCharacterParts._id);
+
+      if (!response.success) {
+        toast.error(response.message);
+        return;
+      }
+
+      toast.success("Removed!");
+      fetchData();
+      setIsOpenDeleteModal(false);
+    } catch (error) {
+      const errorMessage = handleAxiosError(error);
+      toast.error(errorMessage);
+    }
   };
   return (
     <>
@@ -93,7 +133,10 @@ export default function ConfigItem() {
                   imageAlt={characterParts.name}
                   classNameImageWrapper="relative h-16 w-16 overflow-hidden sm:h-34 sm:w-full"
                   classNameImage="object-contain"
-                  onClickEdit={() => handleEditCard(characterParts)}
+                  onClickEdit={() => handleEditCharacterParts(characterParts)}
+                  onClickRemove={() =>
+                    handleRemoveCharacterParts(characterParts)
+                  }
                 />
               ))}
             </div>
@@ -126,7 +169,7 @@ export default function ConfigItem() {
           selectedCharacterParts={selectedCharacterParts}
         />
       )}
-      {/* <ConfirmModal
+      <ConfirmModal
         titleConfirm="Remove"
         titleModal="Remove item"
         descriptionModal="Are you sure you want to remove this item? This action can’t be undone"
@@ -135,8 +178,9 @@ export default function ConfigItem() {
         classNameSubmitWrapper="bg-danger-500 hover:bg-danger-700"
         classNameContent="max-w-[400px] bg-neutral-white"
         classNameTextSubmitWrapper="text-neutral-white"
-        onClickConfirm={() => handleDeleteItem(id)}
-        onClickCancel={() => setIsOpenDeleteModal(false)} */}
+        onClickConfirm={() => handleDeleteItem()}
+        onClickCancel={() => setIsOpenDeleteModal(false)}
+      ></ConfirmModal>
     </>
   );
 }
