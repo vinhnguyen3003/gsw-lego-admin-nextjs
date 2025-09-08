@@ -16,7 +16,7 @@ const UserInfoAction = (props: UserInfoActionProps) => {
   const { id, status } = userInfo;
 
   return (
-    <div className="flex items-center gap-2 text-base font-semibold">
+    <div className="flex items-center justify-center gap-2 text-base font-semibold">
       <Link className="underline" href={`/user/${id}/profile`}>
         View Profile
       </Link>

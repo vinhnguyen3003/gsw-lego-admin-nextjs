@@ -1,19 +1,21 @@
 "use client";
 
-import { SelectRowsPageWithParams } from "@/components/common/form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
-import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
+import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
+import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
 import { useGetOrders } from "../../hooks";
-import { ORDER_HEADERS } from "./columns";
+import { orderTableColumns } from "../../table-columns";
 import { FilterToolsBar } from "./FilterToolsBar";
 
 export const OrderTable = () => {
-  const { orders } = useGetOrders();
+  const { orders, isLoading } = useGetOrders();
+
+  if (isLoading) return <SkeletonCustom />;
 
   return (
     <PodBrickTable
-      columns={ORDER_HEADERS}
+      columns={orderTableColumns}
       data={orders.rows}
       classNameTableWrapper="rounded-none"
       classNameHead="!border-b-0 !bg-info-50"
@@ -21,19 +23,11 @@ export const OrderTable = () => {
       classNameFooter="border-t-neutral-50 bg-neutral-white"
       headerCustom={
         <>
+          <RowsPageAndPagination total={orders.total} />
           <FilterToolsBar />
         </>
       }
-      footerCustom={
-        <div className="grid grid-cols-3 px-6 py-10">
-          <div className="flex items-center">
-            <SelectRowsPageWithParams />
-          </div>
-          <div className="flex justify-center">
-            <PobBrickPagination total={orders.total} />
-          </div>
-        </div>
-      }
+      footerCustom={<RowsPageAndPagination total={orders.total} />}
     />
   );
 };

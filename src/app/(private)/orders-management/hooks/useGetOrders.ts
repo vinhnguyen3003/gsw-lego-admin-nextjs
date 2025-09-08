@@ -24,6 +24,8 @@ export const useGetOrders = () => {
     DEFAULT_PAGINATION_RESPONSE,
   );
 
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -67,11 +69,13 @@ export const useGetOrders = () => {
       } catch (error) {
         const errorMessage = handleAxiosError(error);
         toast.error(errorMessage);
+      } finally {
+        setIsLoading(false);
       }
     };
 
     fetchData();
   }, [searchParams]);
 
-  return { orders };
+  return { orders, isLoading };
 };

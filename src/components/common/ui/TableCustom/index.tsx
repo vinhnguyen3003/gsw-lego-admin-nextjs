@@ -30,7 +30,7 @@ export const TableCustom = (props: TableProps) => {
   } = props;
 
   return (
-    <div>
+    <div className="w-full">
       {headerCustom}
       <Table classNameWrapper={cn(classNameTableWrapper)}>
         {caption && <TableCaption>{caption}</TableCaption>}

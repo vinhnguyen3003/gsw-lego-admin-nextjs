@@ -14,6 +14,8 @@ export const useGetAllTags = () => {
   );
   const searchParams = useSearchParams();
 
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   const fetchData = useCallback(async () => {
     try {
       const queryParams = Object.fromEntries(searchParams.entries());
@@ -35,6 +37,8 @@ export const useGetAllTags = () => {
     } catch (error) {
       const errorMessage = handleAxiosError(error);
       toast.error(errorMessage);
+    } finally {
+      setIsLoading(false);
     }
   }, [searchParams]);
 
@@ -42,5 +46,5 @@ export const useGetAllTags = () => {
     fetchData();
   }, [fetchData]);
 
-  return { tagList, fetchData };
+  return { tagList, fetchData, isLoading };
 };

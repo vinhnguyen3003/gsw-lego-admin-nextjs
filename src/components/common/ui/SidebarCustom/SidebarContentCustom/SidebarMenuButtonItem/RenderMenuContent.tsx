@@ -25,7 +25,8 @@ export const RenderMenuContent = (props: Props) => {
     ? selectedClass?.textColor
     : unselectedClass?.textColor;
 
-  if (!item.icon) return <LabelSidebar label={item.title} />;
+  if (!item.icon)
+    return <LabelSidebar className={textColor} label={item.title} />;
 
   if (!item.children)
     return (

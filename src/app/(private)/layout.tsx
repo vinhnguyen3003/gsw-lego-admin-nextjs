@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { PobBrickSideBar } from "@/components/common/ui/SidebarCustom/PodBrickSidebar";
 import { WrapperPage } from "@/components/common/ui/WrapperPage";
 import { SidebarProvider } from "@/components/ui/Sidebar";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { useGetProfile } from "@/hooks/auth/useGetProfile";
 
 export default function PrivateLayout({
@@ -12,7 +13,7 @@ export default function PrivateLayout({
 }: {
   children: React.ReactNode;
 }) {
-  useGetProfile();
+  const { isLoading } = useGetProfile();
 
   return (
     <SidebarProvider
@@ -29,7 +30,11 @@ export default function PrivateLayout({
       <PobBrickSideBar />
 
       <WrapperPage>
-        <Suspense fallback={<>Loading fallback...</>}>{children}</Suspense>
+        <Suspense
+          fallback={isLoading && <Skeleton className="h-screen w-full" />}
+        >
+          {children}
+        </Suspense>
       </WrapperPage>
     </SidebarProvider>
   );

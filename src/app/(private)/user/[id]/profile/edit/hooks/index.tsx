@@ -17,7 +17,7 @@ import { useUserData } from "../../hooks/useUserData";
 import { editProfileFormSchema } from "../validationSchema";
 
 export const useEditProfile = () => {
-  const { userDetailData } = useUserData();
+  const { userDetailData, isLoading } = useUserData();
 
   const form = useForm<EditProfileFormDTO>({
     resolver: zodResolver(editProfileFormSchema),
@@ -80,5 +80,5 @@ export const useEditProfile = () => {
     }
   };
 
-  return { form, onSubmit };
+  return { form, onSubmit, isLoading };
 };

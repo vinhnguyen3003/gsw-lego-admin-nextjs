@@ -1,3 +1,4 @@
+import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { ReadonlyURLSearchParams } from "next/navigation";
 
 export const urlQueryParams = (
@@ -14,4 +15,13 @@ export const urlQueryParams = (
   }
 
   return pathname + "?" + params.toString();
+};
+
+export const newAndClearQueryParams = (
+  value: string,
+  pathname: string,
+  router: AppRouterInstance,
+) => {
+  const newUrl = `${pathname}?rows=${value}`;
+  router.push(newUrl);
 };

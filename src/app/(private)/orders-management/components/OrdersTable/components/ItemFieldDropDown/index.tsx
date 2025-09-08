@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 
+import { getStatusClassName } from "@/app/(private)/orders-management/helpers";
 import { Button } from "@/components/ui/Button";
 import {
   DropdownMenu,
@@ -13,8 +14,6 @@ import { FALL_BACK_ORDER_IMAGE } from "@/constants/common";
 import { OrderItemResponse } from "@/types/orders/orders.response";
 import { cn } from "@/utils";
 import { originalImageLoader } from "@/utils/image-loader";
-
-import { getStatusClassName } from "../../../helpers";
 
 interface ItemFieldDropdownProps {
   data: OrderItemResponse;

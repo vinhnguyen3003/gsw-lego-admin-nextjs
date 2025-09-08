@@ -25,6 +25,8 @@ export const useUserData = () => {
     useState<UserDetailResponse>(initialValues);
   const { id }: { id: string } = useParams();
 
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   useEffect(() => {
     if (!id) return;
 
@@ -41,11 +43,13 @@ export const useUserData = () => {
       } catch (error) {
         const errorMessage = handleAxiosError(error);
         toast.error(errorMessage);
+      } finally {
+        setIsLoading(false);
       }
     };
 
     fetchData();
   }, [id]);
 
-  return { userDetailData };
+  return { userDetailData, isLoading };
 };

@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 
 import { CancelButton } from "@/components/common/form/button/CancelButton";
 import { SubmitButton } from "@/components/common/form/button/SubmitButton";
+import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 import { Form } from "@/components/ui/Form";
 
 import { ProfileForm } from "../ProfileForm";
@@ -14,7 +15,7 @@ export default function EditProfileDetail() {
 
   const { id } = useParams();
 
-  const { form, onSubmit } = useEditProfile();
+  const { form, onSubmit, isLoading } = useEditProfile();
   const { handleSubmit } = form;
 
   const handleCancel = () => {
@@ -25,19 +26,23 @@ export default function EditProfileDetail() {
     <main>
       <Form {...form}>
         <form onSubmit={handleSubmit(onSubmit)}>
-          <ProfileForm
-            form={form}
-            renderButtonForm={
-              <div className="grid grid-cols-2 gap-4">
-                <CancelButton
-                  title="Cancel"
-                  onClick={handleCancel}
-                  type="button"
-                />
-                <SubmitButton title="Save" type="submit" />
-              </div>
-            }
-          />
+          {isLoading ? (
+            <SkeletonCustom width="w-[600px]" />
+          ) : (
+            <ProfileForm
+              form={form}
+              renderButtonForm={
+                <div className="grid grid-cols-2 gap-4">
+                  <CancelButton
+                    title="Cancel"
+                    onClick={handleCancel}
+                    type="button"
+                  />
+                  <SubmitButton title="Save" type="submit" />
+                </div>
+              }
+            />
+          )}
         </form>
       </Form>
     </main>

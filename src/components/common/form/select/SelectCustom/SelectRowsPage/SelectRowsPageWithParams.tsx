@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
 
-import { urlQueryParams } from "@/helpers/urlSearchParams";
+import { newAndClearQueryParams } from "@/helpers/urlSearchParams";
 import { OptionType } from "@/types/select";
 
 import { SelectRowsPage } from ".";
@@ -23,11 +23,10 @@ export const SelectRowsPageWithParams = () => {
 
   const updateQuery = useCallback(
     (value: string) => {
-      router.push(urlQueryParams(searchParams, pathname, "rows", value));
+      newAndClearQueryParams(value, pathname, router);
     },
-    [router, searchParams, pathname],
+    [router, pathname],
   );
-
   return (
     <SelectRowsPage
       classNameWrapper="max-w-[162px]"

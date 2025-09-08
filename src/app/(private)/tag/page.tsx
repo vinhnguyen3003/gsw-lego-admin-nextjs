@@ -5,45 +5,20 @@ import { useState } from "react";
 
 import { ButtonCustom } from "@/components/common/form/button";
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
-import { SelectRowsPageWithParams } from "@/components/common/form/select/SelectCustom/SelectRowsPage/SelectRowsPageWithParams";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
-import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
-import { Column } from "@/components/common/ui/TableCustom/DataTable";
+import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
+import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
-import { TagType } from "@/types/tags/tag.type";
 
 import { AdminHeader } from "../AdminHeader";
-import ActionDelete from "./components/ActionDelete";
-import { ActionEdit } from "./components/ActionEdit";
 import { CreateTag } from "./components/CreateTag";
 import { useGetAllTags } from "./hooks";
+import { tagTableColumns } from "./table-columns";
 
-export default function User() {
-  const { tagList, fetchData } = useGetAllTags();
+export default function TagPage() {
+  const { tagList, fetchData, isLoading } = useGetAllTags();
 
   const [isOpenCreateModal, setIsOpenCreateModal] = useState<boolean>(false);
-
-  const columns: Column[] = [
-    { title: "Vietnamese Name", value: "vnName" },
-    {
-      title: "English Name",
-      value: "enName",
-    },
-    {
-      title: "Edit Tag",
-      value: "editTag",
-      render: (_, row: TagType) => (
-        <ActionEdit row={row} fetchData={fetchData} />
-      ),
-    },
-    {
-      title: "Delete Tag",
-      value: "deleteTag",
-      render: (_, row: TagType) => (
-        <ActionDelete row={row} fetchData={fetchData} />
-      ),
-    },
-  ];
 
   const tableData = tagList.rows.map((item) => ({
     _id: item._id,
@@ -81,22 +56,19 @@ export default function User() {
               Add tag
             </ButtonCustom>
           </FlexLayout>
-          <div>
-            <PodBrickTable
-              columns={columns}
-              data={tableData}
-              renderFooter={
-                <div className="grid grid-cols-3 px-6 py-10">
-                  <div className="flex items-center">
-                    <SelectRowsPageWithParams />
-                  </div>
-                  <div className="flex justify-center">
-                    <PobBrickPagination total={tagList.total} />
-                  </div>
-                </div>
-              }
-            />
-          </div>
+
+          {isLoading ? (
+            <SkeletonCustom />
+          ) : (
+            <div>
+              <PodBrickTable
+                headerCustom={<RowsPageAndPagination total={tagList.total} />}
+                columns={tagTableColumns(fetchData)}
+                data={tableData}
+                footerCustom={<RowsPageAndPagination total={tagList.total} />}
+              />
+            </div>
+          )}
         </FlexLayout>
       </main>
 

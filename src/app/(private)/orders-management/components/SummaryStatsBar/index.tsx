@@ -1,13 +1,14 @@
 "use client";
 
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
+import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 
 import { useGetOrderStats } from "../../hooks";
 import ReportPeriodPicker from "./ReportPeriodPicker";
 import StatsItem from "./StatsItem";
 
 const SummaryStatsBar = () => {
-  const { stats } = useGetOrderStats();
+  const { stats, isLoading } = useGetOrderStats();
 
   const orderStats: {
     label: string;
@@ -46,6 +47,8 @@ const SummaryStatsBar = () => {
     //   tooltipContent: "Average time from order to fulfillment",
     // },
   ];
+
+  if (isLoading) return <SkeletonCustom height="h-[170px]" />;
 
   return (
     <FlexLayout

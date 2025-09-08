@@ -16,7 +16,6 @@ interface ProductCardProps extends ThumbnailProductProps {
   description?: string;
   heightImage?: number;
   widthImage?: number;
-  classNameImageWrapper?: string;
   classNameImage?: string;
   onClickEdit?: () => void;
   onClickRemove?: () => void;
@@ -29,7 +28,6 @@ const ProductCard = ({
   description,
   heightImage,
   widthImage,
-  classNameImageWrapper,
   classNameImage,
   onClickEdit,
   onClickRemove,
@@ -75,7 +73,7 @@ const ProductCard = ({
           description={description}
           heightImage={heightImage}
           widthImage={widthImage}
-          classNameImageWrapper={classNameImageWrapper}
+          classNameImageWrapper="bg-neutral-white flex h-[200px] w-full items-center justify-center"
           classNameImage={classNameImage}
         />
       </Card>

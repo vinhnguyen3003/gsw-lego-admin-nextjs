@@ -25,7 +25,7 @@ const defaultValues: BanAccountFormDTO = {
 
 export const useBanAccount = () => {
   const router = useRouter();
-  const { userDetailData } = useUserData();
+  const { userDetailData, isLoading } = useUserData();
   const [currentStatus, setCurrentStatus] = useState<USER_STATUS>(
     USER_STATUS.ACTIVE,
   );
@@ -106,5 +106,5 @@ export const useBanAccount = () => {
     handleBanAccount({ userId: user.id, status: USER_STATUS.SUSPENDED });
   };
 
-  return { form, onSubmit, currentStatus };
+  return { form, onSubmit, currentStatus, isLoading };
 };
