@@ -22,5 +22,5 @@ export const useGetCategoryOptions = () => {
     setCategoryOptions(optionList);
   }, [categoryList.rows]);
 
-  return { categoryOptions };
+  return { categoryOptions, categoryList };
 };

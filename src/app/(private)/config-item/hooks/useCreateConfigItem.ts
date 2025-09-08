@@ -39,7 +39,10 @@ export const characterPartItemDefaultValue: CharacterPartItemFormPayload = {
   tagId: "",
 };
 
-export const useCreateConfigItem = (fetchData: () => Promise<void>) => {
+export const useCreateConfigItem = (
+  fetchData: () => Promise<void>,
+  onClose: () => void,
+) => {
   const [isLoadingSubmit, setIsLoadingSubmit] = useState<boolean>(false);
 
   const form = useForm<CharacterPartItemFormPayload>({
@@ -63,7 +66,7 @@ export const useCreateConfigItem = (fetchData: () => Promise<void>) => {
 
   const categoryId = watch("categoryId");
 
-  const { categoryOptions } = useGetCategoryOptions();
+  const { categoryOptions, categoryList } = useGetCategoryOptions();
 
   const { tagOptions } = useGetTagOptions(categoryId);
 
@@ -112,6 +115,7 @@ export const useCreateConfigItem = (fetchData: () => Promise<void>) => {
       setPreview([]);
       setFileData([]);
       fetchData();
+      onClose();
       toast.success("Creating tag success!!");
     } catch (error) {
       const errorMessage = handleAxiosError(error);
@@ -124,10 +128,16 @@ export const useCreateConfigItem = (fetchData: () => Promise<void>) => {
   const handleUrlImage = async () => {
     if (fileData.length === 0) return [];
 
+    const findCategory = categoryList.rows.find(
+      (category) => category._id === categoryId,
+    );
+
+    if (!findCategory) return;
+
     const urlImage = await handleAliUpload(
       fileData,
       "messageImage",
-      `hats-and-hair`,
+      findCategory.name,
     );
 
     const imageList = urlImage?.map((item) => item.url);

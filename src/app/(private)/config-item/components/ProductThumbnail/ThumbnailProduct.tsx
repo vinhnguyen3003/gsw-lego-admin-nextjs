@@ -1,7 +1,6 @@
 import React from "react";
 
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
-import { AdaptiveImage } from "@/components/common/ui/ImageCustom/AdaptiveImage";
 import { ImageWithLoader } from "@/components/common/ui/ImageCustom/ImageWithLoader";
 import { cn } from "@/utils";
 import imageLoader from "@/utils/image-loader";
@@ -35,8 +34,8 @@ const ThumbnailProduct = (props: ThumbnailProductProps) => {
         <ImageWithLoader
           src={imageUrl}
           alt={imageAlt}
-          width={140}
-          height={140}
+          width={heightImage}
+          height={widthImage}
           className={cn(
             "bg-neutral-white h-auto w-full rounded-xl p-7",
             classNameImage,

@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/Label";
 import { OptionType } from "@/types/select";
 
 import { CharacterPartItemFormPayload } from "../../hooks/useCreateConfigItem";
-import InputImageZone from "../EditItemModal/EditItemForm/InputImageZone/InputImageZone";
+import InputImageZone from "../InputImageZone";
 
 interface Props {
   form: UseFormReturn<CharacterPartItemFormPayload>;

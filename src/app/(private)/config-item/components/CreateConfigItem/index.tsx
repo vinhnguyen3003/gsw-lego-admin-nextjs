@@ -22,7 +22,7 @@ export const CreateConfigItem = (props: Props) => {
     preview,
     imageRef,
     isLoadingSubmit,
-  } = useCreateConfigItem(fetchData);
+  } = useCreateConfigItem(fetchData, onClose);
 
   return (
     <ConfigItemModal

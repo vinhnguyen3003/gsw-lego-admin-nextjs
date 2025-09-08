@@ -1,5 +1,3 @@
-import { ResponseItemType } from "../items/items.type";
-
 /* eslint-disable no-unused-vars */
 export enum USER_STATUS {
   ACTIVE = "active",

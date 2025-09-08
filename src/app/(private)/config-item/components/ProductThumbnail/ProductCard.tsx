@@ -5,14 +5,12 @@ import React, { useState } from "react";
 import { toast } from "sonner";
 
 import { ButtonCustom } from "@/components/common/form/button";
-import { ModalCustom } from "@/components/common/ui/Modal/ModalCustom";
 import { ConfirmModal } from "@/components/common/ui/Modal/ModalCustom/ConfirmModal";
 import { Card } from "@/components/ui/Card";
 import { handleAxiosError } from "@/helpers/axios";
 import { deleteItemById } from "@/services/items/itemsHandlers";
 import { cn } from "@/utils";
 
-import EditItemForm from "../EditItemModal/EditItemForm/EditItemForm";
 import ThumbnailProduct, { ThumbnailProductProps } from "./ThumbnailProduct";
 
 interface ProductCardProps extends ThumbnailProductProps {
@@ -102,16 +100,6 @@ const ProductCard = ({
           classNameImage={classNameImage}
         />
       </Card>
-
-      <ModalCustom
-        isOpen={isOpenEditModal}
-        titleModal="Edit item"
-        onClose={() => setIsOpenEditModal(false)}
-        renderBody={
-          <EditItemForm onClose={() => setIsOpenEditModal(false)} id={id} />
-        }
-        classNameContent="bg-white max-w-[600px]"
-      />
 
       <ConfirmModal
         titleConfirm="Remove"
