@@ -29,7 +29,7 @@ export const useGetTagDetail = (tagId: string) => {
           toast.error(response.message || "Failed to load tag detail");
           return;
         }
-        console.log(response);
+
         setTagDetail(response.data);
       } catch (error) {
         const errorMessage = handleAxiosError(error);

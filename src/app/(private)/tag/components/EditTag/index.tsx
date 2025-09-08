@@ -1,6 +1,7 @@
 import { ButtonCustom } from "@/components/common/form/button";
 
 import { useEditTag } from "../../hooks/useEditTag";
+import { useGetCategoryOptions } from "../../hooks/useGetCategoryOptions";
 import { TagModal } from "../TagModal";
 
 interface Props {
@@ -12,7 +13,8 @@ interface Props {
 
 export const EditTag = (props: Props) => {
   const { isOpen, onClose, tagId, fetchData } = props;
-  const { form, onSubmit, categoryOptions } = useEditTag(tagId, fetchData);
+  const { categoryOptions } = useGetCategoryOptions();
+  const { form, onSubmit } = useEditTag(tagId, fetchData);
 
   return (
     <TagModal

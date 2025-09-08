@@ -10,7 +10,6 @@ import { CreateTagPayload } from "@/types/tags/tag.payload";
 
 import { tagFormSchema } from "../validationSchema";
 import { tagDefaultValue, TagFormPayLoad } from "./useCreateTag";
-import { useGetCategoryOptions } from "./useGetCategoryOptions";
 import { useGetTagDetail } from "./useGetTagDetail";
 
 export const useEditTag = (tagId: string, fetchData: () => Promise<void>) => {
@@ -21,8 +20,6 @@ export const useEditTag = (tagId: string, fetchData: () => Promise<void>) => {
     mode: "onChange",
     defaultValues: tagDefaultValue,
   });
-
-  const { categoryOptions } = useGetCategoryOptions();
 
   const { setValue, getValues } = form;
 
@@ -62,5 +59,5 @@ export const useEditTag = (tagId: string, fetchData: () => Promise<void>) => {
     }
   };
 
-  return { form, onSubmit, categoryOptions };
+  return { form, onSubmit };
 };
