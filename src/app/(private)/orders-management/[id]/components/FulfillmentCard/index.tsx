@@ -1,7 +1,6 @@
 import { X } from "lucide-react";
 import Image from "next/image";
 
-import { ButtonCustom } from "@/components/common/form/button";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
