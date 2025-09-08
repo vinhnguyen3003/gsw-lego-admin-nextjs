@@ -7,7 +7,7 @@ import { getAllItems } from "@/services/items/itemsHandlers";
 import { GetAllItemsParams } from "@/types/items/items.payload";
 import { ResponseItemType } from "@/types/items/items.type";
 
-const defaultValues = {
+export const defaultItemValues = {
   _id: "",
   image: {
     thumbnail: "",
@@ -25,8 +25,10 @@ const defaultValues = {
 };
 
 export const useGetAllItems = () => {
-  const [items, setItems] = useState<ResponseItemType[]>([defaultValues]);
+  const [items, setItems] = useState<ResponseItemType[]>([]);
   const searchParams = useSearchParams();
+
+  console.log(items);
 
   useEffect(() => {
     const fetchData = async () => {

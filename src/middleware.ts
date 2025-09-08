@@ -24,7 +24,7 @@ export async function middleware(request: NextRequest) {
   if (pathname === "/") {
     if (isAuthenticated) {
       return NextResponse.redirect(
-        new URL(`/${PAGE_LINKS.dashboard}`, request.url),
+        new URL(`/${PAGE_LINKS.users}`, request.url),
       );
     } else {
       return NextResponse.redirect(
@@ -35,9 +35,7 @@ export async function middleware(request: NextRequest) {
 
   // If on a public route and already logged in => redirect to dashboard
   if (PUBLIC_ROUTES.includes(cleanPath) && isAuthenticated) {
-    return NextResponse.redirect(
-      new URL(`/${PAGE_LINKS.dashboard}`, request.url),
-    );
+    return NextResponse.redirect(new URL(`/${PAGE_LINKS.users}`, request.url));
   }
 
   // If on a protected route and not logged in => redirect to login

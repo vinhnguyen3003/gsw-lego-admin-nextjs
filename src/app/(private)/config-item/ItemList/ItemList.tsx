@@ -19,7 +19,7 @@ const ItemList = () => {
             key={Card._id}
             id={Card._id}
             title={Card.metadata.i18n.en}
-            imageUrl={`/images/build-your-figs${Card.image.thumbnail}`}
+            imageUrl={`images/build-your-figs${Card.image.thumbnail}`}
             imageAlt={Card.name}
             classNameImageWrapper="relative h-16 w-16 overflow-hidden sm:h-34 sm:w-full"
             classNameImage="object-contain"

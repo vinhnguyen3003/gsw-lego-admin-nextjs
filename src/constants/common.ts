@@ -8,7 +8,7 @@ export const IS_DEVELOPMENT = process.env.NEXT_PUBLIC_ENV === "development";
 export const PAGE_LINKS = {
   [PAGE_NAMES.LOGIN]: "login",
   [PAGE_NAMES.DASHBOARD]: "dashboard",
-  [PAGE_NAMES.USERS]: "users",
+  [PAGE_NAMES.USERS]: "user",
 };
 
 export const PAGE_TITLES = {

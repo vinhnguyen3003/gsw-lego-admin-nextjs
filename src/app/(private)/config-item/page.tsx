@@ -9,10 +9,12 @@ import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { ModalCustom } from "@/components/common/ui/Modal/ModalCustom";
 
 import AddItemForm from "./AddItemModal/AddItemForm";
-import ItemList from "./ItemList/ItemList";
+import { useGetAllItems } from "./hooks/useGetAllItems";
 
 export default function ConfigItem() {
   const [isOpenAddModal, setIsOpenAddModal] = useState(false);
+
+  const { items } = useGetAllItems();
 
   return (
     <>
@@ -31,7 +33,22 @@ export default function ConfigItem() {
             </ButtonCustom>
           </FlexLayout>
 
-          <ItemList />
+          <div>
+            {/* <PodBrickTable
+              columns={columns}
+              data={tableData}
+              renderFooter={
+                <div className="grid grid-cols-3 px-6 py-10">
+                  <div className="flex items-center">
+                    <SelectRowsPageWithParams />
+                  </div>
+                  <div className="flex justify-center">
+                    <PobBrickPagination total={userData.total} />
+                  </div>
+                </div>
+              }
+            /> */}
+          </div>
         </FlexLayout>
       </main>
 
