@@ -1,10 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRef } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { handleAliUpload } from "@/components/common/upload-images/helpers/ali-oss";
 import { handleAxiosError } from "@/helpers/axios";
+import { useUploadWithPreview } from "@/hooks/files/useUploadWithPreview";
 import { createItem } from "@/services/items/itemsHandlers";
 import { UpdateItemPayload } from "@/types/items/items.payload";
 
@@ -39,7 +40,17 @@ const defaultValues: AddItemForm = {
 };
 
 export const useAddItem = () => {
-  const pendingFileRef = useRef<File>(null);
+  const [pendingFileRef, setPendingFileRef] = useState<File>();
+  const {
+    fileData,
+    handleActionImage,
+    imageRef,
+    onChangeFileInput,
+    onRemoveImage,
+    preview,
+    setFileData,
+    setPreview,
+  } = useUploadWithPreview();
 
   const form = useForm<AddItemForm>({
     resolver: zodResolver(addItemSchema),
@@ -53,16 +64,12 @@ export const useAddItem = () => {
   const onSubmit = async () => {
     let imageUrls = { thumbnail: "", display: "" };
 
-    if (!pendingFileRef.current) {
+    if (!pendingFileRef) {
       toast.error("Please select an image");
       return;
     }
 
-    const uploaded = await handleAliUpload(
-      [pendingFileRef.current],
-      "items",
-      "item",
-    );
+    const uploaded = await handleAliUpload(fileData, "items", "item");
     console.log(uploaded);
     if (uploaded && uploaded.length > 0) {
       imageUrls = { thumbnail: uploaded[0], display: uploaded[0] };
@@ -90,9 +97,17 @@ export const useAddItem = () => {
     }
   };
 
-  const setPendingFile = (file: File | null) => {
-    pendingFileRef.current = file;
+  return {
+    form,
+    onSubmit,
+    setPendingFileRef,
+    handleActionImage,
+    imageRef,
+    onChangeFileInput,
+    onRemoveImage,
+    preview,
+    setFileData,
+    setPreview,
+    fileData,
   };
-
-  return { form, onSubmit, setPendingFile };
 };

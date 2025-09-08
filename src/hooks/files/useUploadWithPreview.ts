@@ -59,5 +59,7 @@ export const useUploadWithPreview = (initialDefaultImages?: string[]) => {
     onChangeFileInput,
     handleActionImage,
     onRemoveImage,
+    setPreview,
+    setFileData,
   };
 };

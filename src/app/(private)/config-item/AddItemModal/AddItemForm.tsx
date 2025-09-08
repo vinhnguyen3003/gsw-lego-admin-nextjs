@@ -22,19 +22,19 @@ interface props {
 }
 
 const AddItemForm = ({ onClose }: props) => {
-  const [initialImages] = useState<string[]>([]);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
 
   const {
+    form,
+    onSubmit,
+    setPendingFileRef,
     handleActionImage,
     imageRef,
     onChangeFileInput,
     preview,
     fileData,
     onRemoveImage,
-  } = useUploadWithPreview(initialImages);
-
-  const { form, onSubmit, setPendingFile } = useAddItem();
+  } = useAddItem();
   const { handleSubmit, control } = form;
 
   const { categories } = useGetAllCategories();
@@ -77,7 +77,7 @@ const AddItemForm = ({ onClose }: props) => {
         return;
       }
 
-      setPendingFile(fileData[0]);
+      setPendingFileRef(imageRef.current?.files?.[0]);
       await onSubmit();
 
       onClose();
