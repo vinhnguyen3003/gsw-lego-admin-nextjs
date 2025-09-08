@@ -38,3 +38,6 @@ export const DEFAULT_PAGINATION_RESPONSE = {
   offset: 0,
   total: 0,
 };
+
+export const DEFAULT_PAGINATION_LIMIT = 10;
+export const DEFAULT_PAGINATION_OFFSET = 0;

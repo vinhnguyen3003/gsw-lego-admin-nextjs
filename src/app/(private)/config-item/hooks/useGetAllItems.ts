@@ -2,10 +2,11 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { DEFAULT_PAGINATION_RESPONSE } from "@/constants/common";
 import { handleAxiosError } from "@/helpers/axios";
 import { getAllItems } from "@/services/items/itemsHandlers";
 import { GetAllItemsParams } from "@/types/items/items.payload";
-import { ResponseItemType } from "@/types/items/items.type";
+import { GetAllItemsResponse } from "@/types/items/items.response";
 
 export const defaultItemValues = {
   _id: "",
@@ -25,10 +26,10 @@ export const defaultItemValues = {
 };
 
 export const useGetAllItems = () => {
-  const [items, setItems] = useState<ResponseItemType[]>([]);
+  const [items, setItems] = useState<GetAllItemsResponse>(
+    DEFAULT_PAGINATION_RESPONSE,
+  );
   const searchParams = useSearchParams();
-
-  console.log(items);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -47,7 +48,7 @@ export const useGetAllItems = () => {
           return;
         }
 
-        setItems(response.data.rows);
+        setItems(response.data);
       } catch (error) {
         const errorMessage = handleAxiosError(error);
         toast.error(errorMessage);

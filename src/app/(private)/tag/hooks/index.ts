@@ -5,9 +5,8 @@ import { toast } from "sonner";
 import { DEFAULT_PAGINATION_RESPONSE } from "@/constants/common";
 import { handleAxiosError } from "@/helpers/axios";
 import { getAllTags } from "@/services/tag/tagHandlers";
+import { GetAllTagsParams } from "@/types/tags/tag.payload";
 import { GetAllTagsResponse } from "@/types/tags/tag.response";
-import { GetAllUsersParams } from "@/types/user/user.payload";
-import { USER_STATUS } from "@/types/user/user.type";
 
 export const useGetAllTags = () => {
   const [tagList, setTagList] = useState<GetAllTagsResponse>(
@@ -19,11 +18,10 @@ export const useGetAllTags = () => {
     try {
       const queryParams = Object.fromEntries(searchParams.entries());
 
-      const searchValue: GetAllUsersParams = {
+      const searchValue: GetAllTagsParams = {
         ...queryParams,
         offset: queryParams.offset ? Number(queryParams.offset) : undefined,
         limit: queryParams.rows ? Number(queryParams.rows) : undefined,
-        status: (queryParams.status as USER_STATUS) || undefined,
       };
 
       const response = await getAllTags(searchValue);
