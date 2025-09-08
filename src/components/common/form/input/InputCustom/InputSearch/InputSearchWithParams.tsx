@@ -4,7 +4,13 @@ import { ChangeEvent, useCallback, useMemo, useState } from "react";
 
 import { InputSearch } from ".";
 
-export const InputSearchWithParams = () => {
+interface InputSearchWithParamsProps {
+  queryParamToClear?: string | string[];
+}
+
+export const InputSearchWithParams = (props: InputSearchWithParamsProps) => {
+  const { queryParamToClear } = props;
+
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -21,6 +27,14 @@ export const InputSearchWithParams = () => {
         params.delete("rows");
         params.delete("fromDate");
         params.delete("toDate");
+
+        if (queryParamToClear) {
+          if (Array.isArray(queryParamToClear)) {
+            queryParamToClear.forEach((param) => params.delete(param));
+          } else {
+            params.delete(queryParamToClear);
+          }
+        }
       } else {
         params.delete("keyword");
       }
