@@ -1,54 +1,65 @@
-import { DELIVERY, FULFILLMENT, PAYMENT } from "@/constants/order";
+import {
+  DeliveryStatus,
+  FinancialStatus,
+  FulfillmentStatus,
+  OrderStatus,
+} from "@/types/orders/orders.type";
 
 export const filterTools = [
-  // {
-  //   label: "Order",
-  //   params: "order",
-  //   items: [
-  //     { id: ORDER.OPEN, label: "Open" },
-  //     { id: ORDER.ARCHIVED, label: "Archived" },
-  //     { id: ORDER.CANCELED, label: "Canceled" },
-  //     { id: ORDER.CLOSED, label: "Closed" },
-  //   ],
-  // },
+  {
+    label: "Order",
+    params: "order",
+    items: [
+      { id: OrderStatus.SUBMITTED, label: "Submitted" },
+      { id: OrderStatus.ORDER_CREATED, label: "Order created" },
+      { id: OrderStatus.SHOPIFY_PROCESSING, label: "Shopify processing" },
+      { id: OrderStatus.FAILED, label: "Failed" },
+    ],
+  },
   {
     label: "Payment",
     params: "payment",
     items: [
-      { id: PAYMENT.AUTHORIZED, label: "Authorized" },
-      { id: PAYMENT.DUE, label: "Due" },
-      { id: PAYMENT.EXPIRED, label: "Expired" },
-      { id: PAYMENT.PAID, label: "Paid" },
-      { id: PAYMENT.PARTIALLY_REFUNDED, label: "Partially refunded" },
-      { id: PAYMENT.PENDING, label: "Pending" },
-      { id: PAYMENT.REFUNDED, label: "Refunded" },
-      { id: PAYMENT.UNPAID, label: "Unpaid" },
-      { id: PAYMENT.VOIDED, label: "Voided" },
+      { id: FinancialStatus.AUTHORIZED, label: "Authorized" },
+      { id: FinancialStatus.EXPIRED, label: "Expired" },
+      { id: FinancialStatus.PAID, label: "Paid" },
+      { id: FinancialStatus.PARTIALLY_PAID, label: "Partially paid" },
+      { id: FinancialStatus.PARTIALLY_REFUNDED, label: "Partially refunded" },
+      { id: FinancialStatus.PENDING, label: "Pending" },
+      { id: FinancialStatus.REFUNDED, label: "Refunded" },
+      { id: FinancialStatus.VOIDED, label: "Voided" },
     ],
   },
   {
     label: "Fulfillment",
     params: "fulfillment",
     items: [
-      { id: FULFILLMENT.FULFILLED, label: "Fulfilled" },
-      { id: FULFILLMENT.UNFULFILLED, label: "Unfulfilled" },
-      { id: FULFILLMENT.PARTIALLY_FULFILLED, label: "Partially fulfilled" },
-      { id: FULFILLMENT.SCHEDULED, label: "Scheduled" },
-      { id: FULFILLMENT.ON_HOLD, label: "On hold" },
-      { id: FULFILLMENT.REQUEST_DECLINED, label: "Request declined" },
+      { id: FulfillmentStatus.FULFILLED, label: "Fulfilled" },
+      { id: FulfillmentStatus.UNFULFILLED, label: "Unfulfilled" },
+      {
+        id: FulfillmentStatus.PARTIALLY_FULFILLED,
+        label: "Partially fulfilled",
+      },
+      { id: FulfillmentStatus.SCHEDULED, label: "Scheduled" },
+      { id: FulfillmentStatus.ON_HOLD, label: "On hold" },
+      { id: FulfillmentStatus.REQUEST_DECLINED, label: "Request declined" },
+      {
+        id: FulfillmentStatus.PENDING_FULFILLMENT,
+        label: "Pending fulfillment",
+      },
     ],
   },
   {
     label: "Delivery",
     params: "delivery",
     items: [
-      { id: DELIVERY.IN_TRANSIT, label: "In transit" },
-      { id: DELIVERY.OUT_FOR_DELIVERY, label: "Out for delivery" },
-      { id: DELIVERY.ATTEMPTED_DELIVERY, label: "Attempted delivery" },
-      { id: DELIVERY.DELAYED, label: "Delayed" },
-      { id: DELIVERY.FAILED_DELIVERY, label: "Failed delivery" },
-      { id: DELIVERY.DELIVERED, label: "Delivered" },
-      { id: DELIVERY.TRACKING_ADDED, label: "Tracking added" },
+      { id: DeliveryStatus.IN_TRANSIT, label: "In transit" },
+      { id: DeliveryStatus.OUT_FOR_DELIVERY, label: "Out for delivery" },
+      { id: DeliveryStatus.ATTEMPTED_DELIVERY, label: "Attempted delivery" },
+      { id: DeliveryStatus.DELAYED, label: "Delayed" },
+      { id: DeliveryStatus.FAILURE, label: "Failure" },
+      { id: DeliveryStatus.DELIVERED, label: "Delivered" },
+      { id: DeliveryStatus.READY_FOR_PICKUP, label: "Ready for pickup" },
     ],
   },
   // {
