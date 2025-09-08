@@ -15,6 +15,6 @@ export const tagService = {
   createTag: (createData: CreateTagPayload): Promise<AxiosResponse> =>
     axiosClient.post(`/tags`, createData),
   deleteTag: (tagId: string) => axiosClient.delete(`/tags/${tagId}`),
-  updateTag: (updateData: UpdateTagPayload) =>
-    axiosClient.put(`/tags/${updateData}`, updateData),
+  updateTag: (tagId: string, updateData: UpdateTagPayload) =>
+    axiosClient.put(`/tags/${tagId}`, updateData),
 };
