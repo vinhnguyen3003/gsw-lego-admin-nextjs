@@ -1,9 +1,16 @@
 import { PAGE_NAMES } from "@/types/common";
+import { STATIC_IMAGE_URL } from "@/utils/common";
 
 export const STATIC_ASSETS_URL = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_URL}/assets`;
 export const STATIC_API_URL = process.env.NEXT_PUBLIC_STATIC_API_URL;
 export const IS_PRODUCTION = process.env.NEXT_PUBLIC_ENV === "production";
 export const IS_DEVELOPMENT = process.env.NEXT_PUBLIC_ENV === "development";
+
+export const FALL_BACK_ORDER_IMAGE = `${STATIC_IMAGE_URL}/images/garments/t-shirt-template.png`;
+
+export const EMPTY_TEMPLATE_STRING = "--";
+
+export const DEFAULT_PAGE_SIZE = 10;
 
 export const PAGE_LINKS = {
   [PAGE_NAMES.LOGIN]: "login",
