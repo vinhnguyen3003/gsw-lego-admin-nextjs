@@ -8,7 +8,7 @@ export const IS_DEVELOPMENT = process.env.NEXT_PUBLIC_ENV === "development";
 export const PAGE_LINKS = {
   [PAGE_NAMES.LOGIN]: "login",
   [PAGE_NAMES.DASHBOARD]: "dashboard",
-  [PAGE_NAMES.USERS]: "users",
+  [PAGE_NAMES.USERS]: "user",
 };
 
 export const PAGE_TITLES = {
@@ -38,3 +38,6 @@ export const DEFAULT_PAGINATION_RESPONSE = {
   offset: 0,
   total: 0,
 };
+
+export const DEFAULT_PAGINATION_LIMIT = 10;
+export const DEFAULT_PAGINATION_OFFSET = 0;

@@ -38,3 +38,28 @@ export const profileSidebarList = (id: string): SidebarProps[] => {
     },
   ];
 };
+
+export const configItemSidebarList = (): SidebarProps[] => {
+  return [
+    {
+      title: "Hats and Hair",
+      alias: "config-item/hats-and-hair",
+    },
+    {
+      title: "Heads",
+      alias: "config-item/heads",
+    },
+    {
+      title: "Bodies",
+      alias: "config-item/bodies",
+    },
+    {
+      title: "Legs",
+      alias: "config-item/legs",
+    },
+    {
+      title: "Extra Accessories",
+      alias: "config-item/extra-accessories",
+    },
+  ];
+};

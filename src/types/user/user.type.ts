@@ -41,7 +41,6 @@ export interface ItemType {
   categoryId: string;
   metadata: MetadataType;
 }
-
 export interface CharacterType {
   _id: string;
   name: string;

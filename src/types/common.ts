@@ -16,7 +16,7 @@ export enum SORT_DIRECTIONS {
   DESC = "-createdAt",
 }
 
-export interface UserSearchParams {
+export interface TableSearchParams {
   limit?: number;
   total?: number;
   offset?: number;

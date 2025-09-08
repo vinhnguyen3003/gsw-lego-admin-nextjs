@@ -1,7 +1,7 @@
-import { UserSearchParams } from "../common";
+import { TableSearchParams } from "../common";
 import { USER_STATUS } from "./user.type";
 
-export interface GetAllUsersParams extends UserSearchParams {
+export interface GetAllUsersParams extends TableSearchParams {
   status?: USER_STATUS;
 }
 
@@ -12,7 +12,7 @@ export interface UserInfoPayLoad {
   country?: string;
 }
 
-export interface GetAllCharacterByUserIdParams extends UserSearchParams {
+export interface GetAllCharacterByUserIdParams extends TableSearchParams {
   userId: string;
 }
 

@@ -2,27 +2,31 @@
 
 import { SquarePen, Trash2 } from "lucide-react";
 import React, { useState } from "react";
+import { toast } from "sonner";
 
 import { ButtonCustom } from "@/components/common/form/button";
-import { ModalCustom } from "@/components/common/ui/Modal/ModalCustom";
 import { ConfirmModal } from "@/components/common/ui/Modal/ModalCustom/ConfirmModal";
 import { Card } from "@/components/ui/Card";
+import { handleAxiosError } from "@/helpers/axios";
+import { deleteItemById } from "@/services/items/itemsHandlers";
 import { cn } from "@/utils";
 
-import EditItemForm from "../EditItemModal/EditItemForm/EditItemForm";
 import ThumbnailProduct, { ThumbnailProductProps } from "./ThumbnailProduct";
 
 interface ProductCardProps extends ThumbnailProductProps {
+  id: string;
   imageUrl: string;
   imageAlt: string;
   title: string;
   description?: string;
-  heightImage: number;
-  widthImage: number;
+  heightImage?: number;
+  widthImage?: number;
   classNameImageWrapper?: string;
+  classNameImage?: string;
 }
 
 const ProductCard = ({
+  id,
   imageUrl,
   imageAlt,
   title,
@@ -30,6 +34,7 @@ const ProductCard = ({
   heightImage,
   widthImage,
   classNameImageWrapper,
+  classNameImage,
 }: ProductCardProps) => {
   const [selected, setSelected] = useState(false);
   const [isOpenEditModal, setIsOpenEditModal] = useState(false);
@@ -37,6 +42,23 @@ const ProductCard = ({
 
   const handleSetSelected = () => {
     setSelected(!selected);
+  };
+
+  const handleDeleteItem = async (id: string) => {
+    try {
+      const response = await deleteItemById(id);
+
+      setIsOpenDeleteModal(false);
+      if (!response.success) {
+        toast.error("Failed to remove item!");
+        return;
+      }
+
+      toast.success("Removed!");
+    } catch (error) {
+      const errorMessage = handleAxiosError(error);
+      toast.error(errorMessage);
+    }
   };
 
   return (
@@ -75,16 +97,9 @@ const ProductCard = ({
           heightImage={heightImage}
           widthImage={widthImage}
           classNameImageWrapper={classNameImageWrapper}
+          classNameImage={classNameImage}
         />
       </Card>
-
-      <ModalCustom
-        isOpen={isOpenEditModal}
-        titleModal="Edit item"
-        onClose={() => setIsOpenEditModal(false)}
-        renderBody={<EditItemForm onClose={() => setIsOpenEditModal(false)} />}
-        classNameContent="bg-white max-w-[600px]"
-      />
 
       <ConfirmModal
         titleConfirm="Remove"
@@ -95,7 +110,7 @@ const ProductCard = ({
         classNameSubmitWrapper="bg-danger-500 hover:bg-danger-700"
         classNameContent="max-w-[400px] bg-neutral-white"
         classNameTextSubmitWrapper="text-neutral-white"
-        onClickConfirm={() => setIsOpenDeleteModal(false)}
+        onClickConfirm={() => handleDeleteItem(id)}
         onClickCancel={() => setIsOpenDeleteModal(false)}
       />
     </>

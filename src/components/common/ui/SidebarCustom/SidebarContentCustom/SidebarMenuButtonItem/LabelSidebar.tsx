@@ -14,7 +14,7 @@ export const LabelSidebar = (props: PropsLabelSidebar) => {
   return (
     <FlexibleLabel
       labelCustom={
-        <p className="text-xs font-medium text-neutral-500">{label}</p>
+        <p className="text-base font-medium text-neutral-500">{label}</p>
       }
     />
   );

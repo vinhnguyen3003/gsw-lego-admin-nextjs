@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type */
-import { UserSearchParams } from "../common";
 
-export interface GetAllTagsParams extends UserSearchParams {
-  groupBy?: string[];
-  tagIds?: string[];
+import { TableSearchParams } from "../common";
+
+export interface GetAllTagsParams extends TableSearchParams {
+  categoryIds?: string;
+  tagIds?: string;
 }
 
 export interface CreateTagPayload {

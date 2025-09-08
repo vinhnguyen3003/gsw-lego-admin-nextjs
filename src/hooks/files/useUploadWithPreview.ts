@@ -1,13 +1,19 @@
-import { ChangeEvent, useRef, useState } from "react";
+import { ChangeEvent, useEffect, useRef, useState } from "react";
 
 import { validateImageFiles } from "@/helpers/files";
 
-export const useUploadWithPreview = () => {
+export const useUploadWithPreview = (initialDefaultImages?: string[]) => {
   const imageRef = useRef<HTMLInputElement>(null);
 
   const [preview, setPreview] = useState<string[]>([]);
 
   const [fileData, setFileData] = useState<File[]>([]);
+
+  useEffect(() => {
+    if (initialDefaultImages && initialDefaultImages.length > 0) {
+      setPreview(initialDefaultImages);
+    }
+  }, [initialDefaultImages]);
 
   const onChangeFileInput = (e: ChangeEvent<HTMLInputElement>) => {
     const fileTarget = e.target.files;
@@ -53,5 +59,7 @@ export const useUploadWithPreview = () => {
     onChangeFileInput,
     handleActionImage,
     onRemoveImage,
+    setPreview,
+    setFileData,
   };
 };

@@ -1,17 +1,19 @@
 import React from "react";
 
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
-import { AdaptiveImage } from "@/components/common/ui/ImageCustom/AdaptiveImage";
+import { ImageWithLoader } from "@/components/common/ui/ImageCustom/ImageWithLoader";
 import { cn } from "@/utils";
+import imageLoader from "@/utils/image-loader";
 
 export interface ThumbnailProductProps {
   imageUrl: string;
   imageAlt: string;
   title: string;
   description?: string;
-  heightImage: number;
-  widthImage: number;
+  heightImage?: number;
+  widthImage?: number;
   classNameImageWrapper?: string;
+  classNameImage?: string;
 }
 
 const ThumbnailProduct = (props: ThumbnailProductProps) => {
@@ -20,20 +22,25 @@ const ThumbnailProduct = (props: ThumbnailProductProps) => {
     imageAlt,
     title,
     description,
-    heightImage,
-    widthImage,
+    heightImage = 140,
+    widthImage = 140,
     classNameImageWrapper,
+    classNameImage,
   } = props;
 
   return (
     <FlexLayout direction="column" gap="gap-4">
       <div className={cn("h-full w-full", classNameImageWrapper)}>
-        <AdaptiveImage
+        <ImageWithLoader
           src={imageUrl}
           alt={imageAlt}
-          width={widthImage}
-          height={heightImage}
-          className="bg-neutral-white h-auto w-full rounded-xl"
+          width={heightImage}
+          height={widthImage}
+          className={cn(
+            "bg-neutral-white h-auto w-full rounded-xl p-7",
+            classNameImage,
+          )}
+          loader={imageLoader}
         />
       </div>
 
