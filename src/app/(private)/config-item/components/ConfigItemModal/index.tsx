@@ -51,7 +51,7 @@ export const ConfigItemModal = (props: Props) => {
     <ModalCustom
       isOpen={isOpen}
       onClose={onClose}
-      titleModal="Add item"
+      titleModal="Edit item"
       classNameContent={cn("max-w-[600px] bg-white", "gap-6 lg:gap-10")}
       renderBody={
         <Form {...form}>

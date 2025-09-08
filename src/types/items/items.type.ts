@@ -33,15 +33,3 @@ export interface TagType {
   categoryIds?: string[];
   metadata: MetadataType;
 }
-
-export interface GetTagsByFilterType {
-  categoryId: string;
-  categoryName: string;
-  tags: [
-    {
-      id: string;
-      name: string;
-      metadata: MetadataType;
-    },
-  ];
-}

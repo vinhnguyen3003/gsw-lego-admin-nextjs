@@ -16,7 +16,3 @@ export interface CharacterItemPayload {
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface GetAllCategoriesParams extends TableSearchParams {}
-
-export interface GetAllTagsByFilterParams {
-  groupBy?: string;
-}

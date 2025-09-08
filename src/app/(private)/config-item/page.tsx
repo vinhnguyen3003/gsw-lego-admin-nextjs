@@ -8,13 +8,37 @@ import { SelectRowsPageWithParams } from "@/components/common/form/select/Select
 import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
+import { ResponseItemType } from "@/types/items/items.type";
 
 import { CreateConfigItem } from "./components/CreateConfigItem";
+import { EditConfigItem } from "./components/EditConfigItem";
 import ProductCard from "./components/ProductThumbnail/ProductCard";
 import { useGetAllItems } from "./hooks/useGetAllItems";
 
+const defaultCharacterPartDetail = {
+  _id: "",
+  categoryId: "",
+  image: {
+    display: "",
+    thumbnail: "",
+  },
+  metadata: {
+    i18n: {
+      en: "",
+      vi: "",
+    },
+  },
+  name: "",
+  tagIds: [],
+};
+
 export default function ConfigItem() {
   const [isOpenCreateModal, setIsOpenCreateModal] = useState<boolean>(false);
+
+  const [isOpenEditModal, setIsOpenEditModal] = useState<boolean>(false);
+
+  const [selectedCharacterParts, setSelectedCharacterParts] =
+    useState<ResponseItemType>(defaultCharacterPartDetail);
 
   const { items, fetchData } = useGetAllItems();
 
@@ -27,6 +51,21 @@ export default function ConfigItem() {
     setIsOpenCreateModal(true);
   };
 
+  const handleToggleEditModal = () => {
+    if (isOpenEditModal) {
+      setIsOpenEditModal(false);
+      setSelectedCharacterParts(defaultCharacterPartDetail);
+      return;
+    }
+
+    setIsOpenEditModal(true);
+  };
+
+  const handleEditCard = (characterParts: ResponseItemType) => {
+    handleToggleEditModal();
+
+    setSelectedCharacterParts(characterParts);
+  };
   return (
     <>
       <main>
@@ -46,15 +85,15 @@ export default function ConfigItem() {
 
           <FlexLayout className="bg-neutral-white" direction="column">
             <div className="grid grid-cols-1 gap-5 gap-y-12 rounded-xl px-4 py-6 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-              {items.rows.map((Card) => (
+              {items.rows.map((characterParts: ResponseItemType) => (
                 <ProductCard
-                  key={Card._id}
-                  id={Card._id}
-                  title={Card.metadata.i18n.en}
-                  imageUrl={`images/build-your-figs${Card.image.thumbnail}`}
-                  imageAlt={Card.name}
+                  key={characterParts._id}
+                  title={characterParts.metadata.i18n.en}
+                  imageUrl={`images/build-your-figs${characterParts.image.thumbnail}`}
+                  imageAlt={characterParts.name}
                   classNameImageWrapper="relative h-16 w-16 overflow-hidden sm:h-34 sm:w-full"
                   classNameImage="object-contain"
+                  onClickEdit={() => handleEditCard(characterParts)}
                 />
               ))}
             </div>
@@ -71,11 +110,33 @@ export default function ConfigItem() {
         </FlexLayout>
       </main>
 
-      <CreateConfigItem
-        isOpen={isOpenCreateModal}
-        onClose={handleToggleCreateModal}
-        fetchData={fetchData}
-      />
+      {isOpenCreateModal && (
+        <CreateConfigItem
+          isOpen={isOpenCreateModal}
+          onClose={handleToggleCreateModal}
+          fetchData={fetchData}
+        />
+      )}
+
+      {isOpenEditModal && (
+        <EditConfigItem
+          isOpen={isOpenEditModal}
+          onClose={handleToggleEditModal}
+          fetchData={fetchData}
+          selectedCharacterParts={selectedCharacterParts}
+        />
+      )}
+      {/* <ConfirmModal
+        titleConfirm="Remove"
+        titleModal="Remove item"
+        descriptionModal="Are you sure you want to remove this item? This action can’t be undone"
+        isOpen={isOpenDeleteModal}
+        onClose={() => setIsOpenDeleteModal(false)}
+        classNameSubmitWrapper="bg-danger-500 hover:bg-danger-700"
+        classNameContent="max-w-[400px] bg-neutral-white"
+        classNameTextSubmitWrapper="text-neutral-white"
+        onClickConfirm={() => handleDeleteItem(id)}
+        onClickCancel={() => setIsOpenDeleteModal(false)} */}
     </>
   );
 }
