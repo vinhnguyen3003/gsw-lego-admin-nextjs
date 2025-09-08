@@ -15,7 +15,7 @@ export const useGetAllTags = (categoryId: string) => {
     const fetchData = async () => {
       try {
         const response = await getAllTags({
-          groupBy: categoryId,
+          categoryIds: categoryId,
           limit: 100,
         });
 

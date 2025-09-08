@@ -6,12 +6,12 @@ export interface GetAllItemsParams extends TableSearchParams {
   tags?: string[];
 }
 
-export interface UpdateItemPayload {
+export interface CharacterItemPayload {
   name: string;
   categoryId: string;
   tagIds: string[];
-  image?: ImagePathsType;
-  i18n?: I18nTextType;
+  image: ImagePathsType;
+  i18n: I18nTextType;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type

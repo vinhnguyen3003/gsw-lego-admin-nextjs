@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ChangeEvent, ReactNode, RefObject } from "react";
 import { UseFormReturn } from "react-hook-form";
 
 import { FormInputText } from "@/components/common/form/input/FormInput";
@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/Label";
 import { OptionType } from "@/types/select";
 
 import { CharacterPartItemFormPayload } from "../../hooks/useCreateConfigItem";
+import InputImageZone from "../EditItemModal/EditItemForm/InputImageZone/InputImageZone";
 
 interface Props {
   form: UseFormReturn<CharacterPartItemFormPayload>;
@@ -16,11 +17,28 @@ interface Props {
   renderButtonForm: ReactNode;
   categoryOptions: OptionType[];
   tagOptions: OptionType[];
+  preview: string[];
+  // eslint-disable-next-line no-unused-vars
+  onRemoveImage: (indexRemove: number) => void;
+  handleActionImage: () => void | null;
+  // eslint-disable-next-line no-unused-vars
+  onChangeFileInput: (e: ChangeEvent<HTMLInputElement>) => void;
+  imageRef: RefObject<HTMLInputElement | null>;
 }
 
 export const ConfigItemForm = (props: Props) => {
-  const { form, renderButtonForm, disabled, categoryOptions, tagOptions } =
-    props;
+  const {
+    form,
+    renderButtonForm,
+    disabled,
+    categoryOptions,
+    tagOptions,
+    handleActionImage,
+    imageRef,
+    onChangeFileInput,
+    onRemoveImage,
+    preview,
+  } = props;
 
   const { control } = form;
   return (
@@ -48,17 +66,6 @@ export const ConfigItemForm = (props: Props) => {
               disabled,
             }}
           />
-
-          {/* <FormSelect
-            control={control}
-            name="categoryId"
-            label="Select category"
-            options={categoryOptions}
-            selectProps={{
-              placeholder: "Select category",
-              options: categoryOptions,
-            }}
-          /> */}
 
           <FlexLayout direction="column" gap="gap-4">
             <Label className="text-base font-semibold">Part Selection</Label>
@@ -91,6 +98,17 @@ export const ConfigItemForm = (props: Props) => {
                 />
               </FlexLayout>
             </FlexLayout>
+          </FlexLayout>
+
+          <FlexLayout direction="column" gap="gap-4">
+            <Label className="text-base font-semibold">Image Upload</Label>
+            <InputImageZone
+              handleActionImage={handleActionImage}
+              onChangeFileInput={onChangeFileInput}
+              onRemoveImage={onRemoveImage}
+              preview={preview}
+              imageRef={imageRef}
+            />
           </FlexLayout>
         </FlexLayout>
       }

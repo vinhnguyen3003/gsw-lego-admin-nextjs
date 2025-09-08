@@ -3,7 +3,7 @@
 import { TableSearchParams } from "../common";
 
 export interface GetAllTagsParams extends TableSearchParams {
-  groupBy?: string;
+  categoryIds?: string;
   tagIds?: string;
 }
 

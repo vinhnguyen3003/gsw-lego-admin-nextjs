@@ -1,9 +1,9 @@
 import { ApiResponse } from "@/types/api";
 import {
+  CharacterItemPayload,
   GetAllCategoriesParams,
   GetAllItemsParams,
   GetAllTagsByFilterParams,
-  UpdateItemPayload,
 } from "@/types/items/items.payload";
 import {
   GetAllCategoriesResponse,
@@ -42,7 +42,7 @@ export const getItemById = async (
 
 export const updateItemById = async (
   itemId: string,
-  params: UpdateItemPayload,
+  params: CharacterItemPayload,
 ): Promise<ApiResponse<null>> => {
   const response = await itemsSerVices.updateItemById(itemId, params);
 
@@ -50,7 +50,7 @@ export const updateItemById = async (
 };
 
 export const createItem = async (
-  payload: UpdateItemPayload,
+  payload: CharacterItemPayload,
 ): Promise<ApiResponse<null>> => {
   const response = await itemsSerVices.createItem(payload);
 

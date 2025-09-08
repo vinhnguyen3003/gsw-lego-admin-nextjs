@@ -1,10 +1,10 @@
 import { AxiosResponse } from "axios";
 
 import {
+  CharacterItemPayload,
   GetAllCategoriesParams,
   GetAllItemsParams,
   GetAllTagsByFilterParams,
-  UpdateItemPayload,
 } from "@/types/items/items.payload";
 
 import axiosClient from "..";
@@ -18,9 +18,9 @@ export const itemsSerVices = {
     axiosClient.delete(`/items/${params}`),
   updateItemById: (
     itemId: string,
-    params: UpdateItemPayload,
+    params: CharacterItemPayload,
   ): Promise<AxiosResponse> => axiosClient.put(`/items/${itemId}`, params),
-  createItem: (payload: UpdateItemPayload): Promise<AxiosResponse> =>
+  createItem: (payload: CharacterItemPayload): Promise<AxiosResponse> =>
     axiosClient.post("/items", payload),
   getAllCategories: (params?: GetAllCategoriesParams): Promise<AxiosResponse> =>
     axiosClient.get("/category", { params }),

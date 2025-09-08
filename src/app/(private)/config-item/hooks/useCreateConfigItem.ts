@@ -1,13 +1,17 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import slugify from "slugify";
 import { toast } from "sonner";
 
+import { handleAliUpload } from "@/helpers/ali-oss";
 import { handleAxiosError } from "@/helpers/axios";
+import { createItem } from "@/services/items/itemsHandlers";
 
 import { useGetCategoryOptions } from "../../tag/hooks/useGetCategoryOptions";
 import { characterPartSchema } from "../validationSchema";
 import { useGetTagOptions } from "./useGetTagOption";
+import { useUploadWithPreview } from "./useUploadWithPreview";
 
 export interface TagFormPayLoad {
   categoryId: string;
@@ -36,13 +40,26 @@ export const characterPartItemDefaultValue: CharacterPartItemFormPayload = {
 };
 
 export const useCreateConfigItem = (fetchData: () => Promise<void>) => {
+  const [isLoadingSubmit, setIsLoadingSubmit] = useState<boolean>(false);
+
   const form = useForm<CharacterPartItemFormPayload>({
     resolver: zodResolver(characterPartSchema),
     mode: "onChange",
     defaultValues: characterPartItemDefaultValue,
   });
 
-  const { watch, setValue } = form;
+  const {
+    fileData,
+    handleActionImage,
+    imageRef,
+    onChangeFileInput,
+    onRemoveImage,
+    preview,
+    setFileData,
+    setPreview,
+  } = useUploadWithPreview();
+
+  const { watch, setValue, reset } = form;
 
   const categoryId = watch("categoryId");
 
@@ -56,24 +73,78 @@ export const useCreateConfigItem = (fetchData: () => Promise<void>) => {
 
   const onSubmit = async (data: CharacterPartItemFormPayload) => {
     try {
+      setIsLoadingSubmit(true);
       const {
         categoryId,
         i18n: { en: englishName, vi: vietnameseName },
         tagId,
       } = data;
 
-      // if (!response.success) {
-      //   toast.error(response.message);
-      //   return;
-      // }
+      const imageList = await handleUrlImage();
 
+      if (!imageList || imageList.length <= 0) {
+        toast.error("Please upload an image");
+        return;
+      }
+
+      const response = await createItem({
+        categoryId,
+        i18n: {
+          en: englishName,
+          vi: vietnameseName,
+        },
+        image: {
+          display: imageList[0] || "",
+          thumbnail: imageList[0] || "",
+        },
+        name: slugify(englishName),
+        tagIds: [tagId],
+      });
+
+      if (!response.success) {
+        toast.error(response.message);
+        return;
+      }
+
+      toast.success("Upload image ");
+
+      reset();
+      setPreview([]);
+      setFileData([]);
       fetchData();
       toast.success("Creating tag success!!");
     } catch (error) {
       const errorMessage = handleAxiosError(error);
       toast.error(errorMessage);
+    } finally {
+      setIsLoadingSubmit(false);
     }
   };
 
-  return { form, onSubmit, categoryOptions, tagOptions };
+  const handleUrlImage = async () => {
+    if (fileData.length === 0) return [];
+
+    const urlImage = await handleAliUpload(
+      fileData,
+      "messageImage",
+      `hats-and-hair`,
+    );
+
+    const imageList = urlImage?.map((item) => item.url);
+
+    return imageList;
+  };
+
+  return {
+    form,
+    onSubmit,
+    categoryOptions,
+    tagOptions,
+    handleActionImage,
+    onChangeFileInput,
+    onRemoveImage,
+    preview,
+    imageRef,
+    isLoadingSubmit,
+  };
 };

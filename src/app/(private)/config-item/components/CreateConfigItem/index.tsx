@@ -11,8 +11,18 @@ interface Props {
 
 export const CreateConfigItem = (props: Props) => {
   const { isOpen, onClose, fetchData } = props;
-  const { form, onSubmit, categoryOptions, tagOptions } =
-    useCreateConfigItem(fetchData);
+  const {
+    form,
+    onSubmit,
+    categoryOptions,
+    tagOptions,
+    handleActionImage,
+    onChangeFileInput,
+    onRemoveImage,
+    preview,
+    imageRef,
+    isLoadingSubmit,
+  } = useCreateConfigItem(fetchData);
 
   return (
     <ConfigItemModal
@@ -21,8 +31,17 @@ export const CreateConfigItem = (props: Props) => {
       form={form}
       onSubmit={onSubmit}
       categoryOptions={categoryOptions}
-      renderButtonForm={<ButtonCustom variant="default">Submit</ButtonCustom>}
+      renderButtonForm={
+        <ButtonCustom variant="default" disabled={isLoadingSubmit}>
+          Submit
+        </ButtonCustom>
+      }
       tagOptions={tagOptions}
+      handleActionImage={handleActionImage}
+      onChangeFileInput={onChangeFileInput}
+      onRemoveImage={onRemoveImage}
+      preview={preview}
+      imageRef={imageRef}
     />
   );
 };
