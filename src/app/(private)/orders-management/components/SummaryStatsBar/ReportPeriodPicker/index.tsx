@@ -1,7 +1,8 @@
 "use client";
 
 import { CalendarDays } from "lucide-react";
-import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useState } from "react";
 
 import { ButtonCustom } from "@/components/common/form/button";
 import {
@@ -9,12 +10,15 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/Popover";
+import { urlQueryParams } from "@/helpers/urlSearchParams";
 import { cn } from "@/utils";
+import { getDateRangeFromPeriod } from "@/utils/date";
 
 const periods = [
-  { value: "7", label: "Last 7 days" },
-  { value: "30", label: "Last 30 days" },
-  { value: "90", label: "Last 90 days" },
+  { value: 1, label: "Last 24 hours" },
+  { value: 7, label: "Last 7 days" },
+  { value: 30, label: "Last 30 days" },
+  { value: 90, label: "Last 90 days" },
 ];
 
 const ReportPeriodPicker = () => {
@@ -22,6 +26,28 @@ const ReportPeriodPicker = () => {
     periods[0],
   );
   const [isOpen, setIsOpen] = useState(false);
+
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const updateQuery = useCallback(
+    (key: string, value: string) => {
+      router.push(urlQueryParams(searchParams, pathname, key, value));
+    },
+    [router, searchParams, pathname],
+  );
+
+  const applyPeriodToQuery = (days: number) => {
+    const { fromDate } = getDateRangeFromPeriod(days);
+    updateQuery("fromDateStats", fromDate);
+  };
+
+  const handleSelectPeriod = (period: (typeof periods)[number]) => {
+    setSelectedPeriod(period);
+    applyPeriodToQuery(period.value);
+    setIsOpen(false);
+  };
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -44,10 +70,7 @@ const ReportPeriodPicker = () => {
             <div
               key={period.value}
               className="hover:bg-accent cursor-pointer rounded-md p-2"
-              onClick={() => {
-                setSelectedPeriod(period);
-                setIsOpen(false);
-              }}
+              onClick={() => handleSelectPeriod(period)}
             >
               {period.label}
             </div>

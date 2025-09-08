@@ -23,7 +23,7 @@ export const CustomerDropdown = (props: CustomerDropdownProps) => {
   } = props;
 
   const { address1, city, countryCode, firstName, lastName, phone } =
-    shippingAddress;
+    shippingAddress || {};
 
   const customerName = `${firstName} ${lastName}`;
 

@@ -4,18 +4,20 @@ import { SelectRowsPageWithParams } from "@/components/common/form/select/Select
 import { PobBrickPagination } from "@/components/common/ui/PaginationCustom/PodBrickPagination";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
+import { useGetOrders } from "../../hooks";
 import { ORDER_HEADERS } from "./columns";
-import { MOCK_ORDERS } from "./constants/mock";
 import { FilterToolsBar } from "./FilterToolsBar";
 
 export const OrderTable = () => {
+  const { orders } = useGetOrders();
+
   return (
     <PodBrickTable
       columns={ORDER_HEADERS}
-      data={MOCK_ORDERS}
-      classNameTableWrapper="rounded-none overflow-hidden"
+      data={orders.rows}
+      classNameTableWrapper="rounded-none"
       classNameHead="!border-b-0 !bg-info-50"
-      classNameBody="!bg-neutral-white hover:!bg-neutral-50 hover:!scale-[1.03] transition"
+      classNameBody="!bg-neutral-white hover:!bg-neutral-50"
       classNameFooter="border-t-neutral-50 bg-neutral-white"
       headerCustom={
         <>
@@ -28,7 +30,7 @@ export const OrderTable = () => {
             <SelectRowsPageWithParams />
           </div>
           <div className="flex justify-center">
-            <PobBrickPagination total={MOCK_ORDERS.length} />
+            <PobBrickPagination total={orders.total} />
           </div>
         </div>
       }

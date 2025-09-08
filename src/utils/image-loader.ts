@@ -12,3 +12,7 @@ const imageLoader = (props: LoaderProps) => {
 };
 
 export default imageLoader;
+
+export const originalImageLoader = ({ src, width, quality }: LoaderProps) => {
+  return `${src}?w=${width}&q=${quality || 80}`;
+};

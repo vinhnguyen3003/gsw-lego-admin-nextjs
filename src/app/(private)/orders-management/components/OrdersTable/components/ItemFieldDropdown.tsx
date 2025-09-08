@@ -2,7 +2,6 @@
 
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
-import React from "react";
 
 import { Button } from "@/components/ui/Button";
 import {
@@ -10,16 +9,16 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/DropdownMenu";
+import { FALL_BACK_ORDER_IMAGE } from "@/constants/common";
 import { OrderItemResponse } from "@/types/orders/orders.response";
 import { cn } from "@/utils";
+import { originalImageLoader } from "@/utils/image-loader";
 
 import { getStatusClassName } from "../../../helpers";
 
 interface ItemFieldDropdownProps {
   data: OrderItemResponse;
 }
-
-const FALLBACK_IMAGE = "/images/item_mock.png"; // ảnh fallback nằm trong public/images
 
 export const ItemFieldDropdown = (props: ItemFieldDropdownProps) => {
   const {
@@ -29,7 +28,7 @@ export const ItemFieldDropdown = (props: ItemFieldDropdownProps) => {
   const { quantity, title, image, variant } = items[0];
 
   const buttonLabel = `${quantity} items`;
-  const productImage = image ? image?.url : FALLBACK_IMAGE;
+  const productImage = image ? image?.url : FALL_BACK_ORDER_IMAGE;
   const variantLabel = Array.isArray(variant?.selectedOptions)
     ? variant?.selectedOptions.map((o) => o.value).join(" / ")
     : "";
@@ -49,7 +48,7 @@ export const ItemFieldDropdown = (props: ItemFieldDropdownProps) => {
       <DropdownMenuContent
         sideOffset={12}
         align="end"
-        className="bg-neutral-white w-64 space-y-4 rounded-2xl border border-neutral-200 p-3 shadow-[0_6px_20px_rgba(0,0,0,0.12)]"
+        className="bg-neutral-white w-72 space-y-4 rounded-2xl border border-neutral-200 p-3"
       >
         {/* Status badge */}
         <div
@@ -69,6 +68,7 @@ export const ItemFieldDropdown = (props: ItemFieldDropdownProps) => {
                 alt={title}
                 fill
                 className="object-cover"
+                loader={originalImageLoader}
               />
             </div>
 

@@ -1,8 +1,14 @@
 import { DefaultTableParams } from "../common";
-import { FinancialStatus, FulfillmentStatus } from "./orders.type";
+import {
+  DeliveryStatus,
+  FinancialStatus,
+  FulfillmentStatus,
+} from "./orders.type";
 
 export interface OrderListPayload extends DefaultTableParams {
   orderId?: string;
   financialStatus?: FinancialStatus;
   fulfillmentStatus?: FulfillmentStatus;
+  deliveryStatus?: DeliveryStatus;
+  keyword?: string;
 }

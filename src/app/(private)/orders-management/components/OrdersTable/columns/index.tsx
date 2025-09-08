@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
+import { Badge } from "@/components/ui/Badge";
 import { FORMAT_SLASH_HH_MM_DD_MM_YYYY } from "@/constants/date";
 import { OrderItemResponse } from "@/types/orders/orders.response";
 import { cn } from "@/utils";
@@ -8,6 +9,7 @@ import { cn } from "@/utils";
 import { getStatusClassName } from "../../../helpers";
 import { CustomerDropdown } from "../components/CustomerDropdown";
 import { ItemFieldDropdown } from "../components/ItemFieldDropdown";
+import ViewDetailButton from "../components/ViewDetailButton";
 
 export const ORDER_HEADERS: Column[] = [
   { title: "Order ID", value: "name" },
@@ -34,36 +36,43 @@ export const ORDER_HEADERS: Column[] = [
       </span>
     ),
   },
-  // {
-  //   title: "Order Status",
-  //   value: "orderStatus",
-  // },
+  {
+    title: "Order Status",
+    value: "status",
+    render: (_, row: OrderItemResponse) => (
+      <Badge
+        className={cn(getStatusClassName(row.status), "rounded-sm capitalize")}
+      >
+        {row.status}
+      </Badge>
+    ),
+  },
   {
     title: "Payment Status",
     value: "financialStatus",
     render: (_, row: OrderItemResponse) => (
-      <span
+      <Badge
         className={cn(
           getStatusClassName(row.financialStatus),
-          "rounded p-2 capitalize",
+          "rounded-sm capitalize",
         )}
       >
         {row.financialStatus}
-      </span>
+      </Badge>
     ),
   },
   {
     title: "Fulfillment Status",
     value: "fulfillmentStatus",
     render: (_, row: OrderItemResponse) => (
-      <span
+      <Badge
         className={cn(
           getStatusClassName(row.fulfillmentStatus),
-          "rounded p-2 capitalize",
+          "rounded-sm capitalize",
         )}
       >
         {row.fulfillmentStatus}
-      </span>
+      </Badge>
     ),
   },
   {
@@ -71,10 +80,21 @@ export const ORDER_HEADERS: Column[] = [
     value: "items",
     render: (_, row: OrderItemResponse) => <ItemFieldDropdown data={row} />,
   },
-  // {
-  //   title: "deliveryStatus",
-  //   value: "deliveryStatus",
-  // },
+  {
+    title: "Delivery Status",
+    value: "deliveryStatus",
+
+    render: (_, row: OrderItemResponse) => (
+      <Badge
+        className={cn(
+          getStatusClassName(row.deliveryStatus),
+          "rounded-sm capitalize",
+        )}
+      >
+        {row.deliveryStatus}
+      </Badge>
+    ),
+  },
   // {
   //   title: "deliveryMethod",
   //   value: "deliveryMethod",
@@ -83,4 +103,9 @@ export const ORDER_HEADERS: Column[] = [
   //   title: "Return Status",
   //   value: "returnStatus",
   // },
+  {
+    title: "Actions",
+    value: "actions",
+    render: (_, row: OrderItemResponse) => <ViewDetailButton data={row} />,
+  },
 ];
