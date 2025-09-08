@@ -51,7 +51,7 @@ export const useLogin = () => {
       });
 
       toast.success("Login success!");
-      router.push("/dashboard");
+      router.push("/user");
     } catch (error) {
       toast.error(handleAxiosError(error));
     }
