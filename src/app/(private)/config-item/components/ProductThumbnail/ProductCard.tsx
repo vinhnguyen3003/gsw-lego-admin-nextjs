@@ -40,23 +40,6 @@ const ProductCard = ({
     setSelected(!selected);
   };
 
-  // const handleDeleteItem = async (id: string) => {
-  //   try {
-  //     const response = await deleteItemById(id);
-
-  //     setIsOpenDeleteModal(false);
-  //     if (!response.success) {
-  //       toast.error("Failed to remove item!");
-  //       return;
-  //     }
-
-  //     toast.success("Removed!");
-  //   } catch (error) {
-  //     const errorMessage = handleAxiosError(error);
-  //     toast.error(errorMessage);
-  //   }
-  // };
-
   return (
     <>
       <Card
