@@ -11,7 +11,12 @@ import axiosClient from "..";
 
 export const itemsSerVices = {
   getAllItems: (params?: GetAllItemsParams): Promise<AxiosResponse> =>
-    axiosClient.get("/items", { params }),
+    axiosClient.get("/items", {
+      params: {
+        ...params,
+        sort: "-createdAt",
+      },
+    }),
   getItemById: (params: string): Promise<AxiosResponse> =>
     axiosClient.get(`/items/${params}/details`),
   deleteItemById: (params: string): Promise<AxiosResponse> =>

@@ -11,7 +11,12 @@ import axiosClient from "..";
 
 export const userService = {
   getAllUsers: (params?: GetAllUsersParams): Promise<AxiosResponse> =>
-    axiosClient.get("/users", { params }),
+    axiosClient.get("/users", {
+      params: {
+        ...params,
+        sort: "-createdAt",
+      },
+    }),
   getUserDetail: (params: string): Promise<AxiosResponse> =>
     axiosClient.get(`/users/${params}/details`),
   updateUserInfo: (

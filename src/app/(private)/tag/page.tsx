@@ -1,5 +1,6 @@
 "use client";
 
+import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 
 import { ButtonCustom } from "@/components/common/form/button";
@@ -61,19 +62,24 @@ export default function User() {
   };
   return (
     <>
-      <AdminHeader titlePage="User management" />
+      <AdminHeader titlePage="Tag management" />
 
       <main>
         <FlexLayout direction="column" gap="gap-8">
-          <FlexLayout gap="gap-6" alignItems="center" className="flex-wrap">
+          <FlexLayout
+            gap="gap-6"
+            alignItems="center"
+            justifyContent="between"
+            className="flex-wrap"
+          >
             <InputSearchWithParams />
-            <DateRangePicker />
 
             <ButtonCustom
-              className="max-w-40"
+              prefixIcon={<PlusIcon />}
+              className="w-32"
               onClick={handleToggleCreateModal}
             >
-              <p>Add tag</p>
+              Add tag
             </ButtonCustom>
           </FlexLayout>
           <div>

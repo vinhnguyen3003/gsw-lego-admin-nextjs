@@ -11,7 +11,7 @@ interface Props {
 
 export const CreateTag = (props: Props) => {
   const { isOpen, onClose, fetchData } = props;
-  const { form, onSubmit, categoryOptions } = useCreateTag(fetchData);
+  const { form, onSubmit, categoryOptions } = useCreateTag(fetchData, onClose);
 
   return (
     <TagModal

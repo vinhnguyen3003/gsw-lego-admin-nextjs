@@ -10,7 +10,12 @@ import axiosClient from "..";
 
 export const tagService = {
   getAllTags: (params?: GetAllTagsParams): Promise<AxiosResponse> =>
-    axiosClient.get("/tags", { params }),
+    axiosClient.get("/tags", {
+      params: {
+        ...params,
+        sort: "-createdAt",
+      },
+    }),
   getTagDetail: (tagId: string) => axiosClient.get(`/tags/${tagId}/details`),
   createTag: (createData: CreateTagPayload): Promise<AxiosResponse> =>
     axiosClient.post(`/tags`, createData),

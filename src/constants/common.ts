@@ -4,6 +4,8 @@ export const STATIC_ASSETS_URL = `${process.env.NEXT_PUBLIC_STATIC_IMAGE_URL}/as
 export const STATIC_API_URL = process.env.NEXT_PUBLIC_STATIC_API_URL;
 export const IS_PRODUCTION = process.env.NEXT_PUBLIC_ENV === "production";
 export const IS_DEVELOPMENT = process.env.NEXT_PUBLIC_ENV === "development";
+export const STATIC_ALI_OSS_DOMAIN =
+  process.env.NEXT_PUBLIC_STATIC_ALI_OSS_DOMAIN || "";
 
 export const PAGE_LINKS = {
   [PAGE_NAMES.LOGIN]: "login",
