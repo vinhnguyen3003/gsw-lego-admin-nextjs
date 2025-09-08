@@ -21,9 +21,10 @@ interface ProductCardProps extends ThumbnailProductProps {
   imageAlt: string;
   title: string;
   description?: string;
-  heightImage: number;
-  widthImage: number;
+  heightImage?: number;
+  widthImage?: number;
   classNameImageWrapper?: string;
+  classNameImage?: string;
 }
 
 const ProductCard = ({
@@ -35,6 +36,7 @@ const ProductCard = ({
   heightImage,
   widthImage,
   classNameImageWrapper,
+  classNameImage,
 }: ProductCardProps) => {
   const [selected, setSelected] = useState(false);
   const [isOpenEditModal, setIsOpenEditModal] = useState(false);
@@ -97,6 +99,7 @@ const ProductCard = ({
           heightImage={heightImage}
           widthImage={widthImage}
           classNameImageWrapper={classNameImageWrapper}
+          classNameImage={classNameImage}
         />
       </Card>
 

@@ -1,6 +1,6 @@
-import { UserSearchParams } from "../common";
+import { TableSearchParams } from "../common";
 
-export interface GetAllItemsParams extends UserSearchParams {
+export interface GetAllItemsParams extends TableSearchParams {
   categoryId?: string;
   tags?: string[];
 }

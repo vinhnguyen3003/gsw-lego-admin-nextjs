@@ -1,56 +1,15 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { toast } from "sonner";
+import React from "react";
 
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
-import { STATIC_ASSETS_URL } from "@/constants/common";
-import { handleAxiosError } from "@/helpers/axios";
-import { getAllItems } from "@/services/items/itemsHandlers";
-import { ResponseItemType } from "@/types/items/items.type";
 
+import { useGetAllItems } from "../hooks/useGetAllItems";
 import ProductCard from "../ProductThumbnail/ProductCard";
 
-const defaultValues = {
-  _id: "",
-  image: {
-    thumbnail: "",
-    display: "",
-  },
-  name: "",
-  categoryId: "",
-  tagIds: [],
-  metadata: {
-    i18n: {
-      en: "",
-      vi: "",
-    },
-  },
-};
-
 const ItemList = () => {
-  const [items, setItems] = useState<ResponseItemType[]>([defaultValues]);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await getAllItems();
-
-        if (!response.success) {
-          toast.error("Faile to load items!");
-          return;
-        }
-        console.log(response.data);
-        setItems(response.data.rows);
-      } catch (error) {
-        const errorMessage = handleAxiosError(error);
-        toast.error(errorMessage);
-      }
-    };
-
-    fetchData();
-  }, [items]);
+  const { items } = useGetAllItems();
 
   return (
     <FlexLayout className="bg-neutral-white" direction="column">
@@ -59,11 +18,11 @@ const ItemList = () => {
           <ProductCard
             key={Card._id}
             id={Card._id}
-            title={Card.name}
-            imageUrl={`${STATIC_ASSETS_URL}${Card.image.display}`}
+            title={Card.metadata.i18n.en}
+            imageUrl={`/images/build-your-figs${Card.image.thumbnail}`}
             imageAlt={Card.name}
-            widthImage={140}
-            heightImage={140}
+            classNameImageWrapper="relative h-16 w-16 overflow-hidden sm:h-34 sm:w-full"
+            classNameImage="object-contain"
           />
         ))}
       </div>

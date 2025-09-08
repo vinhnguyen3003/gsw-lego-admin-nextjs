@@ -3,15 +3,17 @@ import React from "react";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { AdaptiveImage } from "@/components/common/ui/ImageCustom/AdaptiveImage";
 import { cn } from "@/utils";
+import imageLoader from "@/utils/image-loader";
 
 export interface ThumbnailProductProps {
   imageUrl: string;
   imageAlt: string;
   title: string;
   description?: string;
-  heightImage: number;
-  widthImage: number;
+  heightImage?: number;
+  widthImage?: number;
   classNameImageWrapper?: string;
+  classNameImage?: string;
 }
 
 const ThumbnailProduct = (props: ThumbnailProductProps) => {
@@ -23,6 +25,7 @@ const ThumbnailProduct = (props: ThumbnailProductProps) => {
     heightImage,
     widthImage,
     classNameImageWrapper,
+    classNameImage,
   } = props;
 
   return (
@@ -33,7 +36,12 @@ const ThumbnailProduct = (props: ThumbnailProductProps) => {
           alt={imageAlt}
           width={widthImage}
           height={heightImage}
-          className="bg-neutral-white h-auto w-full rounded-xl"
+          fill
+          className={cn(
+            "bg-neutral-white h-auto w-full rounded-xl p-7",
+            classNameImage,
+          )}
+          loader={imageLoader}
         />
       </div>
 
