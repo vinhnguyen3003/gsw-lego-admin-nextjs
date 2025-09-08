@@ -8,16 +8,11 @@ import { IconLabelDropdown } from "../../../FlexibleLabel/IconLabelDropdown";
 
 interface PropsLabelSidebar {
   label: string;
+  className?: string;
 }
 export const LabelSidebar = (props: PropsLabelSidebar) => {
-  const { label } = props;
-  return (
-    <FlexibleLabel
-      labelCustom={
-        <p className="text-base font-medium text-neutral-500">{label}</p>
-      }
-    />
-  );
+  const { label, className = "text-base font-medium text-neutral-500" } = props;
+  return <FlexibleLabel labelCustom={<p className={className}>{label}</p>} />;
 };
 
 interface IconLabelSidebarProps {

@@ -1,19 +1,39 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
+import { SidebarProps } from "@/components/common/ui/SidebarCustom/SidebarContentCustom";
 import { SidebarGroupCustom } from "@/components/common/ui/SidebarCustom/SidebarContentCustom/SidebarGroupCustom";
 import { SidebarProvider } from "@/components/ui/Sidebar";
+import { useGetAllCategory } from "@/hooks/category/useGetAllCategory";
 import { cn } from "@/utils";
 
 import { AdminHeader } from "../AdminHeader";
-import { configItemSidebarList } from "../user/[id]/contants/sidebar";
 
 export default function UserLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const getConfigItemSidebarList = configItemSidebarList();
+  const [sidebarConfigItem, setSidebarConfigItem] = useState<SidebarProps[]>(
+    [],
+  );
+
+  const { categoryList } = useGetAllCategory();
+
+  useEffect(() => {
+    if (!categoryList || categoryList.rows.length === 0) return;
+
+    const dataSidebar: SidebarProps[] = categoryList.rows.map((category) => {
+      return {
+        title: category.metadata.i18n.en,
+        alias: `config-item/${category._id}`,
+      };
+    });
+
+    setSidebarConfigItem(dataSidebar);
+  }, [categoryList]);
 
   return (
     <>
@@ -21,9 +41,8 @@ export default function UserLayout({
       <SidebarProvider
         defaultOpen={true}
         selectedClass={{
-          bgColor:
-            "bg-neutral-black hover:bg-neutral-black text-base font-semibold",
-          textColor: "text-white",
+          bgColor: "bg-neutral-black hover:bg-neutral-black",
+          textColor: "text-white text-base font-semibold",
         }}
         unselectedClass={{
           bgColor: "bg-none",
@@ -32,7 +51,7 @@ export default function UserLayout({
       >
         <FlexLayout gap="gap-6" className="w-full">
           <SidebarGroupCustom
-            menuList={getConfigItemSidebarList}
+            menuList={sidebarConfigItem}
             groupContentClassName="flex flex-col gap-4"
             sidebarMenuClassname="w-[240px]"
             SidebarGroupClassName={cn(

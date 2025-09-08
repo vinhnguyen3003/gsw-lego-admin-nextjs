@@ -18,7 +18,7 @@ import { EditConfigItem } from "./components/EditConfigItem";
 import ProductCard from "./components/ProductThumbnail/ProductCard";
 import { useGetAllItems } from "./hooks/useGetAllItems";
 
-const defaultCharacterPartDetail = {
+export const defaultCharacterPartDetail = {
   _id: "",
   categoryId: "",
   image: {

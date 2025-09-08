@@ -28,7 +28,7 @@ export const defaultItemValues = {
   },
 };
 
-export const useGetAllItems = () => {
+export const useGetAllItems = (categoryId?: string) => {
   const [items, setItems] = useState<GetAllItemsResponse>(
     DEFAULT_PAGINATION_RESPONSE,
   );
@@ -49,6 +49,7 @@ export const useGetAllItems = () => {
         ...queryParams,
         offset,
         limit: rowsParam ? Number(rowsParam) : undefined,
+        categoryId,
       };
       const response = await getAllItems(searchValue);
 
@@ -62,7 +63,7 @@ export const useGetAllItems = () => {
       const errorMessage = handleAxiosError(error);
       toast.error(errorMessage);
     }
-  }, [searchParams]);
+  }, [searchParams, categoryId]);
 
   useEffect(() => {
     fetchData();
