@@ -1,0 +1,53 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+
+import { handleAxiosError } from "@/helpers/axios";
+import { getOrderStats } from "@/services/orders/orderHandlers";
+import { DefaultTableParams } from "@/types/common";
+import { OrderListPayload } from "@/types/orders/orders.payload";
+import { OrderStatsResponse } from "@/types/orders/orders.response";
+
+const DEFAULT_STATS: OrderStatsResponse = {
+  totalOrders: 0,
+  totalFulfilledOrders: 0,
+  totalDeliveredOrders: 0,
+};
+
+export const useGetOrderStats = () => {
+  const [stats, setStats] = useState<OrderStatsResponse>(DEFAULT_STATS);
+  const searchParams = useSearchParams();
+  const fromDateStats = searchParams.get("fromDateStats");
+  const toDateStats = searchParams.get("toDateStats");
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const payload: Partial<OrderListPayload & DefaultTableParams> = {
+          fromDate: fromDateStats || undefined,
+          toDate: toDateStats || undefined,
+        };
+
+        const response = await getOrderStats(
+          payload as unknown as OrderListPayload,
+        );
+
+        if (!response.success) {
+          toast.error(response.message || "Failed to load order stats");
+          return;
+        }
+
+        setStats(response.data);
+      } catch (error) {
+        const errorMessage = handleAxiosError(error);
+        toast.error(errorMessage);
+      }
+    };
+
+    fetchData();
+  }, [fromDateStats, toDateStats]);
+
+  return { stats };
+};
