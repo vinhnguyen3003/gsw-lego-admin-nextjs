@@ -6,24 +6,41 @@ import {
   TableCaption,
   TableHeader,
 } from "@/components/ui/Table";
+import { cn } from "@/utils";
 
 interface TableProps {
   tableRowHeader: ReactNode;
   tableRowBody: ReactNode;
   tableFooter?: ReactNode;
   caption?: string;
+  classNameTableWrapper?: string;
+  headerCustom?: ReactNode;
+  footerCustom?: ReactNode;
 }
 
 export const TableCustom = (props: TableProps) => {
-  const { tableRowBody, tableRowHeader, tableFooter, caption } = props;
+  const {
+    tableRowBody,
+    tableRowHeader,
+    tableFooter,
+    caption,
+    classNameTableWrapper,
+    headerCustom,
+    footerCustom,
+  } = props;
 
   return (
-    <Table>
-      {caption && <TableCaption>{caption}</TableCaption>}
-      <TableHeader>{tableRowHeader}</TableHeader>
-      <TableBody>{tableRowBody}</TableBody>
+    <div>
+      {headerCustom}
+      <Table classNameWrapper={cn(classNameTableWrapper)}>
+        {caption && <TableCaption>{caption}</TableCaption>}
+        <TableHeader>{tableRowHeader}</TableHeader>
+        <TableBody>{tableRowBody}</TableBody>
 
-      {tableFooter}
-    </Table>
+        {tableFooter}
+      </Table>
+
+      {footerCustom}
+    </div>
   );
 };
