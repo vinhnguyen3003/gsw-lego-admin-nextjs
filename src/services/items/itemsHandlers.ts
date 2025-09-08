@@ -50,9 +50,9 @@ export const updateItemById = async (
 };
 
 export const createItem = async (
-  params: UpdateItemPayload,
+  payload: UpdateItemPayload,
 ): Promise<ApiResponse<null>> => {
-  const response = await itemsSerVices.createItem(params);
+  const response = await itemsSerVices.createItem(payload);
 
   return response.data;
 };

@@ -1,6 +1,7 @@
 "use client";
 import { Label } from "@radix-ui/react-label";
 import React, { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 import { ButtonCustom } from "@/components/common/form/button";
 import { FormInputText } from "@/components/common/form/input/FormInput";
@@ -21,14 +22,23 @@ interface props {
 }
 
 const AddItemForm = ({ onClose }: props) => {
-  const { form, onSubmit } = useAddItem();
+  const [initialImages] = useState<string[]>([]);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
+
+  const {
+    handleActionImage,
+    imageRef,
+    onChangeFileInput,
+    preview,
+    fileData,
+    onRemoveImage,
+  } = useUploadWithPreview(initialImages);
+
+  const { form, onSubmit, setPendingFile } = useAddItem();
   const { handleSubmit, control } = form;
 
   const { categories } = useGetAllCategories();
   const { tags } = useGetAllTagsByfilter({ groupBy: "category" });
-
-  const [initialImages] = useState<string[]>([]);
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
 
   const categoryOptions = categories.rows.map((category: CategoryType) => ({
     value: category._id,
@@ -53,20 +63,28 @@ const AddItemForm = ({ onClose }: props) => {
 
   const tagOptions = getTagOptions();
 
-  const watchedCategory = form.watch("category");
+  const watchedCategory = form.watch("categoryId");
   useEffect(() => {
     if (watchedCategory) {
       setSelectedCategoryId(watchedCategory);
     }
   }, [watchedCategory, form]);
 
-  const {
-    handleActionImage,
-    imageRef,
-    onChangeFileInput,
-    preview,
-    onRemoveImage,
-  } = useUploadWithPreview(initialImages);
+  const handleAddItemButton = async () => {
+    try {
+      if (!fileData.length) {
+        toast.error("Please upload an image");
+        return;
+      }
+
+      setPendingFile(fileData[0]);
+      await onSubmit();
+
+      onClose();
+    } catch (err) {
+      console.error("Failed to add item:", err);
+    }
+  };
 
   return (
     <Form {...form}>
@@ -83,6 +101,22 @@ const AddItemForm = ({ onClose }: props) => {
                 labelClassName="font-semibold text-base"
               />
 
+              <FormInputText
+                label="English Title"
+                name="i18n.en"
+                control={control}
+                inputProps={{ placeholder: "Type here...." }}
+                labelClassName="font-semibold text-base"
+              />
+
+              <FormInputText
+                label="Vietnamese Title"
+                name="i18n.vi"
+                control={control}
+                inputProps={{ placeholder: "Type here...." }}
+                labelClassName="font-semibold text-base"
+              />
+
               <FlexLayout direction="column" gap="gap-4">
                 <Label className="text-base font-semibold">
                   Part Selection
@@ -92,7 +126,7 @@ const AddItemForm = ({ onClose }: props) => {
                     <Label className="text-neutral-500">Select Category</Label>
                     <div className="w-1/2">
                       <FormSelect
-                        name="category"
+                        name="categoryId"
                         control={control}
                         options={categoryOptions}
                       />
@@ -103,7 +137,7 @@ const AddItemForm = ({ onClose }: props) => {
                     <Label className="text-neutral-500">Select Tag</Label>
                     <div className="w-1/2">
                       <FormSelect
-                        name="tag"
+                        name="tagIds.0"
                         control={control}
                         options={tagOptions}
                       />
@@ -125,7 +159,7 @@ const AddItemForm = ({ onClose }: props) => {
             </FlexLayout>
           }
           renderButtonForm={
-            <ButtonCustom onClick={onClose}>Add item</ButtonCustom>
+            <ButtonCustom onClick={handleAddItemButton}>Add item</ButtonCustom>
           }
         />
       </form>

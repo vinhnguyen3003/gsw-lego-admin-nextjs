@@ -1,5 +1,5 @@
 import { TableSearchParams } from "../common";
-import { ImagePathsType } from "./items.type";
+import { I18nTextType, ImagePathsType } from "./items.type";
 
 export interface GetAllItemsParams extends TableSearchParams {
   categoryId?: string;
@@ -11,6 +11,7 @@ export interface UpdateItemPayload {
   categoryId: string;
   tagIds: string[];
   image?: ImagePathsType;
+  i18n?: I18nTextType;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type

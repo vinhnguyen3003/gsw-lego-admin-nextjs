@@ -19,9 +19,9 @@ export const itemsSerVices = {
   updateItemById: (
     itemId: string,
     params: UpdateItemPayload,
-  ): Promise<AxiosResponse> => axiosClient.put(`/items/${itemId}`, { params }),
-  createItem: (params: UpdateItemPayload): Promise<AxiosResponse> =>
-    axiosClient.post("/items", { params }),
+  ): Promise<AxiosResponse> => axiosClient.put(`/items/${itemId}`, params),
+  createItem: (payload: UpdateItemPayload): Promise<AxiosResponse> =>
+    axiosClient.post("/items", payload),
   getAllCategories: (params?: GetAllCategoriesParams): Promise<AxiosResponse> =>
     axiosClient.get("/category", { params }),
   getAllTagsByfilter: (
