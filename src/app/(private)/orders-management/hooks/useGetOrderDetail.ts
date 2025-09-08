@@ -9,14 +9,13 @@ import { OrderItemResponse } from "@/types/orders/orders.response";
 
 export const useGetOrderDetail = (orderId?: string) => {
   const [order, setOrder] = useState<OrderItemResponse | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     if (!orderId) return;
 
     const fetchData = async () => {
       try {
-        setLoading(true);
         const response = await getOrderDetail(orderId);
 
         if (!response.success) {
@@ -29,12 +28,12 @@ export const useGetOrderDetail = (orderId?: string) => {
         const errorMessage = handleAxiosError(error);
         toast.error(errorMessage);
       } finally {
-        setLoading(false);
+        setIsLoading(false);
       }
     };
 
     fetchData();
   }, [orderId]);
 
-  return { order, loading };
+  return { order, isLoading };
 };

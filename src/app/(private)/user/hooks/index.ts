@@ -16,6 +16,8 @@ export const useGetAllUser = () => {
   const [userData, setUserData] = useState<GetAllUsersResponse>(
     DEFAULT_PAGINATION_RESPONSE,
   );
+
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -47,11 +49,13 @@ export const useGetAllUser = () => {
       } catch (error) {
         const errorMessage = handleAxiosError(error);
         toast.error(errorMessage);
+      } finally {
+        setIsLoading(false);
       }
     };
 
     fetchData();
   }, [searchParams]);
 
-  return { userData };
+  return { userData, isLoading };
 };

@@ -35,7 +35,7 @@ export const editProfileDefaultValues: EditProfileFormDTO = {
 export const useProfileViewForm = () => {
   const router = useRouter();
   const pathname = usePathname();
-  const { userDetailData } = useUserData();
+  const { userDetailData, isLoading } = useUserData();
 
   const form = useForm<EditProfileFormDTO>({
     mode: "onChange",
@@ -64,5 +64,5 @@ export const useProfileViewForm = () => {
   const onSubmit = () => {
     router.push(`${pathname}/edit`);
   };
-  return { form, onSubmit };
+  return { form, onSubmit, isLoading };
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
+import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
 import { useGetOrders } from "../../hooks";
@@ -8,7 +9,9 @@ import { orderTableColumns } from "../../table-columns";
 import { FilterToolsBar } from "./FilterToolsBar";
 
 export const OrderTable = () => {
-  const { orders } = useGetOrders();
+  const { orders, isLoading } = useGetOrders();
+
+  if (isLoading) return <SkeletonCustom />;
 
   return (
     <PodBrickTable

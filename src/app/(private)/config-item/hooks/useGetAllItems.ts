@@ -32,6 +32,9 @@ export const useGetAllItems = (categoryId?: string) => {
   const [items, setItems] = useState<GetAllItemsResponse>(
     DEFAULT_PAGINATION_RESPONSE,
   );
+
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   const searchParams = useSearchParams();
 
   const fetchData = useCallback(async () => {
@@ -62,6 +65,8 @@ export const useGetAllItems = (categoryId?: string) => {
     } catch (error) {
       const errorMessage = handleAxiosError(error);
       toast.error(errorMessage);
+    } finally {
+      setIsLoading(false);
     }
   }, [searchParams, categoryId]);
 
@@ -69,5 +74,5 @@ export const useGetAllItems = (categoryId?: string) => {
     fetchData();
   }, [fetchData]);
 
-  return { items, fetchData };
+  return { items, fetchData, isLoading };
 };

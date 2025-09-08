@@ -22,6 +22,8 @@ export const useGetOrderStats = () => {
   const fromDateStats = searchParams.get("fromDateStats");
   const toDateStats = searchParams.get("toDateStats");
 
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -43,11 +45,13 @@ export const useGetOrderStats = () => {
       } catch (error) {
         const errorMessage = handleAxiosError(error);
         toast.error(errorMessage);
+      } finally {
+        setIsLoading(false);
       }
     };
 
     fetchData();
   }, [fromDateStats, toDateStats]);
 
-  return { stats };
+  return { stats, isLoading };
 };

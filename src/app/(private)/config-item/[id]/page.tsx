@@ -9,6 +9,7 @@ import { InputSearchWithParams } from "@/components/common/form/input/InputCusto
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { ConfirmModal } from "@/components/common/ui/Modal/ModalCustom/ConfirmModal";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
+import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 import { handleAxiosError } from "@/helpers/axios";
 import { deleteItemById } from "@/services/items/itemsHandlers";
 import { ResponseItemType } from "@/types/items/items.type";
@@ -31,7 +32,7 @@ export default function ConfigItem() {
   const [selectedCharacterParts, setSelectedCharacterParts] =
     useState<ResponseItemType>(defaultCharacterPartDetail);
 
-  const { items, fetchData } = useGetAllItems(id);
+  const { items, fetchData, isLoading } = useGetAllItems(id);
 
   const handleToggleCreateModal = () => {
     if (isOpenCreateModal) {
@@ -108,25 +109,34 @@ export default function ConfigItem() {
           </div>
         </FlexLayout>
 
-        <RowsPageAndPagination total={items.total} />
-
-        <FlexLayout className="bg-neutral-white rounded-lg" direction="column">
-          <div className="grid grid-cols-1 gap-5 gap-y-12 rounded-xl px-4 py-6 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
-            {items.rows.map((characterParts: ResponseItemType) => (
-              <ProductCard
-                key={characterParts._id}
-                title={characterParts.metadata.i18n.en}
-                imageUrl={`images/build-your-figs${characterParts.image.thumbnail}`}
-                imageAlt={characterParts.name}
-                classNameImageWrapper=""
-                onClickEdit={() => handleEditCharacterParts(characterParts)}
-                onClickRemove={() => handleRemoveCharacterParts(characterParts)}
-              />
-            ))}
-          </div>
-        </FlexLayout>
-
-        <RowsPageAndPagination total={items.total} />
+        {isLoading ? (
+          <SkeletonCustom className="mt-4" />
+        ) : (
+          <>
+            <RowsPageAndPagination total={items.total} />
+            <FlexLayout
+              className="bg-neutral-white rounded-lg"
+              direction="column"
+            >
+              <div className="grid grid-cols-1 gap-5 gap-y-12 rounded-xl px-4 py-6 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
+                {items.rows.map((characterParts: ResponseItemType) => (
+                  <ProductCard
+                    key={characterParts._id}
+                    title={characterParts.metadata.i18n.en}
+                    imageUrl={`images/build-your-figs${characterParts.image.thumbnail}`}
+                    imageAlt={characterParts.name}
+                    classNameImageWrapper=""
+                    onClickEdit={() => handleEditCharacterParts(characterParts)}
+                    onClickRemove={() =>
+                      handleRemoveCharacterParts(characterParts)
+                    }
+                  />
+                ))}
+              </div>
+            </FlexLayout>
+            <RowsPageAndPagination total={items.total} />
+          </>
+        )}
       </FlexLayout>
 
       {isOpenCreateModal && (

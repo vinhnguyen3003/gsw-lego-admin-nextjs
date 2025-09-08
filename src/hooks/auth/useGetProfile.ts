@@ -1,5 +1,5 @@
 import { getCookie } from "cookies-next/client";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 
 import { ACCESS_TOKEN } from "@/constants/auth";
 import { AppContext } from "@/contexts/app/app.context";
@@ -7,6 +7,8 @@ import { getProfile } from "@/services/auth/authHandlers";
 
 export const useGetProfile = () => {
   const { state, dispatch } = useContext(AppContext);
+
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const { isAuthenticated } = state;
 
@@ -19,6 +21,7 @@ export const useGetProfile = () => {
 
     const fetchProfile = async () => {
       try {
+        setIsLoading(true);
         const response = await getProfile();
 
         if (!response.success) {
@@ -34,11 +37,13 @@ export const useGetProfile = () => {
         });
       } catch (error) {
         console.log(error);
+      } finally {
+        setIsLoading(false);
       }
     };
 
     fetchProfile();
   }, [access_token, isAuthenticated, dispatch]);
 
-  return {};
+  return { isLoading };
 };

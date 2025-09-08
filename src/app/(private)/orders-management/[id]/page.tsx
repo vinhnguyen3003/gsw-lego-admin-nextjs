@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { Fragment } from "react";
 
 import { ButtonCustom } from "@/components/common/form/button";
+import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 
 import { AdminHeader } from "../../AdminHeader";
 import { useGetOrderDetail } from "../hooks";
@@ -18,11 +19,13 @@ const OrderDetailPage = () => {
   const router = useRouter();
   const { id } = params;
 
-  const { order } = useGetOrderDetail(id?.toString());
+  const { order, isLoading } = useGetOrderDetail(id?.toString());
 
   const handleBackToList = () => {
     router.push("/orders-management");
   };
+
+  if (isLoading) return <SkeletonCustom />;
 
   return (
     <Fragment>

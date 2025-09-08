@@ -6,6 +6,7 @@ import { FormCheckbox } from "@/components/common/form/checkbox/FormCheckbox";
 import { FormInputText } from "@/components/common/form/input/FormInput";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormGroup } from "@/components/common/ui/FormGroup";
+import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 import { Form } from "@/components/ui/Form";
 import { USER_STATUS } from "@/types/user/user.type";
 import { cn } from "@/utils";
@@ -13,7 +14,7 @@ import { cn } from "@/utils";
 import { useBanAccount } from "./hooks/useBanAccount";
 
 const BanAccountPage = () => {
-  const { form, onSubmit, currentStatus } = useBanAccount();
+  const { form, onSubmit, currentStatus, isLoading } = useBanAccount();
   const { handleSubmit, control, watch } = form;
 
   const isBanAccount = watch("isBanAccount");
@@ -54,6 +55,8 @@ const BanAccountPage = () => {
         </p>
       </ButtonCustom>
     );
+
+  if (isLoading) return <SkeletonCustom />;
 
   return (
     <main>

@@ -12,6 +12,8 @@ export const useGetCharactersByUserId = () => {
     useState<getAllCharacterByUserIdResponse>(DEFAULT_PAGINATION_RESPONSE);
   const { id }: { id: string } = useParams();
 
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   useEffect(() => {
     if (!id) return;
 
@@ -28,11 +30,13 @@ export const useGetCharactersByUserId = () => {
       } catch (error) {
         const errorMessage = handleAxiosError(error);
         toast.error(errorMessage);
+      } finally {
+        setIsLoading(false);
       }
     };
 
     fetchData();
   }, [id]);
 
-  return { characterItem };
+  return { characterItem, isLoading };
 };

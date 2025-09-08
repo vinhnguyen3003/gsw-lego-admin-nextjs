@@ -3,6 +3,7 @@
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
+import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 
 import { AdminHeader } from "../AdminHeader";
@@ -10,7 +11,7 @@ import { useGetAllUser } from "./hooks";
 import { userTableColumns } from "./table-columns";
 
 export default function User() {
-  const { userData } = useGetAllUser();
+  const { userData, isLoading } = useGetAllUser();
 
   const tableData = userData.rows.map((item) => ({
     username: item.user.username,
@@ -29,14 +30,19 @@ export default function User() {
           <FlexLayout gap="gap-6">
             <InputSearchWithParams />
           </FlexLayout>
-          <div>
-            <PodBrickTable
-              headerCustom={<RowsPageAndPagination total={userData.total} />}
-              columns={userTableColumns}
-              data={tableData}
-              footerCustom={<RowsPageAndPagination total={userData.total} />}
-            />
-          </div>
+
+          {isLoading ? (
+            <SkeletonCustom />
+          ) : (
+            <div>
+              <PodBrickTable
+                headerCustom={<RowsPageAndPagination total={userData.total} />}
+                columns={userTableColumns}
+                data={tableData}
+                footerCustom={<RowsPageAndPagination total={userData.total} />}
+              />
+            </div>
+          )}
         </FlexLayout>
       </main>
     </>
