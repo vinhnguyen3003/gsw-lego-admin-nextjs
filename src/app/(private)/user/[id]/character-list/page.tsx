@@ -2,12 +2,13 @@
 import { format } from "date-fns";
 import React from "react";
 
+import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { Column } from "@/components/common/ui/TableCustom/DataTable";
+import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
 import { FORMAT_SLASH_HH_MM_DD_MM_YYYY } from "@/constants/date";
 import { useGetAllCategory } from "@/hooks/category/useGetAllCategory";
 import { CharacterType } from "@/types/user/user.type";
 
-import CharacterListTable from "./CharacterListTable";
 import { RenderFullCharacterScreen } from "./components/RenderFullCharacterScreen";
 import { RenderImageCharacter } from "./components/RenderImageCharacter";
 import { useGetCharactersByUserId } from "./hooks";
@@ -20,11 +21,10 @@ const CharacterList = () => {
   const tableData = characterItem.rows.map((item) => ({
     name: item.name,
     createdAt: format(new Date(item.createdAt), FORMAT_SLASH_HH_MM_DD_MM_YYYY),
-    image: "/assets/images/item_mock.png",
     items: item.items,
   }));
 
-  const column: Column[] = [
+  const columns: Column[] = [
     { title: "Character name", value: "name" },
     {
       title: "Image",
@@ -47,10 +47,11 @@ const CharacterList = () => {
   ];
 
   return (
-    <CharacterListTable
+    <PodBrickTable
+      headerCustom={<RowsPageAndPagination total={characterItem.total} />}
+      columns={columns}
       data={tableData}
-      columns={column}
-      total={characterItem.total}
+      footerCustom={<RowsPageAndPagination total={characterItem.total} />}
     />
   );
 };
