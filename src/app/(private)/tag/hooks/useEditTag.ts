@@ -24,11 +24,11 @@ export const useEditTag = (tagId: string, fetchData: () => Promise<void>) => {
   const { setValue, getValues } = form;
 
   useEffect(() => {
-    if (tagDetail) {
-      setValue("categoryId", tagDetail.categoryIds?.[0] || "");
-      setValue("i18n.en", tagDetail.metadata?.i18n?.en || "");
-      setValue("i18n.vi", tagDetail.metadata?.i18n?.vi || "");
-    }
+    if (!tagDetail || !tagDetail._id) return;
+
+    setValue("categoryId", tagDetail.categoryIds[0] || "");
+    setValue("i18n.en", tagDetail.metadata.i18n.en || "");
+    setValue("i18n.vi", tagDetail.metadata.i18n.vi || "");
   }, [tagDetail, setValue]);
 
   const onSubmit = async () => {
