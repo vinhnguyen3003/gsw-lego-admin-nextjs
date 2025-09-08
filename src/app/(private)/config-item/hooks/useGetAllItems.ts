@@ -2,7 +2,10 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
-import { DEFAULT_PAGINATION_RESPONSE } from "@/constants/common";
+import {
+  DEFAULT_PAGE_SIZE,
+  DEFAULT_PAGINATION_RESPONSE,
+} from "@/constants/common";
 import { handleAxiosError } from "@/helpers/axios";
 import { getAllItems } from "@/services/items/itemsHandlers";
 import { GetAllItemsParams } from "@/types/items/items.payload";
@@ -35,10 +38,17 @@ export const useGetAllItems = () => {
     try {
       const queryParams = Object.fromEntries(searchParams.entries());
 
+      const offsetParam = searchParams.get("offset");
+      const rowsParam = searchParams.get("rows");
+
+      const offset = offsetParam
+        ? (Number(offsetParam) - 1) * (Number(rowsParam) || DEFAULT_PAGE_SIZE)
+        : undefined;
+
       const searchValue: GetAllItemsParams = {
         ...queryParams,
-        offset: queryParams.offset ? Number(queryParams.offset) : undefined,
-        limit: queryParams.rows ? Number(queryParams.rows) : undefined,
+        offset,
+        limit: rowsParam ? Number(rowsParam) : undefined,
       };
       const response = await getAllItems(searchValue);
 

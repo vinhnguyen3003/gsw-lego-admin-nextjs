@@ -29,7 +29,7 @@ const ThumbnailProduct = (props: ThumbnailProductProps) => {
   } = props;
 
   return (
-    <FlexLayout direction="column" gap="gap-4">
+    <FlexLayout direction="column" gap="gap-4" className="h-full w-full">
       <div className={cn("h-full w-full", classNameImageWrapper)}>
         <ImageWithLoader
           src={imageUrl}
@@ -37,7 +37,7 @@ const ThumbnailProduct = (props: ThumbnailProductProps) => {
           width={heightImage}
           height={widthImage}
           className={cn(
-            "bg-neutral-white h-auto w-full rounded-xl p-7",
+            "h-auto w-full max-w-[140px] rounded-xl object-cover p-7",
             classNameImage,
           )}
           loader={imageLoader}
