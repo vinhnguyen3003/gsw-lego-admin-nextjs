@@ -13,6 +13,7 @@ import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable"
 import { TagType } from "@/types/tags/tag.type";
 
 import { AdminHeader } from "../AdminHeader";
+import ActionDelete from "./components/ActionDelete";
 import { ActionEdit } from "./components/ActionEdit";
 import { CreateTag } from "./components/CreateTag";
 import { useGetAllTags } from "./hooks";
@@ -38,15 +39,8 @@ export default function User() {
     {
       title: "Delete Tag",
       value: "deleteTag",
-      render: () => (
-        <div className="flex items-center justify-center">
-          <ButtonCustom
-            className="bg-danger-100 text-danger-600 hover:bg-danger-200 w-fit cursor-pointer items-center rounded px-4 py-2"
-            onClick={() => setIsOpenCreateModal(true)}
-          >
-            Delete
-          </ButtonCustom>
-        </div>
+      render: (_, row: TagType) => (
+        <ActionDelete row={row} fetchData={fetchData} />
       ),
     },
   ];
