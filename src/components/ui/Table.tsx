@@ -4,11 +4,18 @@ import { ComponentProps } from "react";
 
 import { cn } from "@/utils/index";
 
-function Table({ className, ...props }: ComponentProps<"table">) {
+function Table({
+  className,
+  classNameWrapper,
+  ...props
+}: ComponentProps<"table"> & { classNameWrapper?: string }) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto rounded-lg"
+      className={cn(
+        "relative w-full overflow-x-auto rounded-lg",
+        classNameWrapper,
+      )}
     >
       <table
         data-slot="table"

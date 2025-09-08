@@ -28,6 +28,9 @@ export interface TableCustomProps<T> {
   classNameHead?: string;
   classNameBody?: string;
   classNameFooter?: string;
+  classNameTableWrapper?: string;
+  headerCustom?: ReactNode;
+  footerCustom?: ReactNode;
 }
 
 export const DataTable = <T extends Record<string, any>>(
@@ -40,10 +43,16 @@ export const DataTable = <T extends Record<string, any>>(
     classNameHead,
     classNameBody,
     classNameFooter,
+    classNameTableWrapper,
+    headerCustom,
+    footerCustom,
   } = props;
 
   return (
     <TableCustom
+      headerCustom={headerCustom}
+      footerCustom={footerCustom}
+      classNameTableWrapper={classNameTableWrapper}
       tableRowHeader={
         <TableRow className={classNameHead}>
           {columns.map((col, index) => (

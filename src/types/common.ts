@@ -11,6 +11,11 @@ export enum SETTING_DROPDOWN_ALLIAS {
   CHANGE_PASSWORD = "change-password",
 }
 
+export enum SORT_DIRECTIONS {
+  ASC = "createdAt",
+  DESC = "-createdAt",
+}
+
 export interface UserSearchParams {
   limit?: number;
   total?: number;
@@ -28,4 +33,12 @@ export interface PaginatedResponse<T> {
   limit: number;
   total: number;
   offset: number;
+}
+
+export interface DefaultTableParams {
+  limit: number;
+  offset: number;
+  sort: SORT_DIRECTIONS;
+  fromDate: string;
+  toDate: string;
 }

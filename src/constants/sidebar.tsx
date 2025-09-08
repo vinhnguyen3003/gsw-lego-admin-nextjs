@@ -1,4 +1,4 @@
-import { CircleUser, Settings, TagIcon } from "lucide-react";
+import { CircleUser, Settings, ShoppingCart, TagIcon } from "lucide-react";
 
 import { SidebarProps } from "@/components/common/ui/SidebarCustom/SidebarContentCustom";
 
@@ -16,6 +16,11 @@ const overviewSidebarList: SidebarProps[] = [
         title: "User",
         alias: "user",
         icon: <CircleUser />,
+      },
+      {
+        title: "Orders Management",
+        alias: "orders-management",
+        icon: <ShoppingCart />,
       },
     ],
   },

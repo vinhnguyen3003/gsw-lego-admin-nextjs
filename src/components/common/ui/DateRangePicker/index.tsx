@@ -5,9 +5,17 @@ import { useCallback, useEffect, useState } from "react";
 
 import { FORMAT_DASH_DD_MM_YYYY } from "@/constants/date";
 import { urlQueryParams } from "@/helpers/urlSearchParams";
+import { cn } from "@/utils";
 
 import { DatePickerCustom } from "../../form/date-picker/DatePickerCustom";
 import { FlexLayout } from "../FlexLayout";
+
+interface DateRangePickerProps {
+  width?: string;
+  height?: string;
+  gap?: string;
+  className?: string;
+}
 
 const convertDateParams = (dateParams: string | null) => {
   if (!dateParams) return undefined;
@@ -15,7 +23,9 @@ const convertDateParams = (dateParams: string | null) => {
   return parse(dateParams, FORMAT_DASH_DD_MM_YYYY, new Date());
 };
 
-export const DateRangePicker = () => {
+export const DateRangePicker = (props: DateRangePickerProps) => {
+  const { width = "w-[424px]", height, gap = "gap-6", className } = props;
+
   const router = useRouter();
   const pathname = usePathname();
 
@@ -62,7 +72,7 @@ export const DateRangePicker = () => {
   };
 
   return (
-    <FlexLayout gap="gap-6" className="w-[424px]">
+    <FlexLayout gap={gap} className={cn(width, height, className)}>
       <DatePickerCustom value={fromDate} onChange={handleOnChangeFromDate} />
 
       <DatePickerCustom
