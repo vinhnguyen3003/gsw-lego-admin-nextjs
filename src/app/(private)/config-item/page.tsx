@@ -5,7 +5,6 @@ import { toast } from "sonner";
 
 import { ButtonCustom } from "@/components/common/form/button";
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
-import { DateRangePicker } from "@/components/common/ui/DateRangePicker";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { ConfirmModal } from "@/components/common/ui/Modal/ModalCustom/ConfirmModal";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
@@ -111,7 +110,6 @@ export default function ConfigItem() {
         <FlexLayout gap="gap-6" className="flex-between w-full">
           <InputSearchWithParams />
 
-          <DateRangePicker />
           <div className="flex w-full justify-end">
             <ButtonCustom
               prefixIcon={<PlusIcon />}
