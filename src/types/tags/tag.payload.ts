@@ -3,8 +3,8 @@
 import { TableSearchParams } from "../common";
 
 export interface GetAllTagsParams extends TableSearchParams {
-  groupBy?: string[];
-  tagIds?: string[];
+  groupBy?: string;
+  tagIds?: string;
 }
 
 export interface CreateTagPayload {

@@ -31,6 +31,18 @@ export interface MetadataType {
   extraAccessoryId: string;
 }
 
+export interface ImageType {
+  thumbnail: string;
+  display: string;
+}
+
+export interface ItemType {
+  _id: string;
+  image: ImageType;
+  name: string;
+  categoryId: string;
+  metadata: MetadataType;
+}
 export interface CharacterType {
   _id: string;
   name: string;
@@ -38,5 +50,5 @@ export interface CharacterType {
   metadata: MetadataType;
   createdAt: string;
   updatedAt: string;
-  items: ResponseItemType[];
+  items: ItemType[];
 }

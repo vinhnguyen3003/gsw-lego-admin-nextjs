@@ -12,9 +12,9 @@ import { Form } from "@/components/ui/Form";
 import { useUploadWithPreview } from "@/hooks/files/useUploadWithPreview";
 import { CategoryType, GetTagsByFilterType } from "@/types/items/items.type";
 
+import { useGetAllCategories } from "../../hooks/useGetAllCategories";
+import { useGetAllTagsByfilter } from "../../hooks/useGetAllTagsByFilter";
 import InputImageZone from "../EditItemModal/EditItemForm/InputImageZone/InputImageZone";
-import { useGetAllCategories } from "../hooks/useGetAllCategories";
-import { useGetAllTagsByfilter } from "../hooks/useGetAllTagsByFilter";
 import { useAddItem } from "./hooks/useAddItem";
 
 interface props {
@@ -93,59 +93,6 @@ const AddItemForm = ({ onClose }: props) => {
           classNameWrapper=""
           renderFormFieldGroup={
             <FlexLayout direction="column" gap="gap-10">
-              <FormInputText
-                label="Item name"
-                name="name"
-                control={control}
-                inputProps={{ placeholder: "Type here...." }}
-                labelClassName="font-semibold text-base"
-              />
-
-              <FormInputText
-                label="English Title"
-                name="i18n.en"
-                control={control}
-                inputProps={{ placeholder: "Type here...." }}
-                labelClassName="font-semibold text-base"
-              />
-
-              <FormInputText
-                label="Vietnamese Title"
-                name="i18n.vi"
-                control={control}
-                inputProps={{ placeholder: "Type here...." }}
-                labelClassName="font-semibold text-base"
-              />
-
-              <FlexLayout direction="column" gap="gap-4">
-                <Label className="text-base font-semibold">
-                  Part Selection
-                </Label>
-                <FlexLayout direction="column" gap="gap-4">
-                  <FlexLayout justifyContent="between" alignItems="center">
-                    <Label className="text-neutral-500">Select Category</Label>
-                    <div className="w-1/2">
-                      <FormSelect
-                        name="categoryId"
-                        control={control}
-                        options={categoryOptions}
-                      />
-                    </div>
-                  </FlexLayout>
-
-                  <FlexLayout justifyContent="between" alignItems="center">
-                    <Label className="text-neutral-500">Select Tag</Label>
-                    <div className="w-1/2">
-                      <FormSelect
-                        name="tagIds.0"
-                        control={control}
-                        options={tagOptions}
-                      />
-                    </div>
-                  </FlexLayout>
-                </FlexLayout>
-              </FlexLayout>
-
               <FlexLayout direction="column" gap="gap-4">
                 <Label className="text-base font-semibold">Image Upload</Label>
                 <InputImageZone

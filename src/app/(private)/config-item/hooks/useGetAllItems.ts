@@ -1,5 +1,5 @@
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { DEFAULT_PAGINATION_RESPONSE } from "@/constants/common";
@@ -31,32 +31,32 @@ export const useGetAllItems = () => {
   );
   const searchParams = useSearchParams();
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const queryParams = Object.fromEntries(searchParams.entries());
+  const fetchData = useCallback(async () => {
+    try {
+      const queryParams = Object.fromEntries(searchParams.entries());
 
-        const searchValue: GetAllItemsParams = {
-          ...queryParams,
-          offset: queryParams.offset ? Number(queryParams.offset) : undefined,
-          limit: queryParams.rows ? Number(queryParams.rows) : undefined,
-        };
-        const response = await getAllItems(searchValue);
+      const searchValue: GetAllItemsParams = {
+        ...queryParams,
+        offset: queryParams.offset ? Number(queryParams.offset) : undefined,
+        limit: queryParams.rows ? Number(queryParams.rows) : undefined,
+      };
+      const response = await getAllItems(searchValue);
 
-        if (!response.success) {
-          toast.error("Failed to load items!");
-          return;
-        }
-
-        setItems(response.data);
-      } catch (error) {
-        const errorMessage = handleAxiosError(error);
-        toast.error(errorMessage);
+      if (!response.success) {
+        toast.error("Failed to load items!");
+        return;
       }
-    };
 
-    fetchData();
+      setItems(response.data);
+    } catch (error) {
+      const errorMessage = handleAxiosError(error);
+      toast.error(errorMessage);
+    }
   }, [searchParams]);
 
-  return { items };
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  return { items, fetchData };
 };

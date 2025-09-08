@@ -11,8 +11,8 @@ import { Form } from "@/components/ui/Form";
 import { useUploadWithPreview } from "@/hooks/files/useUploadWithPreview";
 import { CategoryType, GetTagsByFilterType } from "@/types/items/items.type";
 
-import { useGetAllCategories } from "../../hooks/useGetAllCategories";
-import { useGetAllTagsByfilter } from "../../hooks/useGetAllTagsByFilter";
+import { useGetAllCategories } from "../../../hooks/useGetAllCategories";
+import { useGetAllTagsByfilter } from "../../../hooks/useGetAllTagsByFilter";
 import { useEditItem } from "./hooks/useEditItem";
 import { useItemIfo } from "./hooks/useItemInfo";
 import InputImageZone from "./InputImageZone/InputImageZone";
