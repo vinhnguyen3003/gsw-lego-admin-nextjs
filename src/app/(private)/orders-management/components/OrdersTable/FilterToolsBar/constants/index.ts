@@ -2,20 +2,19 @@ import {
   DeliveryStatus,
   FinancialStatus,
   FulfillmentStatus,
-  OrderStatus,
 } from "@/types/orders/orders.type";
 
 export const filterTools = [
-  {
-    label: "Order",
-    params: "order",
-    items: [
-      { id: OrderStatus.SUBMITTED, label: "Submitted" },
-      { id: OrderStatus.ORDER_CREATED, label: "Order created" },
-      { id: OrderStatus.SHOPIFY_PROCESSING, label: "Shopify processing" },
-      { id: OrderStatus.FAILED, label: "Failed" },
-    ],
-  },
+  // {
+  //   label: "Order",
+  //   params: "order",
+  //   items: [
+  //     { id: OrderStatus.SUBMITTED, label: "Submitted" },
+  //     { id: OrderStatus.ORDER_CREATED, label: "Order created" },
+  //     { id: OrderStatus.SHOPIFY_PROCESSING, label: "Shopify processing" },
+  //     { id: OrderStatus.FAILED, label: "Failed" },
+  //   ],
+  // },
   {
     label: "Payment",
     params: "financialStatus",
