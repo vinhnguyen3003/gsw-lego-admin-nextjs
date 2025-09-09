@@ -36,11 +36,11 @@ export const ButtonCustom = (props: Props) => {
       className={cn(
         "w-full cursor-pointer p-3",
         "flex items-center",
-        className,
         height,
         width,
         bgColor,
         transition,
+        className,
       )}
       {...rest}
     >

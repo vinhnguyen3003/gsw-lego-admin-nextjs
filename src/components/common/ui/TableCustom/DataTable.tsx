@@ -26,6 +26,7 @@ export interface TableCustomProps<T> {
   data: T[];
   renderFooter?: ReactNode;
   classNameHead?: string;
+  classNameCellHeader?: string;
   classNameBody?: string;
   classNameFooter?: string;
   classNameTableWrapper?: string;
@@ -41,6 +42,7 @@ export const DataTable = <T extends Record<string, any>>(
     data,
     renderFooter,
     classNameHead,
+    classNameCellHeader,
     classNameBody,
     classNameFooter,
     classNameTableWrapper,
@@ -58,7 +60,10 @@ export const DataTable = <T extends Record<string, any>>(
           {columns.map((col, index) => (
             <TableHead
               key={`${col.value}_${index}`}
-              className="p-6 text-center text-base font-medium"
+              className={cn(
+                "p-6 text-center text-base font-medium",
+                classNameCellHeader,
+              )}
             >
               {col.title}
             </TableHead>
@@ -75,7 +80,7 @@ export const DataTable = <T extends Record<string, any>>(
                 return (
                   <TableCell
                     key={`${col.value}_${index}`}
-                    className={cn(col.cellClassName, "p-6 text-center")}
+                    className={cn("p-6 text-center", col.cellClassName)}
                   >
                     {col.render ? col.render(value, row) : value}
                   </TableCell>
