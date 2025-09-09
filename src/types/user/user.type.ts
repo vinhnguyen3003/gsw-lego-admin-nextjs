@@ -14,6 +14,7 @@ export interface UserDetailType {
   status: USER_STATUS;
   birthdate?: string;
   country?: string;
+  location?: string;
 }
 export interface UserType {
   user: UserDetailType;
