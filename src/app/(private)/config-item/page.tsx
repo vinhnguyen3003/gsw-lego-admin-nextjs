@@ -7,6 +7,7 @@ import { ButtonCustom } from "@/components/common/form/button";
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { ConfirmModal } from "@/components/common/ui/Modal/ModalCustom/ConfirmModal";
+import { RenderNoData } from "@/components/common/ui/RenderNoData";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 import { handleAxiosError } from "@/helpers/axios";
@@ -89,6 +90,38 @@ export default function ConfigItem() {
       toast.error(errorMessage);
     }
   };
+
+  const renderData = () => {
+    if (isLoading) {
+      return <SkeletonCustom />;
+    }
+
+    if (items.rows.length === 0) {
+      return <RenderNoData content="No character part data yet" />;
+    }
+
+    return (
+      <>
+        <RowsPageAndPagination total={items.total} />
+        <FlexLayout className="bg-neutral-white rounded-lg" direction="column">
+          <div className="grid grid-cols-1 gap-5 gap-y-12 rounded-xl px-4 py-6 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
+            {items.rows.map((characterParts: ResponseItemType) => (
+              <ProductCard
+                key={characterParts._id}
+                title={characterParts.metadata.i18n.en}
+                imageUrl={`images/build-your-figs${characterParts.image.thumbnail}`}
+                imageAlt={characterParts.name}
+                classNameImageWrapper=""
+                onClickEdit={() => handleEditCharacterParts(characterParts)}
+                onClickRemove={() => handleRemoveCharacterParts(characterParts)}
+              />
+            ))}
+          </div>
+        </FlexLayout>
+        <RowsPageAndPagination total={items.total} />{" "}
+      </>
+    );
+  };
   return (
     <>
       <FlexLayout direction="column" className="w-full">
@@ -106,34 +139,7 @@ export default function ConfigItem() {
           </div>
         </FlexLayout>
 
-        {isLoading ? (
-          <SkeletonCustom className="mt-4" />
-        ) : (
-          <>
-            <RowsPageAndPagination total={items.total} />
-            <FlexLayout
-              className="bg-neutral-white rounded-lg"
-              direction="column"
-            >
-              <div className="grid grid-cols-1 gap-5 gap-y-12 rounded-xl px-4 py-6 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
-                {items.rows.map((characterParts: ResponseItemType) => (
-                  <ProductCard
-                    key={characterParts._id}
-                    title={characterParts.metadata.i18n.en}
-                    imageUrl={`images/build-your-figs${characterParts.image.thumbnail}`}
-                    imageAlt={characterParts.name}
-                    classNameImageWrapper=""
-                    onClickEdit={() => handleEditCharacterParts(characterParts)}
-                    onClickRemove={() =>
-                      handleRemoveCharacterParts(characterParts)
-                    }
-                  />
-                ))}
-              </div>
-            </FlexLayout>
-            <RowsPageAndPagination total={items.total} />{" "}
-          </>
-        )}
+        {renderData()}
       </FlexLayout>
 
       {isOpenCreateModal && (

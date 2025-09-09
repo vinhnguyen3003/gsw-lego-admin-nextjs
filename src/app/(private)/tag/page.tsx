@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ButtonCustom } from "@/components/common/form/button";
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
+import { RenderNoData } from "@/components/common/ui/RenderNoData";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
@@ -34,6 +35,27 @@ export default function TagPage() {
 
     setIsOpenCreateModal(true);
   };
+
+  const renderData = () => {
+    if (isLoading) {
+      return <SkeletonCustom />;
+    }
+
+    if (tagList.rows.length === 0) {
+      return <RenderNoData content="No tag data yet" />;
+    }
+
+    return (
+      <div>
+        <PodBrickTable
+          headerCustom={<RowsPageAndPagination total={tagList.total} />}
+          columns={tagTableColumns(fetchData)}
+          data={tableData}
+          footerCustom={<RowsPageAndPagination total={tagList.total} />}
+        />
+      </div>
+    );
+  };
   return (
     <>
       <AdminHeader titlePage="Tag management" />
@@ -57,18 +79,7 @@ export default function TagPage() {
             </ButtonCustom>
           </FlexLayout>
 
-          {isLoading ? (
-            <SkeletonCustom />
-          ) : (
-            <div>
-              <PodBrickTable
-                headerCustom={<RowsPageAndPagination total={tagList.total} />}
-                columns={tagTableColumns(fetchData)}
-                data={tableData}
-                footerCustom={<RowsPageAndPagination total={tagList.total} />}
-              />
-            </div>
-          )}
+          {renderData()}
         </FlexLayout>
       </main>
 

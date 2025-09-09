@@ -2,6 +2,7 @@
 import { format } from "date-fns";
 import React from "react";
 
+import { RenderNoData } from "@/components/common/ui/RenderNoData";
 import { RowsPageAndPagination } from "@/components/common/ui/RowsPageAndPagination";
 import { SkeletonCustom } from "@/components/common/ui/SkeletonCustom";
 import { PodBrickTable } from "@/components/common/ui/TableCustom/PodBrickTable";
@@ -23,6 +24,10 @@ const CharacterList = () => {
   }));
 
   if (isLoading) return <SkeletonCustom />;
+
+  if (characterItem.rows.length === 0) {
+    return <RenderNoData content="Account has no characters" />;
+  }
 
   return (
     <PodBrickTable

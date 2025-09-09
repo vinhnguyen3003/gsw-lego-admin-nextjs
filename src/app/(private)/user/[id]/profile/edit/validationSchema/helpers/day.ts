@@ -19,6 +19,14 @@ export const validateDateOfBirth = (
   const year = Number(val.year);
   const date = new Date(year, month - 1, day);
 
+  if (!day || !month || !year) {
+    ctx.addIssue({
+      code: "custom",
+      message: "Please provide a complete date of birth (day, month, year).",
+    });
+    return;
+  }
+
   if (year < 1940) {
     ctx.addIssue({
       code: "custom",

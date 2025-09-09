@@ -32,12 +32,16 @@ export const PobBrickPagination = (props: Props) => {
           className={cn(currentPage <= 1 ? "text-neutral-300" : "text-black")}
         />
       }
-      backLink={urlQueryParams(
-        searchParams,
-        pathname,
-        "offset",
-        Math.max(currentPage - 1, 1).toString(),
-      )}
+      backLink={
+        currentPage <= 1
+          ? undefined
+          : urlQueryParams(
+              searchParams,
+              pathname,
+              "offset",
+              Math.max(currentPage - 1, 1).toString(),
+            )
+      }
       classNameIconPrevious={cn(
         "aspect-square rounded-full",
         "h-8 w-8",
@@ -55,7 +59,7 @@ export const PobBrickPagination = (props: Props) => {
       itemLink={(page: number) =>
         urlQueryParams(searchParams, pathname, "offset", page.toString())
       }
-      classNamePageActive="bg-primary text-black"
+      classNamePageActive="bg-primary text-black hover:bg-primary"
       iconNext={
         <ChevronRightIcon
           className={cn(
@@ -63,12 +67,16 @@ export const PobBrickPagination = (props: Props) => {
           )}
         />
       }
-      nextLink={urlQueryParams(
-        searchParams,
-        pathname,
-        "offset",
-        Math.max(currentPage + 1, 1).toString(),
-      )}
+      nextLink={
+        currentPage >= totalPages
+          ? undefined
+          : urlQueryParams(
+              searchParams,
+              pathname,
+              "offset",
+              Math.max(currentPage + 1, 1).toString(),
+            )
+      }
       classNameIconNext={cn(
         "aspect-square rounded-full",
         "h-8 w-8",
