@@ -28,8 +28,6 @@ export const ProfileForm = (props: Props) => {
     formState: { errors },
   } = form;
 
-  console.log(errors);
-
   return (
     <FormGroup
       title="Basic Info"
