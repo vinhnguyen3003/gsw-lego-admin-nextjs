@@ -19,10 +19,6 @@ export const validateDateOfBirth = (
   const year = Number(val.year);
   const date = new Date(year, month - 1, day);
 
-  if (!day && !month && !year) {
-    return;
-  }
-
   if (!day || !month || !year) {
     ctx.addIssue({
       code: "custom",
