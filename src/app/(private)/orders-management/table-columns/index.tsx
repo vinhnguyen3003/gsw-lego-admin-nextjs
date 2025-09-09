@@ -12,10 +12,11 @@ import ViewDetailButton from "../components/OrdersTable/components/ViewDetailBut
 import { getStatusClassName } from "../helpers";
 
 export const orderTableColumns: Column[] = [
-  { title: "Order ID", value: "name" },
+  { title: "Order ID", value: "name", cellClassName: "p-2" },
   {
     title: "Date",
     value: "createdAt",
+    cellClassName: "p-2",
     render: (_, row: OrderItemResponse) => (
       <span>
         {format(new Date(row.createdAt), FORMAT_SLASH_HH_MM_DD_MM_YYYY)}
@@ -25,11 +26,13 @@ export const orderTableColumns: Column[] = [
   {
     title: "Customer",
     value: "customer",
+    cellClassName: "p-2",
     render: (_, row: OrderItemResponse) => <CustomerDropdown data={row} />,
   },
   {
     title: "Total",
     value: "total",
+    cellClassName: "p-2",
     render: (_, row: OrderItemResponse) => (
       <span>
         {row.totalPrice.amount} {row.totalPrice.currencyCode}
@@ -39,6 +42,7 @@ export const orderTableColumns: Column[] = [
   {
     title: "Order Status",
     value: "status",
+    cellClassName: "p-2",
     render: (_, row: OrderItemResponse) => (
       <Badge
         className={cn(getStatusClassName(row.status), "rounded-sm capitalize")}
@@ -50,6 +54,7 @@ export const orderTableColumns: Column[] = [
   {
     title: "Payment Status",
     value: "financialStatus",
+    cellClassName: "p-2",
     render: (_, row: OrderItemResponse) => (
       <Badge
         className={cn(
@@ -64,6 +69,7 @@ export const orderTableColumns: Column[] = [
   {
     title: "Fulfillment Status",
     value: "fulfillmentStatus",
+    cellClassName: "p-2",
     render: (_, row: OrderItemResponse) => (
       <Badge
         className={cn(
@@ -78,12 +84,13 @@ export const orderTableColumns: Column[] = [
   {
     title: "items",
     value: "items",
+    cellClassName: "p-2",
     render: (_, row: OrderItemResponse) => <ItemFieldDropdown data={row} />,
   },
   {
     title: "Delivery Status",
     value: "deliveryStatus",
-
+    cellClassName: "p-2",
     render: (_, row: OrderItemResponse) => (
       <Badge
         className={cn(
@@ -106,6 +113,7 @@ export const orderTableColumns: Column[] = [
   {
     title: "Actions",
     value: "actions",
+    cellClassName: "p-2",
     render: (_, row: OrderItemResponse) => <ViewDetailButton data={row} />,
   },
 ];

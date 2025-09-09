@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import { FORMAT_DASH_YYYY_MM_DD } from "@/constants/date";
+import { QUERY_PARAMS } from "@/constants/query";
 import { urlQueryParams } from "@/helpers/urlSearchParams";
 import { cn } from "@/utils";
 
@@ -30,8 +31,8 @@ export const DateRangePicker = (props: DateRangePickerProps) => {
   const pathname = usePathname();
 
   const searchParams = useSearchParams();
-  const fromDateParams = searchParams.get("fromDate");
-  const toDateParams = searchParams.get("toDate");
+  const fromDateParams = searchParams.get(QUERY_PARAMS.FROM_DATE);
+  const toDateParams = searchParams.get(QUERY_PARAMS.TO_DATE);
 
   const convertFromDateParams: Date | undefined =
     convertDateParams(fromDateParams);

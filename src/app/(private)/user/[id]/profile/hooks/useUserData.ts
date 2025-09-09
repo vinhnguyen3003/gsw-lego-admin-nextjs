@@ -17,6 +17,7 @@ const initialValues: UserDetailResponse = {
     email: "",
     status: USER_STATUS.ACTIVE,
     country: "VN",
+    location: "",
   },
 };
 

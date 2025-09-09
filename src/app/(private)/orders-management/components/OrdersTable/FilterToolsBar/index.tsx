@@ -60,7 +60,7 @@ export const FilterToolsBar = () => {
       ))}
       <div className="flex flex-1 items-center justify-end gap-2">
         <FilterSearchButton />
-        <DateRangePicker gap="gap-2" width="w-[408px]" />
+        <DateRangePicker gap="gap-2" width="w-fit" />
         {/* <FilterSortButton value={sortByValue} onChange={handleChangeSortBy} /> */}
       </div>
     </div>

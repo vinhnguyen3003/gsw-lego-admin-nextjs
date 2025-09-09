@@ -10,6 +10,7 @@ export interface UserInfoPayLoad {
   firstName?: string;
   birthdate?: string;
   country?: string;
+  location?: string;
 }
 
 export interface GetAllCharacterByUserIdParams extends TableSearchParams {

@@ -2,23 +2,22 @@ import {
   DeliveryStatus,
   FinancialStatus,
   FulfillmentStatus,
-  OrderStatus,
 } from "@/types/orders/orders.type";
 
 export const filterTools = [
-  {
-    label: "Order",
-    params: "order",
-    items: [
-      { id: OrderStatus.SUBMITTED, label: "Submitted" },
-      { id: OrderStatus.ORDER_CREATED, label: "Order created" },
-      { id: OrderStatus.SHOPIFY_PROCESSING, label: "Shopify processing" },
-      { id: OrderStatus.FAILED, label: "Failed" },
-    ],
-  },
+  // {
+  //   label: "Order",
+  //   params: "order",
+  //   items: [
+  //     { id: OrderStatus.SUBMITTED, label: "Submitted" },
+  //     { id: OrderStatus.ORDER_CREATED, label: "Order created" },
+  //     { id: OrderStatus.SHOPIFY_PROCESSING, label: "Shopify processing" },
+  //     { id: OrderStatus.FAILED, label: "Failed" },
+  //   ],
+  // },
   {
     label: "Payment",
-    params: "payment",
+    params: "financialStatus",
     items: [
       { id: FinancialStatus.AUTHORIZED, label: "Authorized" },
       { id: FinancialStatus.EXPIRED, label: "Expired" },
@@ -32,7 +31,7 @@ export const filterTools = [
   },
   {
     label: "Fulfillment",
-    params: "fulfillment",
+    params: "fulfillmentStatus",
     items: [
       { id: FulfillmentStatus.FULFILLED, label: "Fulfilled" },
       { id: FulfillmentStatus.UNFULFILLED, label: "Unfulfilled" },
@@ -51,7 +50,7 @@ export const filterTools = [
   },
   {
     label: "Delivery",
-    params: "delivery",
+    params: "deliveryStatus",
     items: [
       { id: DeliveryStatus.IN_TRANSIT, label: "In transit" },
       { id: DeliveryStatus.OUT_FOR_DELIVERY, label: "Out for delivery" },

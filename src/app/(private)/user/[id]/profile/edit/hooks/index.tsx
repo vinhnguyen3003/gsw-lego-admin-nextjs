@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format, getDate, getMonth, getYear } from "date-fns";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -18,6 +18,8 @@ import { editProfileFormSchema } from "../validationSchema";
 
 export const useEditProfile = () => {
   const { userDetailData, isLoading } = useUserData();
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<EditProfileFormDTO>({
     resolver: zodResolver(editProfileFormSchema),
@@ -40,13 +42,14 @@ export const useEditProfile = () => {
     setValue("username", user.username);
     setValue("email", user.email);
     setValue("country", user.country ?? "VN");
+    setValue("location", user.location ?? "VN");
     setValue("dateOfBirth.day", String(getDate(convertBirthdate)));
     setValue("dateOfBirth.month", String(getMonth(convertBirthdate) + 1));
     setValue("dateOfBirth.year", String(getYear(convertBirthdate)));
   }, [userDetailData, form]);
 
   const onSubmit = async () => {
-    const { firstName, lastName, dateOfBirth, country } = getValues();
+    const { firstName, lastName, dateOfBirth, country, location } = getValues();
     const birthdateObject = new Date(
       Number(dateOfBirth.year),
       Number(dateOfBirth.month) - 1,
@@ -60,9 +63,12 @@ export const useEditProfile = () => {
       lastName,
       birthdate: formattedBirthdate,
       country,
+      location,
     };
 
     try {
+      setIsSubmitting(true);
+
       const response = await updateUserInfo(
         userDetailData.user.id,
         dataFormPayload,
@@ -77,8 +83,10 @@ export const useEditProfile = () => {
     } catch (error) {
       const errorMessage = handleAxiosError(error);
       toast.error(errorMessage);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
-  return { form, onSubmit, isLoading };
+  return { form, onSubmit, isLoading, isSubmitting };
 };

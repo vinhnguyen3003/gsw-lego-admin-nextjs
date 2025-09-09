@@ -10,7 +10,7 @@ export interface EditProfileFormDTO {
   lastName: string;
   username: string;
   email: string;
-  // location: string;
+  location: string;
   country: string;
   dateOfBirth: {
     day: string;
@@ -30,6 +30,7 @@ export const editProfileDefaultValues: EditProfileFormDTO = {
   username: "",
   email: "",
   country: "VN",
+  location: "",
 };
 
 export const useProfileViewForm = () => {
@@ -56,6 +57,7 @@ export const useProfileViewForm = () => {
     setValue("username", user.username);
     setValue("email", user.email);
     setValue("country", user.country ?? "VN");
+    setValue("location", user.location ?? "");
     setValue("dateOfBirth.day", String(getDate(convertBirthdate)));
     setValue("dateOfBirth.month", String(getMonth(convertBirthdate) + 1));
     setValue("dateOfBirth.year", String(getYear(convertBirthdate)));

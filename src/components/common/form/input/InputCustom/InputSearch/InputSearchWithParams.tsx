@@ -2,6 +2,8 @@ import { debounce } from "lodash-es";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChangeEvent, useCallback, useMemo, useState } from "react";
 
+import { QUERY_PARAMS } from "@/constants/query";
+
 import { InputSearch } from ".";
 
 interface InputSearchWithParamsProps {
@@ -14,7 +16,7 @@ export const InputSearchWithParams = (props: InputSearchWithParamsProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const searchParamsValue = searchParams.get("keyword");
+  const searchParamsValue = searchParams.get(QUERY_PARAMS.KEYWORD);
 
   const [keyword, setKeyword] = useState<string>(searchParamsValue || "");
 
@@ -22,11 +24,11 @@ export const InputSearchWithParams = (props: InputSearchWithParamsProps) => {
     (value: string) => {
       const params = new URLSearchParams(searchParams.toString());
       if (value) {
-        params.set("keyword", value);
-        params.delete("offset");
-        params.delete("rows");
-        params.delete("fromDate");
-        params.delete("toDate");
+        params.set(QUERY_PARAMS.KEYWORD, value);
+        params.delete(QUERY_PARAMS.OFFSET);
+        params.delete(QUERY_PARAMS.ROWS);
+        params.delete(QUERY_PARAMS.FROM_DATE);
+        params.delete(QUERY_PARAMS.TO_DATE);
 
         if (queryParamToClear) {
           if (Array.isArray(queryParamToClear)) {

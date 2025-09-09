@@ -10,7 +10,7 @@ import { Form } from "@/components/ui/Form";
 import { useLogin } from "../hooks";
 
 export const LoginForm = () => {
-  const { form, onSubmit } = useLogin();
+  const { form, onSubmit, loading } = useLogin();
 
   const { control, handleSubmit } = form;
 
@@ -37,7 +37,12 @@ export const LoginForm = () => {
           }}
         />
 
-        <ButtonCustom variant="default" type="submit">
+        <ButtonCustom
+          variant="default"
+          type="submit"
+          disabled={loading}
+          loading={loading}
+        >
           <p className="text-base font-semibold text-black">Sign in</p>
         </ButtonCustom>
       </form>

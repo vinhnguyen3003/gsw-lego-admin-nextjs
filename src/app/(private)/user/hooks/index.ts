@@ -6,6 +6,7 @@ import {
   DEFAULT_PAGE_SIZE,
   DEFAULT_PAGINATION_RESPONSE,
 } from "@/constants/common";
+import { QUERY_PARAMS } from "@/constants/query";
 import { handleAxiosError } from "@/helpers/axios";
 import { getAllUsers } from "@/services/user/userHandlers";
 import { GetAllUsersParams } from "@/types/user/user.payload";
@@ -25,8 +26,8 @@ export const useGetAllUser = () => {
       try {
         const queryParams = Object.fromEntries(searchParams.entries());
 
-        const offsetParam = searchParams.get("offset");
-        const rowsParam = searchParams.get("rows");
+        const offsetParam = searchParams.get(QUERY_PARAMS.OFFSET);
+        const rowsParam = searchParams.get(QUERY_PARAMS.ROWS);
 
         const offset = offsetParam
           ? (Number(offsetParam) - 1) * (Number(rowsParam) || DEFAULT_PAGE_SIZE)

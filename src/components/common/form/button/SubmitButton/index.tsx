@@ -12,17 +12,24 @@ interface Props
   title: string;
   classNameWrapper?: string;
   classNameText?: string;
+  isLoading?: boolean;
 }
 
 export const SubmitButton = (props: Props) => {
   const {
     title,
     classNameWrapper,
+    isLoading,
     classNameText = "text-base font-semibold text-black",
     ...rest
   } = props;
   return (
-    <ButtonCustom className={cn(classNameWrapper)} {...rest}>
+    <ButtonCustom
+      className={cn(classNameWrapper)}
+      loading={isLoading}
+      disabled={isLoading}
+      {...rest}
+    >
       <p className={classNameText}>{title}</p>
     </ButtonCustom>
   );

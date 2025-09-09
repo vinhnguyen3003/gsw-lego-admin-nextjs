@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { ORDER_QUERY_PARAMS } from "@/constants/order";
 import { handleAxiosError } from "@/helpers/axios";
 import { getOrderStats } from "@/services/orders/orderHandlers";
 import { DefaultTableParams } from "@/types/common";
@@ -19,8 +20,8 @@ const DEFAULT_STATS: OrderStatsResponse = {
 export const useGetOrderStats = () => {
   const [stats, setStats] = useState<OrderStatsResponse>(DEFAULT_STATS);
   const searchParams = useSearchParams();
-  const fromDateStats = searchParams.get("fromDateStats");
-  const toDateStats = searchParams.get("toDateStats");
+  const fromDateStats = searchParams.get(ORDER_QUERY_PARAMS.FROM_DATE_STATS);
+  const toDateStats = searchParams.get(ORDER_QUERY_PARAMS.TO_DATE_STATS);
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
 

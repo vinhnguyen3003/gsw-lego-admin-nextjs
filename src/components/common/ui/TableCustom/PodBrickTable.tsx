@@ -18,6 +18,7 @@ export const PodBrickTable = <T extends Record<string, any>>(
     classNameBody,
     classNameFooter,
     classNameHead,
+    classNameCellHeader,
     renderFooter,
     classNameTableWrapper,
     headerCustom,
@@ -29,6 +30,7 @@ export const PodBrickTable = <T extends Record<string, any>>(
       columns={columns}
       data={data}
       classNameHead={cn(classNameHead, "!border-b-0 bg-neutral-100")}
+      classNameCellHeader={classNameCellHeader}
       classNameBody={cn(classNameBody, "border-neutral-100 bg-white")}
       classNameFooter={cn(classNameFooter, "border-t-neutral-50 bg-white")}
       renderFooter={renderFooter}

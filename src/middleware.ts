@@ -8,6 +8,12 @@ import {
 } from "@/constants/auth";
 import { PAGE_LINKS } from "@/constants/common";
 import { checkTokenExpired, decrypt } from "@/utils/auth";
+// Authentication check function
+async function isAuthenticated(token: string | undefined): Promise<boolean> {
+  if (!token) return false;
+  const user = await decrypt(token as string);
+  return Boolean(user) && !checkTokenExpired(user);
+}
 import { cleanPath as normalizePath } from "@/utils/pathname";
 
 export async function middleware(request: NextRequest) {
@@ -15,35 +21,29 @@ export async function middleware(request: NextRequest) {
   // Normalize path (remove leading /)
   const cleanPath = normalizePath(pathname, { stripLeadingSlash: true });
 
-  // Get access token and check authentication status
+  // Get access token
   const token = await getCookie(ACCESS_TOKEN, { req: request });
-  const user = await decrypt(token as string);
-  const isAuthenticated = Boolean(user) && !checkTokenExpired(user);
-
-  // If accessing root '/', redirect based on authentication status
-  if (pathname === "/") {
-    if (isAuthenticated) {
-      return NextResponse.redirect(
-        new URL(`/${PAGE_LINKS.users}`, request.url),
-      );
-    } else {
+  const authenticated = await isAuthenticated(token as string);
+  // If not authenticated, handle redirect for special cases
+  if (!authenticated) {
+    if (PROTECTED_ROUTES.includes(cleanPath) || pathname === "/") {
       return NextResponse.redirect(
         new URL(`/${PAGE_LINKS.login}`, request.url),
       );
     }
+    return NextResponse.next();
   }
 
-  // If on a public route and already logged in => redirect to dashboard
-  if (PUBLIC_ROUTES.includes(cleanPath) && isAuthenticated) {
+  // If authenticated
+  // Accessing root => redirect to dashboard
+  if (pathname === "/") {
     return NextResponse.redirect(new URL(`/${PAGE_LINKS.users}`, request.url));
   }
-
-  // If on a protected route and not logged in => redirect to login
-  if (PROTECTED_ROUTES.includes(cleanPath) && !isAuthenticated) {
-    return NextResponse.redirect(new URL(`/${PAGE_LINKS.login}`, request.url));
+  // Accessing public route while logged in => redirect to dashboard
+  if (PUBLIC_ROUTES.includes(cleanPath)) {
+    return NextResponse.redirect(new URL(`/${PAGE_LINKS.users}`, request.url));
   }
-
-  // Allow normal access
+  // Accessing protected route while logged in => allow access
   return NextResponse.next();
 }
 

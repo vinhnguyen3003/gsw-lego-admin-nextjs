@@ -4,6 +4,7 @@ import { UseFormReturn } from "react-hook-form";
 import { FormInputText } from "@/components/common/form/input/FormInput";
 import { FormDateOfBirthCustom } from "@/components/common/form/input/FormInput/FormDateOfBirth";
 import { FormSelectCountry } from "@/components/common/form/select/FormSelect/FormSelectCountry";
+import { FormTextarea } from "@/components/common/form/textarea/FormTextarea";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormFieldGroup } from "@/components/common/ui/FormFieldGroup";
 import { FormGroup } from "@/components/common/ui/FormGroup";
@@ -91,21 +92,20 @@ export const ProfileForm = (props: Props) => {
             title="Geographic Information"
             renderFields={
               <FlexLayout direction="column" gap="gap-4">
-                {/* <FormInputText
-                  control={control}
-                  name="location"
-                  label="Location"
-                  inputProps={{
-                    placeholder: "Type here....",
-                    disabled: true,
-                  }}
-                /> */}
-
                 <FormSelectCountry
                   control={control}
                   name="country"
                   label="Country"
                   disabled={disabled}
+                />
+                <FormTextarea
+                  name="location"
+                  control={control}
+                  label="Location"
+                  textareaProps={{
+                    placeholder: "Type here....",
+                    disabled,
+                  }}
                 />
               </FlexLayout>
             }

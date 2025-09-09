@@ -1,4 +1,5 @@
 import { VariantProps } from "class-variance-authority";
+import { Loader2Icon } from "lucide-react";
 import { ComponentProps, ReactNode } from "react";
 
 import { Button, buttonVariants } from "@/components/ui/Button";
@@ -12,6 +13,7 @@ export interface Props
   width?: string;
   bgColor?: string;
   transition?: string;
+  loading?: boolean;
   prefixIcon?: ReactNode;
   suffixIcon?: ReactNode;
 }
@@ -23,6 +25,7 @@ export const ButtonCustom = (props: Props) => {
     height = "h-[44px]",
     width,
     bgColor,
+    loading,
     prefixIcon,
     suffixIcon,
     transition = "transition-all duration-300 hover:scale-[1.02]",
@@ -33,17 +36,23 @@ export const ButtonCustom = (props: Props) => {
       className={cn(
         "w-full cursor-pointer p-3",
         "flex items-center",
-        className,
         height,
         width,
         bgColor,
         transition,
+        className,
       )}
       {...rest}
     >
-      {prefixIcon}
-      {children}
-      {suffixIcon}
+      {loading ? (
+        <Loader2Icon className="animate-spin" />
+      ) : (
+        <>
+          {prefixIcon}
+          {children}
+          {suffixIcon}
+        </>
+      )}
     </Button>
   );
 };

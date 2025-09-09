@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { ButtonCustom } from "@/components/common/form/button";
 import { InputSearchWithParams } from "@/components/common/form/input/InputCustom/InputSearch/InputSearchWithParams";
+import { QUERY_PARAMS } from "@/constants/query";
 
 export const FilterSearchButton = () => {
   const searchParams = useSearchParams();
@@ -17,7 +18,7 @@ export const FilterSearchButton = () => {
     }
 
     const params = new URLSearchParams(searchParams.toString());
-    params.delete("keyword");
+    params.delete(QUERY_PARAMS.KEYWORD);
     router.replace(`${window.location.pathname}?${params.toString()}`);
     setIsShowSearchInput(false);
   };
@@ -26,7 +27,12 @@ export const FilterSearchButton = () => {
     return (
       <div className="flex items-center gap-2">
         <InputSearchWithParams
-          queryParamToClear={["payment", "delivery", "fulfillment", "order"]}
+          queryParamToClear={[
+            "financialStatus",
+            "delivery",
+            "fulfillment",
+            "order",
+          ]}
         />
         <ButtonCustom
           className="w-fit"
@@ -40,7 +46,7 @@ export const FilterSearchButton = () => {
 
   return (
     <ButtonCustom
-      className="bg-neutral-white h-12 w-[54px] border-neutral-200 shadow-xs"
+      className="bg-neutral-white h-12 w-[54px] border-neutral-100"
       variant="outline"
       onClick={handleToggleSearchInput}
     >
