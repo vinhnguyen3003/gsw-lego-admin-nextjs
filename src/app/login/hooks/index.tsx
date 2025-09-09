@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { setCookie } from "cookies-next/client";
 import { useRouter } from "next/navigation";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -20,6 +20,8 @@ export const useLogin = () => {
 
   const { state, dispatch } = useContext(AppContext);
 
+  const [loading, setLoading] = useState(false);
+
   const form = useForm<LoginFormPayload>({
     resolver: zodResolver(userFormSchema),
     mode: "onChange",
@@ -31,6 +33,8 @@ export const useLogin = () => {
 
   const onSubmit = async (data: LoginFormPayload) => {
     try {
+      setLoading(true);
+
       const response: ApiResponse<AuthResponse> =
         await signInWithCredentialHandlers(data);
 
@@ -54,7 +58,9 @@ export const useLogin = () => {
       router.push("/user");
     } catch (error) {
       toast.error(handleAxiosError(error));
+    } finally {
+      setLoading(false);
     }
   };
-  return { form, onSubmit };
+  return { form, onSubmit, loading };
 };
