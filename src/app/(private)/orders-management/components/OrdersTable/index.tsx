@@ -19,6 +19,7 @@ export const OrderTable = () => {
       data={orders.rows}
       classNameTableWrapper="rounded-none"
       classNameHead="!border-b-0 !bg-info-50"
+      classNameCellHeader="text-sm p-4"
       classNameBody="!bg-neutral-white hover:!bg-neutral-50"
       classNameFooter="border-t-neutral-50 bg-neutral-white"
       headerCustom={

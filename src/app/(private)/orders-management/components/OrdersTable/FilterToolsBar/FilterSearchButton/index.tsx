@@ -46,7 +46,7 @@ export const FilterSearchButton = () => {
 
   return (
     <ButtonCustom
-      className="bg-neutral-white h-12 w-[54px] border-neutral-200 shadow-xs"
+      className="bg-neutral-white h-12 w-[54px] border-neutral-100"
       variant="outline"
       onClick={handleToggleSearchInput}
     >
