@@ -18,7 +18,7 @@ export const filterTools = [
   },
   {
     label: "Payment",
-    params: "payment",
+    params: "financialStatus",
     items: [
       { id: FinancialStatus.AUTHORIZED, label: "Authorized" },
       { id: FinancialStatus.EXPIRED, label: "Expired" },
@@ -32,7 +32,7 @@ export const filterTools = [
   },
   {
     label: "Fulfillment",
-    params: "fulfillment",
+    params: "fulfillmentStatus",
     items: [
       { id: FulfillmentStatus.FULFILLED, label: "Fulfilled" },
       { id: FulfillmentStatus.UNFULFILLED, label: "Unfulfilled" },
@@ -51,7 +51,7 @@ export const filterTools = [
   },
   {
     label: "Delivery",
-    params: "delivery",
+    params: "deliveryStatus",
     items: [
       { id: DeliveryStatus.IN_TRANSIT, label: "In transit" },
       { id: DeliveryStatus.OUT_FOR_DELIVERY, label: "Out for delivery" },

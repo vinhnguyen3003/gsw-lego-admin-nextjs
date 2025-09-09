@@ -1,6 +1,8 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
 
+import { DEFAULT_PAGE_SIZE } from "@/constants/common";
+import { QUERY_PARAMS } from "@/constants/query";
 import { urlQueryParams } from "@/helpers/urlSearchParams";
 import { cn } from "@/utils";
 
@@ -15,8 +17,9 @@ export const PobBrickPagination = (props: Props) => {
 
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const currentPage = Number(searchParams.get("offset")) || 1;
-  const limit = Number(searchParams.get("rows")) || 10;
+  const currentPage = Number(searchParams.get(QUERY_PARAMS.OFFSET)) || 1;
+  const limit =
+    Number(searchParams.get(QUERY_PARAMS.ROWS)) || DEFAULT_PAGE_SIZE;
 
   const totalPages = Math.ceil(total / limit);
 
