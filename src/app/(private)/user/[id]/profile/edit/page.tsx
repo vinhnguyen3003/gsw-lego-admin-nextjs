@@ -15,7 +15,7 @@ export default function EditProfileDetail() {
 
   const { id } = useParams();
 
-  const { form, onSubmit, isLoading } = useEditProfile();
+  const { form, onSubmit, isLoading, isSubmitting } = useEditProfile();
   const { handleSubmit } = form;
 
   const handleCancel = () => {
@@ -38,7 +38,11 @@ export default function EditProfileDetail() {
                     onClick={handleCancel}
                     type="button"
                   />
-                  <SubmitButton title="Save" type="submit" />
+                  <SubmitButton
+                    title="Save"
+                    type="submit"
+                    isLoading={isSubmitting}
+                  />
                 </div>
               }
             />
