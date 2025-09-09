@@ -1,8 +1,8 @@
-import { getDate, getMonth, getYear } from "date-fns";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
+import { handleSetBirthday } from "../helpers/day";
 import { useUserData } from "./useUserData";
 
 export interface EditProfileFormDTO {
@@ -50,17 +50,13 @@ export const useProfileViewForm = () => {
 
     const { setValue } = form;
 
-    const convertBirthdate = new Date(String(user.birthdate));
-
     setValue("firstName", user.firstName ?? "");
     setValue("lastName", user.lastName ?? "");
     setValue("username", user.username);
     setValue("email", user.email);
     setValue("country", user.country ?? "VN");
     setValue("location", user.location ?? "");
-    setValue("dateOfBirth.day", String(getDate(convertBirthdate)));
-    setValue("dateOfBirth.month", String(getMonth(convertBirthdate) + 1));
-    setValue("dateOfBirth.year", String(getYear(convertBirthdate)));
+    handleSetBirthday(user.birthdate || "", setValue);
   }, [userDetailData, form]);
 
   const onSubmit = () => {

@@ -56,7 +56,7 @@ export const useGetOrders = () => {
           // optional timeframe + sort
           fromDate: queryParams.fromDate || undefined,
           toDate: queryParams.toDate || undefined,
-          sort: (queryParams.sort as SORT_DIRECTIONS) || undefined,
+          sort: SORT_DIRECTIONS.DESC,
         } as OrderListPayload;
 
         const response = await getOrders(payload);

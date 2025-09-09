@@ -17,6 +17,7 @@ export interface Column<T = any> {
   value: string;
   className?: string;
   cellClassName?: string;
+  headClassName?: string;
   // eslint-disable-next-line no-unused-vars
   render?: (value: any, row: T) => ReactNode;
 }
@@ -63,6 +64,7 @@ export const DataTable = <T extends Record<string, any>>(
               className={cn(
                 "p-6 text-center text-base font-medium",
                 classNameCellHeader,
+                col.headClassName,
               )}
             >
               {col.title}
@@ -92,13 +94,15 @@ export const DataTable = <T extends Record<string, any>>(
       }
       tableFooter={
         <>
-          <TableFooter className={classNameFooter}>
-            <TableRow>
-              <TableCell colSpan={columns.length} className="w-full">
-                {renderFooter}
-              </TableCell>
-            </TableRow>
-          </TableFooter>
+          {renderFooter && (
+            <TableFooter className={classNameFooter}>
+              <TableRow>
+                <TableCell colSpan={columns.length} className="w-full">
+                  {renderFooter}
+                </TableCell>
+              </TableRow>
+            </TableFooter>
+          )}
         </>
       }
     />

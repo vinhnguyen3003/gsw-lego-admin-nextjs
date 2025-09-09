@@ -1,3 +1,5 @@
+"use client";
+
 import { ReactNode } from "react";
 import { UseFormReturn } from "react-hook-form";
 
@@ -8,6 +10,7 @@ import { FormTextarea } from "@/components/common/form/textarea/FormTextarea";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 import { FormFieldGroup } from "@/components/common/ui/FormFieldGroup";
 import { FormGroup } from "@/components/common/ui/FormGroup";
+import { cn } from "@/utils";
 
 import { EditProfileFormDTO } from "../hooks/useProfileViewForm";
 
@@ -20,7 +23,12 @@ interface Props {
 export const ProfileForm = (props: Props) => {
   const { form, disabled = false, renderButtonForm } = props;
 
-  const { control } = form;
+  const {
+    control,
+    formState: { errors },
+  } = form;
+
+  console.log(errors);
 
   return (
     <FormGroup
@@ -39,6 +47,9 @@ export const ProfileForm = (props: Props) => {
                     inputProps={{
                       placeholder: "Type here....",
                       disabled,
+                      classNameWrapper: cn(
+                        errors["lastName"]?.message ? "mb-7" : "",
+                      ),
                     }}
                   />
                   <FormInputText
@@ -48,6 +59,9 @@ export const ProfileForm = (props: Props) => {
                     inputProps={{
                       placeholder: "Type here....",
                       disabled,
+                      classNameWrapper: cn(
+                        errors["firstName"]?.message ? "mb-7" : "",
+                      ),
                     }}
                   />
                 </div>
