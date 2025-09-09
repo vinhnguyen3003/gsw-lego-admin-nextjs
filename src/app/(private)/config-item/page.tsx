@@ -16,24 +16,8 @@ import { ResponseItemType } from "@/types/items/items.type";
 import { CreateConfigItem } from "./components/CreateConfigItem";
 import { EditConfigItem } from "./components/EditConfigItem";
 import ProductCard from "./components/ProductThumbnail/ProductCard";
+import { defaultCharacterPartDetail } from "./constants";
 import { useGetAllItems } from "./hooks/useGetAllItems";
-
-export const defaultCharacterPartDetail = {
-  _id: "",
-  categoryId: "",
-  image: {
-    display: "",
-    thumbnail: "",
-  },
-  metadata: {
-    i18n: {
-      en: "",
-      vi: "",
-    },
-  },
-  name: "",
-  tagIds: [],
-};
 
 export default function ConfigItem() {
   const [isOpenCreateModal, setIsOpenCreateModal] = useState<boolean>(false);

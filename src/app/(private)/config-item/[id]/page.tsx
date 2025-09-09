@@ -17,10 +17,10 @@ import { ResponseItemType } from "@/types/items/items.type";
 import { CreateConfigItem } from "../components/CreateConfigItem";
 import { EditConfigItem } from "../components/EditConfigItem";
 import ProductCard from "../components/ProductThumbnail/ProductCard";
+import { defaultCharacterPartDetail } from "../constants";
 import { useGetAllItems } from "../hooks/useGetAllItems";
-import { defaultCharacterPartDetail } from "../page";
 
-export default function ConfigItem() {
+export default function ConfigItemByCategory() {
   const { id }: { id: string } = useParams();
 
   const [isOpenCreateModal, setIsOpenCreateModal] = useState<boolean>(false);
