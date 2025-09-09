@@ -1,7 +1,6 @@
-import { ComponentProps, ReactNode } from "react";
+import { ComponentProps } from "react";
 import {
   Control,
-  ControllerRenderProps,
   FieldPath,
   FieldPathValue,
   FieldValues,
@@ -25,10 +24,6 @@ export interface PropsFormTextarea<T extends FieldValues> {
   labelClassName?: string;
   messageClassName?: string;
   defaultValue?: FieldPathValue<T, FieldPath<T>>;
-  children?:
-    | ReactNode
-    // eslint-disable-next-line no-unused-vars
-    | ((field: ControllerRenderProps<T, FieldPath<T>>) => ReactNode);
 }
 
 export interface TextareaFormProps<T extends FieldValues>
@@ -46,7 +41,6 @@ export const FormTextarea = <T extends FieldValues>(
     labelClassName,
     messageClassName,
     defaultValue,
-    children,
     textareaProps,
   } = props;
 
@@ -68,9 +62,7 @@ export const FormTextarea = <T extends FieldValues>(
             </FormLabel>
           )}
           <FormControl>
-            {typeof children === "function"
-              ? children(field)
-              : (children ?? <TextareaCustom {...field} {...textareaProps} />)}
+            <TextareaCustom {...field} {...textareaProps} />
           </FormControl>
           <FormMessage className={messageClassName} />
         </FormItem>

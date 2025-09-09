@@ -1,24 +1,15 @@
-import { ComponentProps, ReactNode } from "react";
+import { ComponentProps } from "react";
 
 import { Textarea } from "@/components/ui/Textarea";
 import { cn } from "@/utils";
 
 export interface TextareaCustomProps extends ComponentProps<"textarea"> {
   classNameWrapper?: string;
-  classNameInput?: string;
-  prefixIcon?: ReactNode;
-  suffixIcon?: ReactNode;
+  classNameTextArea?: string;
 }
 
 export const TextareaCustom = (props: TextareaCustomProps) => {
-  const {
-    classNameWrapper,
-    prefixIcon,
-    suffixIcon,
-    classNameInput,
-    disabled,
-    ...rest
-  } = props;
+  const { classNameWrapper, classNameTextArea, disabled, ...rest } = props;
   return (
     <div
       className={cn(
@@ -32,11 +23,7 @@ export const TextareaCustom = (props: TextareaCustomProps) => {
         disabled ? "cursor-not-allowed border-0 bg-neutral-50" : "bg-white",
       )}
     >
-      {prefixIcon}
-
-      <Textarea className={classNameInput} disabled={disabled} {...rest} />
-
-      {suffixIcon}
+      <Textarea className={classNameTextArea} disabled={disabled} {...rest} />
     </div>
   );
 };
