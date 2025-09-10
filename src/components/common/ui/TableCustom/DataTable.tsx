@@ -20,6 +20,7 @@ export interface Column<T = any> {
   headClassName?: string;
   // eslint-disable-next-line no-unused-vars
   render?: (value: any, row: T) => ReactNode;
+  renderHeadCustom?: ReactNode;
 }
 
 export interface TableCustomProps<T> {
@@ -67,7 +68,7 @@ export const DataTable = <T extends Record<string, any>>(
                 col.headClassName,
               )}
             >
-              {col.title}
+              {col.renderHeadCustom ? col.renderHeadCustom : col.title}
             </TableHead>
           ))}
         </TableRow>
