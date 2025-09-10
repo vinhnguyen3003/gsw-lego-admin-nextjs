@@ -26,6 +26,8 @@ export const CustomerDropdown = (props: CustomerDropdownProps) => {
 
   const customerName = `${firstName} ${lastName}`;
 
+  if (shippingAddress === null) return <></>;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
