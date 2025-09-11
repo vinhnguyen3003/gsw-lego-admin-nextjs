@@ -75,9 +75,8 @@ export const orderTableColumns: Column[] = [
       const isShopifyProcessing = row.status === OrderStatus.SHOPIFY_PROCESSING;
 
       if (
+        row.status === OrderStatus.FAILED ||
         row.status === OrderStatus.SHOPIFY_PROCESSING
-          ? OrderStatus.SHOPIFY_PROCESSING
-          : OrderStatus.FAILED
       ) {
         return (
           <Badge

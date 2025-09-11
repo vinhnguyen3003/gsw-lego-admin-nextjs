@@ -5,6 +5,7 @@ import { ImageWithLoader } from "@/components/common/ui/ImageCustom/ImageWithLoa
 import { GetAllCategoryResponse } from "@/types/category/category.response";
 import { CharacterType } from "@/types/user/user.type";
 
+import { defaultCharacterImage } from "../../contants";
 import { useImageBase64 } from "../../hooks/useImageBase64";
 
 interface Props {
@@ -34,13 +35,23 @@ export const RenderFullCharacterScreen = (props: Props) => {
           altImage="full character screen"
           imageCustom={
             <>
-              <ImageWithLoader
-                alt="character"
-                src={srcImage}
-                width={1024}
-                height={1024}
-                className="h-auto w-full"
-              />
+              {srcImage ? (
+                <ImageWithLoader
+                  alt="character"
+                  src={srcImage}
+                  width={1024}
+                  height={1024}
+                  className="h-auto w-full"
+                />
+              ) : (
+                <ImageWithLoader
+                  alt="character"
+                  src={defaultCharacterImage}
+                  width={1024}
+                  height={1024}
+                  className="h-auto w-full"
+                />
+              )}
             </>
           }
         />
