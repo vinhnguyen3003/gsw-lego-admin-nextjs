@@ -13,3 +13,5 @@ export const DEFAULT_CHARACTER_IMAGE: CharacterPartImagesType = {
   legs: "/legs/default_legs_0.png",
   extra_accessories: "",
 };
+
+export const defaultCharacterImage = "images/commons/default_body.png";

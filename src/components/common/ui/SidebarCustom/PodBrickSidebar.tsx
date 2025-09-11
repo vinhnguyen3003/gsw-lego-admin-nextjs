@@ -1,4 +1,4 @@
-"client";
+"use client";
 
 import { sidebarList } from "@/constants/sidebar";
 import { cn } from "@/utils";
