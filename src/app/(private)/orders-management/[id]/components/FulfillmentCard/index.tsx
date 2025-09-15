@@ -62,7 +62,8 @@ export const FulfillmentCard = (props: FulfillmentCardProps) => {
                 </div>
 
                 <div className="inline-flex h-14 flex-col items-start gap-2">
-                  <div className="font-medium">{title}</div>
+                  {/* <div className="font-medium">{title}</div> */}
+                  <div className="font-medium">Product details</div>
 
                   <Badge className="text-12-medium text-neutral-black inline-flex items-center justify-center gap-2 rounded bg-neutral-100 px-2 py-1 font-medium">
                     {variantLabel}
