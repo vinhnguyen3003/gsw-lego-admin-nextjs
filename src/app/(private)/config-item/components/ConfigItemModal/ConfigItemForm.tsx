@@ -56,7 +56,7 @@ export const ConfigItemForm = (props: Props) => {
               disabled,
             }}
           />
-          <FormInputText
+          {/* <FormInputText
             control={control}
             name="i18n.vi"
             label="VietNamese name"
@@ -65,7 +65,7 @@ export const ConfigItemForm = (props: Props) => {
               placeholder: "Type here....",
               disabled,
             }}
-          />
+          /> */}
 
           <FlexLayout direction="column" gap="gap-4">
             <Label className="text-base font-semibold">Part Selection</Label>

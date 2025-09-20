@@ -27,7 +27,7 @@ export interface CharacterPartItemFormPayload {
   tagId: string;
   i18n: {
     en: string;
-    vi: string;
+    // vi: string;
   };
 }
 
@@ -35,7 +35,7 @@ export const characterPartItemDefaultValue: CharacterPartItemFormPayload = {
   categoryId: "",
   i18n: {
     en: "",
-    vi: "",
+    // vi: "",
   },
   tagId: "",
 };
@@ -80,7 +80,8 @@ export const useCreateConfigItem = (
       setIsLoadingSubmit(true);
       const {
         categoryId,
-        i18n: { en: englishName, vi: vietnameseName },
+        // i18n: { en: englishName, vi: vietnameseName },
+        i18n: { en: englishName },
         tagId,
       } = data;
 
@@ -102,7 +103,7 @@ export const useCreateConfigItem = (
         categoryId,
         i18n: {
           en: englishName,
-          vi: vietnameseName,
+          vi: "",
         },
         image: {
           display: replaceImage[0],

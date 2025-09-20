@@ -6,7 +6,7 @@ import { ActionEdit } from "../components/ActionEdit";
 
 export const tagTableColumns = (fetchData: () => Promise<void>): Column[] => {
   return [
-    { title: "Vietnamese Name", value: "vnName" },
+    // { title: "Vietnamese Name", value: "vnName" },
     {
       title: "English Name",
       value: "enName",

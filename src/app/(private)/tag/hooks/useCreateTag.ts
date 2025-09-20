@@ -13,7 +13,7 @@ export interface TagFormPayLoad {
   categoryId: string;
   i18n: {
     en: string;
-    vi: string;
+    // vi: string;
   };
 }
 
@@ -21,7 +21,7 @@ export const tagDefaultValue: TagFormPayLoad = {
   categoryId: "",
   i18n: {
     en: "",
-    vi: "",
+    // vi: "",
   },
 };
 
@@ -41,14 +41,15 @@ export const useCreateTag = (
     try {
       const {
         categoryId,
-        i18n: { en: englishName, vi: vietnameseName },
+        // i18n: { en: englishName, vi: vietnameseName },
+        i18n: { en: englishName },
       } = data;
 
       const response = await createTag({
         categoryIds: [categoryId],
         name: slugify(englishName),
         i18n: {
-          vi: vietnameseName,
+          vi: "",
           en: englishName,
         },
       });
