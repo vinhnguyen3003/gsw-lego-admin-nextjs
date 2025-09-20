@@ -56,7 +56,7 @@ export const useEditConfigItem = (
 
     setValue("i18n", {
       en: selectedCharacterParts.metadata.i18n.en,
-      vi: selectedCharacterParts.metadata.i18n.vi,
+      // vi: selectedCharacterParts.metadata.i18n.vi,
     });
     setValue("tagId", selectedCharacterParts.tagIds[0]);
     setValue("categoryId", selectedCharacterParts.categoryId);
@@ -97,7 +97,8 @@ export const useEditConfigItem = (
       setIsLoadingSubmit(true);
       const {
         categoryId,
-        i18n: { en: englishName, vi: vietnameseName },
+        // i18n: { en: englishName, vi: vietnameseName },
+        i18n: { en: englishName },
         tagId,
       } = data;
 
@@ -107,7 +108,7 @@ export const useEditConfigItem = (
         categoryId,
         i18n: {
           en: englishName,
-          vi: vietnameseName,
+          vi: "",
         },
         image: {
           display: editImage[0],

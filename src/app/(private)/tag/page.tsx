@@ -23,7 +23,7 @@ export default function TagPage() {
 
   const tableData = tagList.rows.map((item) => ({
     _id: item._id,
-    vnName: item.metadata.i18n.vi,
+    // vnName: item.metadata.i18n.vi,
     enName: item.metadata.i18n.en,
   }));
 

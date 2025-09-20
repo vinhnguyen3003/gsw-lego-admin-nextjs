@@ -39,7 +39,7 @@ export const useEditTag = (
 
     setValue("categoryId", tagDetail.categoryIds[0]);
     setValue("i18n.en", tagDetail.metadata.i18n.en);
-    setValue("i18n.vi", tagDetail.metadata.i18n.vi);
+    // setValue("i18n.vi", tagDetail.metadata.i18n.vi);
   }, [tagDetail, setValue, categoryOptions]);
 
   const onSubmit = async () => {
@@ -50,7 +50,7 @@ export const useEditTag = (
       name: slugify(i18n.en),
       i18n: {
         en: i18n.en,
-        vi: i18n.vi,
+        vi: "",
       },
     };
 

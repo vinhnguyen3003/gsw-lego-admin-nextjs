@@ -35,7 +35,7 @@ export const TagForm = (props: Props) => {
               disabled,
             }}
           />
-          <FormInputText
+          {/* <FormInputText
             control={control}
             name="i18n.vi"
             label="VietNamese name"
@@ -44,7 +44,7 @@ export const TagForm = (props: Props) => {
               placeholder: "Type here....",
               disabled,
             }}
-          />
+          /> */}
 
           <FormSelect
             control={control}
