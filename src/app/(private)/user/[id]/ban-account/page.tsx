@@ -59,43 +59,41 @@ const BanAccountPage = () => {
   if (isLoading) return <SkeletonCustom />;
 
   return (
-    <main>
-      <Form {...form}>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <FormGroup
-            title="Ban Account"
-            description="Please confirm that you want to lock the account. The user will not be able to access the system until you unlock it."
-            renderFormFieldGroup={
-              <FlexLayout direction="column" gap="gap-6">
-                <FormInputText
-                  name="username"
-                  label="Username"
-                  control={control}
-                  inputProps={{ placeholder: "Type here....", disabled: true }}
-                />
-                <FormInputText
-                  name="email"
-                  label="Email"
-                  control={control}
-                  inputProps={{ placeholder: "Type here....", disabled: true }}
-                />
+    <Form {...form}>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <FormGroup
+          title="Ban Account"
+          description="Please confirm that you want to lock the account. The user will not be able to access the system until you unlock it."
+          renderFormFieldGroup={
+            <FlexLayout direction="column" gap="gap-6">
+              <FormInputText
+                name="username"
+                label="Username"
+                control={control}
+                inputProps={{ placeholder: "Type here....", disabled: true }}
+              />
+              <FormInputText
+                name="email"
+                label="Email"
+                control={control}
+                inputProps={{ placeholder: "Type here....", disabled: true }}
+              />
 
-                <FormCheckbox
-                  name="isBanAccount"
-                  control={control}
-                  checkboxLabel={
-                    currentStatus === USER_STATUS.SUSPENDED
-                      ? "I want to unban this account"
-                      : "I want to ban this account"
-                  }
-                />
-              </FlexLayout>
-            }
-            renderButtonForm={renderStatusButton}
-          />
-        </form>
-      </Form>
-    </main>
+              <FormCheckbox
+                name="isBanAccount"
+                control={control}
+                checkboxLabel={
+                  currentStatus === USER_STATUS.SUSPENDED
+                    ? "I want to unban this account"
+                    : "I want to ban this account"
+                }
+              />
+            </FlexLayout>
+          }
+          renderButtonForm={renderStatusButton}
+        />
+      </form>
+    </Form>
   );
 };
 

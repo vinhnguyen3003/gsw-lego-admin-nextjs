@@ -12,6 +12,7 @@ export interface UserInfoPayLoad {
   country?: string;
   location?: string;
   label?: string;
+  note?: string;
 }
 
 export interface GetAllCharacterByUserIdParams extends TableSearchParams {
