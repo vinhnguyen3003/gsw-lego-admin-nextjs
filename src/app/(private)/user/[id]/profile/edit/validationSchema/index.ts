@@ -26,4 +26,5 @@ export const editProfileFormSchema = z.object({
     .superRefine((val, ctx) => {
       validateDateOfBirth(val, ctx);
     }),
+  label: z.string().trim().min(1, { message: "Label is required" }),
 });

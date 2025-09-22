@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { handleAxiosError } from "@/helpers/axios";
 import { getUserDetail } from "@/services/user/userHandlers";
 import { UserDetailResponse } from "@/types/user/user.response";
-import { USER_STATUS } from "@/types/user/user.type";
+import { USER_LABEL, USER_STATUS } from "@/types/user/user.type";
 
 const initialValues: UserDetailResponse = {
   user: {
@@ -18,6 +18,8 @@ const initialValues: UserDetailResponse = {
     status: USER_STATUS.ACTIVE,
     country: "VN",
     location: "",
+    label: USER_LABEL.NEW,
+    note: "",
   },
 };
 

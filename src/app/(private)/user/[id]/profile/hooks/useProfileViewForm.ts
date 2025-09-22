@@ -2,6 +2,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
+import { USER_LABEL } from "@/types/user/user.type";
+
 import { handleSetBirthday } from "../helpers/day";
 import { useUserData } from "./useUserData";
 
@@ -17,6 +19,7 @@ export interface EditProfileFormDTO {
     month: string;
     year: string;
   };
+  label: string;
 }
 
 export const editProfileDefaultValues: EditProfileFormDTO = {
@@ -31,6 +34,7 @@ export const editProfileDefaultValues: EditProfileFormDTO = {
   email: "",
   country: "VN",
   location: "",
+  label: USER_LABEL.NEW,
 };
 
 export const useProfileViewForm = () => {
@@ -56,6 +60,8 @@ export const useProfileViewForm = () => {
     setValue("email", user.email);
     setValue("country", user.country ?? "VN");
     setValue("location", user.location ?? "");
+    setValue("label", user.label ?? USER_LABEL.NEW);
+
     handleSetBirthday(user.birthdate || "", setValue);
   }, [userDetailData, form]);
 

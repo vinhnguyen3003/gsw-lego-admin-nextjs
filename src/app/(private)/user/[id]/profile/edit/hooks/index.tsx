@@ -8,6 +8,7 @@ import { FORMAT_DASH_YYYY_MM_DD } from "@/constants/date";
 import { handleAxiosError } from "@/helpers/axios";
 import { updateUserInfo } from "@/services/user/userHandlers";
 import { UserInfoPayLoad } from "@/types/user/user.payload";
+import { USER_LABEL } from "@/types/user/user.type";
 
 import { handleSetBirthday } from "../../helpers/day";
 import {
@@ -41,12 +42,15 @@ export const useEditProfile = () => {
     setValue("username", user.username);
     setValue("email", user.email);
     setValue("country", user.country ?? "VN");
-    setValue("location", user.location ?? "VN");
+    setValue("location", user.location ?? "");
+    setValue("label", user.label ?? USER_LABEL.NEW);
+
     handleSetBirthday(user.birthdate || "", setValue);
   }, [userDetailData, form]);
 
   const onSubmit = async () => {
-    const { firstName, lastName, dateOfBirth, country, location } = getValues();
+    const { firstName, lastName, dateOfBirth, country, location, label } =
+      getValues();
     const birthdateObject = new Date(
       Number(dateOfBirth.year),
       Number(dateOfBirth.month) - 1,
@@ -61,6 +65,7 @@ export const useEditProfile = () => {
       birthdate: formattedBirthdate,
       country,
       location,
+      label,
     };
 
     try {

@@ -5,6 +5,12 @@ export enum USER_STATUS {
   SUSPENDED = "suspended",
 }
 
+export enum USER_LABEL {
+  NEW = "new",
+  VIP = "vip",
+  LOYAL = "loyal",
+}
+
 export interface UserDetailType {
   id: string;
   username: string;
@@ -15,6 +21,8 @@ export interface UserDetailType {
   birthdate?: string;
   country?: string;
   location?: string;
+  label?: string;
+  note?: string;
 }
 export interface UserType {
   user: UserDetailType;
