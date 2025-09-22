@@ -19,7 +19,8 @@ import { useUserData } from "../../hooks/useUserData";
 import { editProfileFormSchema } from "../validationSchema";
 
 export const useEditProfile = () => {
-  const { userDetailData, isLoading } = useUserData();
+  const { userDetailData, isLoading: isLoadingFetch } = useUserData();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -32,6 +33,7 @@ export const useEditProfile = () => {
   const { getValues } = form;
 
   useEffect(() => {
+    if (isLoadingFetch) return;
     if (!userDetailData.user.id) return;
 
     const user = userDetailData.user;
@@ -46,7 +48,9 @@ export const useEditProfile = () => {
     setValue("label", user.label ?? USER_LABEL.NEW);
 
     handleSetBirthday(user.birthdate || "", setValue);
-  }, [userDetailData, form]);
+
+    setIsLoading(false);
+  }, [userDetailData, form, isLoadingFetch]);
 
   const onSubmit = async () => {
     const { firstName, lastName, dateOfBirth, country, location, label } =
