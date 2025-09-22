@@ -54,16 +54,16 @@
   --popover: var(--neutral-white);
   --popover-foreground: var(--neutral-black);
   --primary: var(--primary-500);
-  --primary-foreground: var(--neutral-700);
+  --primary-foreground: var(--primary-900);
   --secondary: var(--neutral-white);
   --secondary-foreground: var(--neutral-black);
   --muted: var(--neutral-white);
   --muted-foreground: var(--neutral-500);
-  --accent: var(--neutral-white);
+  --accent: var(--neutral-50);
   --accent-foreground: var(--neutral-black);
   --destructive: var(--danger-500);
   --border: var(--neutral-100);
-  --input: var(--neutral-white);
+  --input: var(--neutral-100);
   --ring: var(--primary-400);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -74,9 +74,9 @@
   --sidebar-foreground: var(--neutral-black);
   --sidebar-primary: var(--neutral-black);
   --sidebar-primary-foreground: var(--neutral-white);
-  --sidebar-accent: var(--neutral-white);
-  --sidebar-accent-foreground: var(--neutral-black);
-  --sidebar-border: var(--neutral-white);
+  --sidebar-accent: var(--neutral-50);
+  --sidebar-accent-foreground: var(--primary-900);
+  --sidebar-border: var(--neutral-100);
   --sidebar-ring: var(--neutral-400);
 }
 
@@ -115,45 +115,15 @@
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  p {
+    @apply text-neutral-black;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  h1 {
+    @apply text-[32px];
   }
-  input::placeholder,
-  textarea::placeholder {
-    color: var(--neutral-500);
+
+  h2 {
+    @apply text-2xl;
   }
-}
-
-::-webkit-scrollbar {
-  @apply h-1 w-1;
-}
-
-.custom-scrollbar-subNavbar::-webkit-scrollbar {
-  @apply w-0.5;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--neutral-black);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--neutral-300);
-}
-
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none; /* IE & Edge */
-  scrollbar-width: none; /* Firefox */
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
 }

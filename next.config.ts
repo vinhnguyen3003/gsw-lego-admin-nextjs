@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  reactStrictMode: false,
   images: {
     remotePatterns: [
       {
@@ -10,6 +11,8 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
     ],
+    loader: "custom",
+    loaderFile: "./src/utils/image-loader.ts",
   },
 };
 
