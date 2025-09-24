@@ -9,6 +9,7 @@ export const userTableColumns: Column[] = [
     value: "email",
   },
   { title: "Total Characters", value: "totalCharacters" },
+  { title: "Total Orders", value: "totalOrders" },
   {
     title: "Action",
     value: "",

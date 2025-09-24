@@ -19,6 +19,7 @@ export interface UserDetailType {
 export interface UserType {
   user: UserDetailType;
   totalCharacters: number;
+  totalOrders: number;
 }
 
 export interface MetadataType {
