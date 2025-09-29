@@ -15,6 +15,7 @@ import { cn } from "@/utils";
 import { getDateRangeFromPeriod } from "@/utils/date";
 
 const periods = [
+  { value: 0, label: "No time filter" },
   { value: 1, label: "Last 24 hours" },
   { value: 7, label: "Last 7 days" },
   { value: 30, label: "Last 30 days" },
@@ -45,7 +46,11 @@ const ReportPeriodPicker = () => {
 
   const handleSelectPeriod = (period: (typeof periods)[number]) => {
     setSelectedPeriod(period);
-    applyPeriodToQuery(period.value);
+    if (period.value !== 0) {
+      applyPeriodToQuery(period.value);
+    } else {
+      updateQuery("fromDateStats", "");
+    }
     setIsOpen(false);
   };
 
