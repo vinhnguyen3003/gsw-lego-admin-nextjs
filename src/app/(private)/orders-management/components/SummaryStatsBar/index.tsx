@@ -40,37 +40,45 @@ const SummaryStatsBar = () => {
       tooltipTitle: "Orders delivered",
       tooltipContent: "Orders confirmed delivered",
     },
-    // {
-    //   label: "Order to fulfillment time",
-    //   value: 32,
-    //   tooltipTitle: "Order to fulfillment time",
-    //   tooltipContent: "Average time from order to fulfillment",
-    // },
+    {
+      label: "Awaiting Delivery",
+      value: stats.totalPaidNotDeliveredOrders,
+      tooltipTitle: "Awaiting delivery",
+      tooltipContent: "Awaiting Delivery",
+    },
+    {
+      label: "Completed Order",
+      value: stats.totalCompletedOrders,
+      tooltipTitle: "Completed order",
+      tooltipContent: "Completed order",
+    },
   ];
 
   if (isLoading) return <SkeletonCustom height="h-[170px]" />;
 
   return (
-    <FlexLayout
-      gap="gap-6"
-      backgroundColor="bg-neutral-white"
-      className="divide-x divide-neutral-100 rounded-lg border border-neutral-100 px-6 py-4 shadow"
-    >
-      <div className="flex-1 px-4">
-        <ReportPeriodPicker />
-      </div>
-
-      {orderStats.map(({ label, value, tooltipTitle, tooltipContent }) => (
-        <div key={label} className="flex-1 pr-6">
-          <StatsItem
-            title={label}
-            value={value}
-            tooltipTitle={tooltipTitle}
-            tooltipDescription={tooltipContent}
-          />
+    <>
+      <FlexLayout
+        gap="gap-6"
+        backgroundColor="bg-neutral-white"
+        className="divide-x divide-neutral-100 rounded-lg border border-neutral-100 px-6 py-4 shadow"
+      >
+        <div className="flex-1 px-4">
+          <ReportPeriodPicker />
         </div>
-      ))}
-    </FlexLayout>
+
+        {orderStats.map(({ label, value, tooltipTitle, tooltipContent }) => (
+          <div key={label} className="flex-1 pr-6">
+            <StatsItem
+              title={label}
+              value={value}
+              tooltipTitle={tooltipTitle}
+              tooltipDescription={tooltipContent}
+            />
+          </div>
+        ))}
+      </FlexLayout>
+    </>
   );
 };
 
