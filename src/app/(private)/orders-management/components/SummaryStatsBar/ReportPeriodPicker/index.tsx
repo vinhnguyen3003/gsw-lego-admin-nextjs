@@ -41,7 +41,6 @@ const ReportPeriodPicker = () => {
 
   const applyPeriodToQuery = (days: number) => {
     const { fromDate } = getDateRangeFromPeriod(days);
-    console.log(fromDate);
     updateQuery("fromDateStats", fromDate);
   };
 
