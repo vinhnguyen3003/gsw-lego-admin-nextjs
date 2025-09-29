@@ -30,4 +30,6 @@ export interface OrderStatsResponse {
   totalOrders: number;
   totalFulfilledOrders: number;
   totalDeliveredOrders: number;
+  totalPaidNotDeliveredOrders: number;
+  totalCompletedOrders: number;
 }

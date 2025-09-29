@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 
+import { ButtonCustom } from "@/components/common/form/button";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
 
 import { AdminHeader } from "../AdminHeader";
@@ -14,6 +15,9 @@ const OrdersManagementPage = () => {
       <main>
         <FlexLayout direction="column" gap="gap-6" className="mt-4">
           <SummaryStatsBar />
+          <FlexLayout direction="row" className="w-full justify-end">
+            <ButtonCustom className="w-fit">Export file</ButtonCustom>
+          </FlexLayout>
           <OrderTable />
         </FlexLayout>
       </main>

@@ -15,6 +15,8 @@ const DEFAULT_STATS: OrderStatsResponse = {
   totalOrders: 0,
   totalFulfilledOrders: 0,
   totalDeliveredOrders: 0,
+  totalPaidNotDeliveredOrders: 0,
+  totalCompletedOrders: 0,
 };
 
 export const useGetOrderStats = () => {
