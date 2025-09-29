@@ -17,6 +17,7 @@ export default function User() {
     username: item.user.username,
     email: item.user.email,
     totalCharacters: item.totalCharacters,
+    totalOrders: item.totalOrders,
     status: item.user.status,
     id: item.user.id,
   }));
