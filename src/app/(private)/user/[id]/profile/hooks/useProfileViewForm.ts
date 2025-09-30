@@ -1,6 +1,8 @@
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+
+import { USER_LABEL } from "@/types/user/user.type";
 
 import { handleSetBirthday } from "../helpers/day";
 import { useUserData } from "./useUserData";
@@ -17,6 +19,7 @@ export interface EditProfileFormDTO {
     month: string;
     year: string;
   };
+  label: string;
 }
 
 export const editProfileDefaultValues: EditProfileFormDTO = {
@@ -31,12 +34,15 @@ export const editProfileDefaultValues: EditProfileFormDTO = {
   email: "",
   country: "VN",
   location: "",
+  label: USER_LABEL.NEW,
 };
 
 export const useProfileViewForm = () => {
   const router = useRouter();
   const pathname = usePathname();
-  const { userDetailData, isLoading } = useUserData();
+  const { userDetailData, isLoading: isLoadingFetch } = useUserData();
+
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const form = useForm<EditProfileFormDTO>({
     mode: "onChange",
@@ -44,6 +50,7 @@ export const useProfileViewForm = () => {
   });
 
   useEffect(() => {
+    if (isLoadingFetch) return;
     if (!userDetailData.user.id) return;
 
     const user = userDetailData.user;
@@ -56,8 +63,12 @@ export const useProfileViewForm = () => {
     setValue("email", user.email);
     setValue("country", user.country ?? "VN");
     setValue("location", user.location ?? "");
+    setValue("label", user.label ?? USER_LABEL.NEW);
+
     handleSetBirthday(user.birthdate || "", setValue);
-  }, [userDetailData, form]);
+
+    setIsLoading(false);
+  }, [userDetailData, form, isLoadingFetch]);
 
   const onSubmit = () => {
     router.push(`${pathname}/edit`);

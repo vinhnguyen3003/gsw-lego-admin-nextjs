@@ -5,6 +5,7 @@ import { UseFormReturn } from "react-hook-form";
 
 import { FormInputText } from "@/components/common/form/input/FormInput";
 import { FormDateOfBirthCustom } from "@/components/common/form/input/FormInput/FormDateOfBirth";
+import { FormSelect } from "@/components/common/form/select/FormSelect";
 import { FormSelectCountry } from "@/components/common/form/select/FormSelect/FormSelectCountry";
 import { FormTextarea } from "@/components/common/form/textarea/FormTextarea";
 import { FlexLayout } from "@/components/common/ui/FlexLayout";
@@ -12,6 +13,7 @@ import { FormFieldGroup } from "@/components/common/ui/FormFieldGroup";
 import { FormGroup } from "@/components/common/ui/FormGroup";
 import { cn } from "@/utils";
 
+import { labelOptions } from "../constant";
 import { EditProfileFormDTO } from "../hooks/useProfileViewForm";
 
 interface Props {
@@ -95,6 +97,17 @@ export const ProfileForm = (props: Props) => {
                   inputProps={{
                     placeholder: "Type here....",
                     disabled: true,
+                  }}
+                />
+
+                <FormSelect
+                  control={control}
+                  name="label"
+                  label="Label"
+                  options={labelOptions}
+                  selectProps={{
+                    options: labelOptions,
+                    disabled,
                   }}
                 />
               </FlexLayout>

@@ -1,4 +1,4 @@
-import { Ban, Rocket, UserRound } from "lucide-react";
+import { Ban, NotebookIcon, Rocket, UserRound } from "lucide-react";
 
 import { SidebarProps } from "@/components/common/ui/SidebarCustom/SidebarContentCustom";
 
@@ -35,6 +35,11 @@ export const profileSidebarList = (id: string): SidebarProps[] => {
       title: "Ban account",
       alias: `user/${id}/ban-account`,
       icon: <Ban />,
+    },
+    {
+      title: "Note",
+      alias: `user/${id}/note`,
+      icon: <NotebookIcon />,
     },
   ];
 };
