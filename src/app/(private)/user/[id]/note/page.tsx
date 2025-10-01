@@ -28,6 +28,8 @@ const NotePage = () => {
               label="Note"
               textareaProps={{
                 placeholder: "Type here....",
+                classNameWrapper: "h-[400px]",
+                classNameTextArea: "h-[350px]",
               }}
             />
           }

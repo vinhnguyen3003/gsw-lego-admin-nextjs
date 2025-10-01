@@ -13,7 +13,6 @@ export const TextareaCustom = (props: TextareaCustomProps) => {
   return (
     <div
       className={cn(
-        classNameWrapper,
         "h-20 w-full rounded-lg",
         "flex items-center",
         "border-input border-[1px] border-solid p-4",
@@ -21,6 +20,7 @@ export const TextareaCustom = (props: TextareaCustomProps) => {
         "transition duration-75 ease-in",
         "shadow-xs",
         disabled ? "cursor-not-allowed border-0 bg-neutral-50" : "bg-white",
+        classNameWrapper,
       )}
     >
       <Textarea className={classNameTextArea} disabled={disabled} {...rest} />

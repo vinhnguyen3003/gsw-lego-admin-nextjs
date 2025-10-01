@@ -33,7 +33,7 @@ export const useNoteForm = () => {
 
     const { setValue } = form;
 
-    setValue("note", user.note ?? "");
+    setValue("note", user.metadata?.note ?? "");
 
     setIsLoading(false);
   }, [userDetailData, form, isLoadingFetch]);
@@ -43,7 +43,10 @@ export const useNoteForm = () => {
       setIsSubmitting(true);
 
       const response = await updateUserInfo(userDetailData.user.id, {
-        note: data.note,
+        metadata: {
+          ...userDetailData.user.metadata,
+          note: data.note,
+        },
       });
 
       if (!response.success) {

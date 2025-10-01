@@ -18,7 +18,7 @@ export const userService = {
       },
     }),
   getUserDetail: (params: string): Promise<AxiosResponse> =>
-    axiosClient.get(`/users/${params}/details`),
+    axiosClient.get(`/users/${params}`),
   updateUserInfo: (
     params: UserInfoPayLoad,
     userId: string,
