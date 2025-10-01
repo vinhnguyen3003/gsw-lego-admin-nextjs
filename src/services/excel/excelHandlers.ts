@@ -1,11 +1,9 @@
-import { ApiResponse } from "@/types/api";
+import { ExportOrderParams } from "@/types/orders/orders.payload";
 
 import { excelService } from "./excelService";
 
-export const getExcelExport = async (
-  params: string,
-): Promise<ApiResponse<null>> => {
+export const getExcelExport = async (params?: ExportOrderParams) => {
   const response = await excelService.getExcelExport(params);
 
-  return response.data;
+  return response;
 };

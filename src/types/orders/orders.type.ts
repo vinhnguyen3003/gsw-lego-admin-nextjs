@@ -56,6 +56,11 @@ export enum DeliveryStatus {
   SUBMITTED = "submitted",
 }
 
+export interface OriginalUnitPriceSetType {
+  shopMoney: {
+    amount: number;
+  };
+}
 export interface OrderItem {
   id: string;
   title: string;
@@ -68,6 +73,7 @@ export interface OrderItem {
     position: number;
     selectedOptions: SelectedOption[];
   };
+  originalUnitPriceSet: OriginalUnitPriceSetType;
 }
 
 export interface SelectedOption {
