@@ -24,14 +24,17 @@ export const FulfillmentCard = (props: FulfillmentCardProps) => {
     data: { fulfillmentStatus, items, totalPrice },
   } = props;
 
-  const { quantity, title, image, variant } = items[0] || {};
+  const { quantity, title, image, variant, originalUnitPriceSet } =
+    items[0] || {};
 
   const productImage = image ? image?.url : FALL_BACK_ORDER_IMAGE;
+
   const variantLabel = Array.isArray(variant?.selectedOptions)
     ? variant?.selectedOptions.map((o) => o.value).join(" / ")
     : "";
+
   const formattedPrice = formatMoney(
-    Number(totalPrice.amount),
+    Number(originalUnitPriceSet.shopMoney.amount),
     totalPrice.currencyCode,
   );
 

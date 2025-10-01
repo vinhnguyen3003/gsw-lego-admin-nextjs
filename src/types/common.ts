@@ -23,6 +23,7 @@ export interface TableSearchParams {
   fromDate?: string;
   toDate?: string;
   keyword?: string;
+  sort?: SORT_DIRECTIONS;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
