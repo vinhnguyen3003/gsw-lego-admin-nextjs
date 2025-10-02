@@ -20,6 +20,7 @@ const initialValues: UserDetailResponse = {
     location: "",
     label: USER_LABEL.NEW,
     note: "",
+    city: "",
   },
 };
 

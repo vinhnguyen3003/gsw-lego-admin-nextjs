@@ -46,6 +46,7 @@ export const useEditProfile = () => {
     setValue("country", user.country ?? "VN");
     setValue("location", user.location ?? "");
     setValue("label", user.label ?? USER_LABEL.NEW);
+    setValue("city", user.city ?? "");
 
     handleSetBirthday(user.birthdate || "", setValue);
 
@@ -53,7 +54,7 @@ export const useEditProfile = () => {
   }, [userDetailData, form, isLoadingFetch]);
 
   const onSubmit = async () => {
-    const { firstName, lastName, dateOfBirth, country, location, label } =
+    const { firstName, lastName, dateOfBirth, country, location, label, city } =
       getValues();
     const birthdateObject = new Date(
       Number(dateOfBirth.year),
@@ -70,6 +71,7 @@ export const useEditProfile = () => {
       country,
       location,
       label,
+      city,
     };
 
     try {

@@ -15,6 +15,7 @@ export interface UserInfoPayLoad {
   note?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   metadata?: Record<string, any>;
+  city?: string;
 }
 
 export interface GetAllCharacterByUserIdParams extends TableSearchParams {

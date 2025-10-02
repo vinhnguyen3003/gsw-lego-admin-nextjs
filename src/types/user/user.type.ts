@@ -25,6 +25,7 @@ export interface UserDetailType {
   note?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   metadata?: Record<string, any>;
+  city?: string;
 }
 export interface UserType {
   user: UserDetailType;

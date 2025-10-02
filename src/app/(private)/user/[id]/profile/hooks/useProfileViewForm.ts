@@ -20,6 +20,7 @@ export interface EditProfileFormDTO {
     year: string;
   };
   label: string;
+  city: string;
 }
 
 export const editProfileDefaultValues: EditProfileFormDTO = {
@@ -35,6 +36,7 @@ export const editProfileDefaultValues: EditProfileFormDTO = {
   country: "VN",
   location: "",
   label: USER_LABEL.NEW,
+  city: "",
 };
 
 export const useProfileViewForm = () => {
@@ -64,6 +66,7 @@ export const useProfileViewForm = () => {
     setValue("country", user.country ?? "VN");
     setValue("location", user.location ?? "");
     setValue("label", user.label ?? USER_LABEL.NEW);
+    setValue("city", user.city ?? "");
 
     handleSetBirthday(user.birthdate || "", setValue);
 
