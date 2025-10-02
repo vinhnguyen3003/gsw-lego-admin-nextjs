@@ -27,4 +27,5 @@ export const editProfileFormSchema = z.object({
       validateDateOfBirth(val, ctx);
     }),
   label: z.string().trim().min(1, { message: "Label is required" }),
+  city: z.string().trim().min(1, { message: "City is required" }),
 });
