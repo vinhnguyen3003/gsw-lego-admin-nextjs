@@ -16,7 +16,7 @@ export const tagService = {
         sort: "-createdAt",
       },
     }),
-  getTagDetail: (tagId: string) => axiosClient.get(`/tags/${tagId}/details`),
+  getTagDetail: (tagId: string) => axiosClient.get(`/tags/${tagId}`),
   createTag: (createData: CreateTagPayload): Promise<AxiosResponse> =>
     axiosClient.post(`/tags`, createData),
   deleteTag: (tagId: string) => axiosClient.delete(`/tags/${tagId}`),
