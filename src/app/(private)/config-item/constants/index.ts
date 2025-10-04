@@ -16,3 +16,6 @@ export const defaultCharacterPartDetail: ResponseItemType = {
   name: "",
   tagIds: [],
 };
+
+export const FIELD_CHARACTER_ALI_UPLOAD = "characterPartImage";
+export const NAME_CHARACTER_IMAGE = "character-part-image";

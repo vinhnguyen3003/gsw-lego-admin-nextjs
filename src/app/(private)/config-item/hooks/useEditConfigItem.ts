@@ -1,29 +1,31 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import slugify from "slugify";
 import { toast } from "sonner";
 
-import { STATIC_ALI_OSS_DOMAIN } from "@/constants/common";
-import { handleAliUpload } from "@/helpers/ali-oss";
 import { handleAxiosError } from "@/helpers/axios";
 import { updateItemById } from "@/services/items/itemsHandlers";
 import { ResponseItemType } from "@/types/items/items.type";
 
 import { useGetCategoryOptions } from "../../tag/hooks/useGetCategoryOptions";
+import { ConfigItemContext } from "../contexts/config-item/config-item.context";
+import { replaceImage, replaceImageEditing } from "../helpers/array";
+import { uploadCharacterImages } from "../helpers/file";
 import { characterPartSchema } from "../validationSchema";
 import {
   characterPartItemDefaultValue,
   CharacterPartItemFormPayload,
 } from "./useCreateConfigItem";
 import { useGetTagOptions } from "./useGetTagOption";
-import { useUploadWithPreview } from "./useUploadWithPreview";
 
 export const useEditConfigItem = (
   selectedCharacterParts: ResponseItemType,
   fetchData: () => Promise<void>,
   onClose: () => void,
 ) => {
+  const { dispatch, state } = useContext(ConfigItemContext);
+
   const [isLoadingSubmit, setIsLoadingSubmit] = useState<boolean>(false);
 
   const form = useForm<CharacterPartItemFormPayload>({
@@ -31,17 +33,6 @@ export const useEditConfigItem = (
     mode: "onChange",
     defaultValues: characterPartItemDefaultValue,
   });
-
-  const {
-    fileData,
-    handleActionImage,
-    imageRef,
-    onChangeFileInput,
-    onRemoveImage,
-    preview,
-    setFileData,
-    setPreview,
-  } = useUploadWithPreview();
 
   const { watch, setValue, reset } = form;
 
@@ -61,10 +52,31 @@ export const useEditConfigItem = (
     setValue("tagId", selectedCharacterParts.tagIds[0]);
     setValue("categoryId", selectedCharacterParts.categoryId);
 
-    setPreview([
-      `images/build-your-figs${selectedCharacterParts.image.display}`,
-    ]);
-  }, [selectedCharacterParts, setValue, setPreview]);
+    dispatch({
+      type: "SET_SELECTED_CHARACTER_PARTS",
+      payload: {
+        ...state,
+        selectedCharacterParts,
+      },
+    });
+
+    dispatch({
+      type: "SET_UPLOAD_EDIT",
+      payload: {
+        ...state,
+        uploadCharacterFile: {
+          ...state.uploadCharacterFile,
+          displayEdit: [
+            `images/build-your-figs${selectedCharacterParts.image.display}`,
+          ],
+          thumbnailEdit: [
+            `images/build-your-figs${selectedCharacterParts.image.thumbnail}`,
+          ],
+        },
+      },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedCharacterParts, setValue]);
 
   useEffect(() => {
     if (categoryId && categoryId !== selectedCharacterParts.categoryId) {
@@ -73,23 +85,50 @@ export const useEditConfigItem = (
   }, [categoryId, setValue, selectedCharacterParts.categoryId]);
 
   const handleImageList = async () => {
-    if (fileData.length === 0) {
-      return [selectedCharacterParts.image.display];
+    const { thumbnailFile, displayFile, thumbnailEdit, displayEdit } =
+      state.uploadCharacterFile;
+
+    const needUploadThumbnail = thumbnailFile.length > 0;
+    const needUploadDisplay = displayFile.length > 0;
+
+    // Case 1: user doesn't upload
+    if (!needUploadThumbnail && !needUploadDisplay) {
+      return {
+        thumbnailImages: replaceImageEditing(thumbnailEdit),
+        displayImages: replaceImageEditing(displayEdit),
+      };
     }
 
-    const imageList = await handleUrlImage();
-    if (!imageList || imageList.length <= 0) {
-      toast.error("Please upload an image");
-      return [""];
-    }
-    const replaceImage = imageList.map((image: string) =>
-      image.replace(
-        `${STATIC_ALI_OSS_DOMAIN}/assets/images/build-your-figs`,
-        "",
-      ),
+    // Case 2: User uploads at least 1 new image
+    const findCategory = categoryList.rows.find(
+      (category) => category._id === categoryId,
     );
 
-    return replaceImage;
+    if (!findCategory) return;
+
+    const { thumbnailImageList, displayImageList } =
+      await uploadCharacterImages(
+        needUploadThumbnail ? thumbnailFile : [],
+        needUploadDisplay ? displayFile : [],
+        findCategory.name,
+      );
+
+    if (thumbnailImageList.length > 0 && displayImageList.length > 0)
+      return {
+        thumbnailImages: replaceImage(thumbnailImageList),
+        displayImages: replaceImage(displayImageList),
+      };
+
+    if (thumbnailImageList.length > 0)
+      return {
+        thumbnailImages: replaceImage(thumbnailImageList),
+        displayImages: replaceImageEditing(displayEdit),
+      };
+
+    return {
+      thumbnailImages: replaceImageEditing(thumbnailEdit),
+      displayImages: replaceImage(displayImageList),
+    };
   };
 
   const onSubmit = async (data: CharacterPartItemFormPayload) => {
@@ -102,7 +141,11 @@ export const useEditConfigItem = (
         tagId,
       } = data;
 
-      const editImage = await handleImageList();
+      const editImages = await handleImageList();
+
+      if (!editImages) return;
+
+      const { displayImages, thumbnailImages } = editImages;
 
       const response = await updateItemById(selectedCharacterParts._id, {
         categoryId,
@@ -111,8 +154,8 @@ export const useEditConfigItem = (
           vi: "",
         },
         image: {
-          display: editImage[0],
-          thumbnail: editImage[0],
+          display: displayImages[0],
+          thumbnail: thumbnailImages[0],
         },
         name: slugify(englishName),
         tagIds: [tagId],
@@ -123,8 +166,7 @@ export const useEditConfigItem = (
       }
       toast.success("Upload image ");
       reset();
-      setPreview([]);
-      setFileData([]);
+
       fetchData();
       onClose();
       toast.success("Creating tag success!!");
@@ -136,37 +178,11 @@ export const useEditConfigItem = (
     }
   };
 
-  const handleUrlImage = async () => {
-    if (fileData.length === 0) return [];
-
-    const findCategory = categoryList.rows.find(
-      (category) => category._id === categoryId,
-    );
-
-    if (!findCategory) return;
-
-    const urlImage = await handleAliUpload(
-      fileData,
-      "characterPartImage",
-      "character-part-image",
-      findCategory.name,
-    );
-
-    const imageList = urlImage?.map((item) => item.url);
-
-    return imageList;
-  };
-
   return {
     form,
     onSubmit,
     categoryOptions,
     tagOptions,
-    handleActionImage,
-    onChangeFileInput,
-    onRemoveImage,
-    preview,
-    imageRef,
     isLoadingSubmit,
   };
 };

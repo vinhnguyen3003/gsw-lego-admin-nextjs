@@ -1,4 +1,4 @@
-import { ChangeEvent, ReactNode, RefObject } from "react";
+import { ReactNode } from "react";
 import { UseFormReturn } from "react-hook-form";
 
 import { FormInputText } from "@/components/common/form/input/FormInput";
@@ -9,7 +9,8 @@ import { Label } from "@/components/ui/Label";
 import { OptionType } from "@/types/select";
 
 import { CharacterPartItemFormPayload } from "../../hooks/useCreateConfigItem";
-import InputImageZone from "../InputImageZone";
+import { UploadDisplay } from "../InputImageZone/UploadDisplay";
+import { UploadThumbnail } from "../InputImageZone/UploadThumbnail";
 
 interface Props {
   form: UseFormReturn<CharacterPartItemFormPayload>;
@@ -17,28 +18,11 @@ interface Props {
   renderButtonForm: ReactNode;
   categoryOptions: OptionType[];
   tagOptions: OptionType[];
-  preview: string[];
-  // eslint-disable-next-line no-unused-vars
-  onRemoveImage: (indexRemove: number) => void;
-  handleActionImage: () => void | null;
-  // eslint-disable-next-line no-unused-vars
-  onChangeFileInput: (e: ChangeEvent<HTMLInputElement>) => void;
-  imageRef: RefObject<HTMLInputElement | null>;
 }
 
 export const ConfigItemForm = (props: Props) => {
-  const {
-    form,
-    renderButtonForm,
-    disabled,
-    categoryOptions,
-    tagOptions,
-    handleActionImage,
-    imageRef,
-    onChangeFileInput,
-    onRemoveImage,
-    preview,
-  } = props;
+  const { form, renderButtonForm, disabled, categoryOptions, tagOptions } =
+    props;
 
   const { control } = form;
   return (
@@ -100,16 +84,9 @@ export const ConfigItemForm = (props: Props) => {
             </FlexLayout>
           </FlexLayout>
 
-          <FlexLayout direction="column" gap="gap-4">
-            <Label className="text-base font-semibold">Image Upload</Label>
-            <InputImageZone
-              handleActionImage={handleActionImage}
-              onChangeFileInput={onChangeFileInput}
-              onRemoveImage={onRemoveImage}
-              preview={preview}
-              imageRef={imageRef}
-            />
-          </FlexLayout>
+          <UploadThumbnail />
+
+          <UploadDisplay />
         </FlexLayout>
       }
       renderButtonForm={renderButtonForm}

@@ -1,4 +1,4 @@
-import { ChangeEvent, ReactNode, RefObject } from "react";
+import { ReactNode } from "react";
 import { UseFormReturn } from "react-hook-form";
 
 import { ModalCustom } from "@/components/common/ui/Modal/ModalCustom";
@@ -19,13 +19,6 @@ interface Props {
   disabled?: boolean;
   categoryOptions: OptionType[];
   tagOptions: OptionType[];
-  preview: string[];
-  // eslint-disable-next-line no-unused-vars
-  onRemoveImage: (indexRemove: number) => void;
-  handleActionImage: () => void | null;
-  // eslint-disable-next-line no-unused-vars
-  onChangeFileInput: (e: ChangeEvent<HTMLInputElement>) => void;
-  imageRef: RefObject<HTMLInputElement | null>;
 }
 
 export const ConfigItemModal = (props: Props) => {
@@ -38,11 +31,6 @@ export const ConfigItemModal = (props: Props) => {
     onSubmit,
     categoryOptions,
     tagOptions,
-    handleActionImage,
-    imageRef,
-    onChangeFileInput,
-    onRemoveImage,
-    preview,
   } = props;
 
   const { handleSubmit } = form;
@@ -62,11 +50,6 @@ export const ConfigItemModal = (props: Props) => {
               disabled={disabled}
               categoryOptions={categoryOptions}
               tagOptions={tagOptions}
-              handleActionImage={handleActionImage}
-              imageRef={imageRef}
-              onChangeFileInput={onChangeFileInput}
-              onRemoveImage={onRemoveImage}
-              preview={preview}
             />
           </form>
         </Form>
