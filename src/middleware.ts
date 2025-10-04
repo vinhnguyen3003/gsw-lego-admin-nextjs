@@ -1,20 +1,19 @@
 import { getCookie } from "cookies-next/server";
 import { NextRequest, NextResponse } from "next/server";
 
-import {
-  ACCESS_TOKEN,
-  PROTECTED_ROUTES,
-  PUBLIC_ROUTES,
-} from "@/constants/auth";
+import { ACCESS_TOKEN, PUBLIC_ROUTES } from "@/constants/auth";
 import { PAGE_LINKS } from "@/constants/common";
 import { checkTokenExpired, decrypt } from "@/utils/auth";
+import { cleanPath as normalizePath } from "@/utils/pathname";
+
+import { PROTECTED_ROUTES } from "./constants/route";
+
 // Authentication check function
 async function isAuthenticated(token: string | undefined): Promise<boolean> {
   if (!token) return false;
   const user = await decrypt(token as string);
   return Boolean(user) && !checkTokenExpired(user);
 }
-import { cleanPath as normalizePath } from "@/utils/pathname";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
