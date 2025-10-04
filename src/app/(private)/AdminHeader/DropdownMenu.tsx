@@ -17,10 +17,10 @@ interface DropdownItemType {
 }
 
 const DROPDOWN_ITEMS: DropdownItemType[] = [
-  {
-    label: "Change Password",
-    alias: SETTING_DROPDOWN_ALLIAS.CHANGE_PASSWORD,
-  },
+  // {
+  //   label: "Change Password",
+  //   alias: SETTING_DROPDOWN_ALLIAS.CHANGE_PASSWORD,
+  // },
   { label: "Logout", alias: SETTING_DROPDOWN_ALLIAS.LOGOUT },
 ];
 
@@ -37,7 +37,7 @@ export const DropdownMenuHeader = () => {
         <SettingsIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+        {/* <DropdownMenuLabel>My Account</DropdownMenuLabel> */}
         <DropdownMenuSeparator />
         {DROPDOWN_ITEMS.map((item) => (
           <DropdownMenuItem
