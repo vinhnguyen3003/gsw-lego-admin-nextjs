@@ -64,6 +64,14 @@ export const useCreateConfigItem = (
   const { tagOptions } = useGetTagOptions(categoryId);
 
   useEffect(() => {
+    dispatch({
+      type: "RESET_DATA",
+      payload: state,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     setValue("tagId", "");
   }, [categoryId, setValue]);
 
@@ -121,7 +129,7 @@ export const useCreateConfigItem = (
       toast.success("Upload image ");
 
       dispatch({
-        type: "RESET_UPLOAD",
+        type: "RESET_DATA",
         payload: state,
       });
       reset();

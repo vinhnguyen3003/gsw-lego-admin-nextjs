@@ -8,26 +8,35 @@ import React, {
 } from "react";
 
 import { ContextAction } from "@/types/context";
+import { ResponseItemType } from "@/types/items/items.type";
 
+import { defaultCharacterPartDetail } from "../../constants";
 import { reducer } from "./reducer";
 
 export type ContextActionType =
   | "SET_UPLOAD_THUMBNAIL"
   | "SET_UPLOAD_DISPLAY"
-  | "RESET_UPLOAD";
+  | "SET_UPLOAD_EDIT"
+  | "SET_SELECTED_CHARACTER_PARTS"
+  | "RESET_DATA";
 
 export const initialUploadCharacterFile: UploadCharacterFileType = {
   displayFile: [],
   thumbnailFile: [],
+  displayEdit: [],
+  thumbnailEdit: [],
 };
 
 export interface UploadCharacterFileType {
   thumbnailFile: File[];
   displayFile: File[];
+  displayEdit: string[];
+  thumbnailEdit: string[];
 }
 
 export interface ConfigItemState {
   uploadCharacterFile: UploadCharacterFileType;
+  selectedCharacterParts: ResponseItemType;
 }
 
 interface IConfigItemContext {
@@ -37,6 +46,7 @@ interface IConfigItemContext {
 
 const initialState: ConfigItemState = {
   uploadCharacterFile: initialUploadCharacterFile,
+  selectedCharacterParts: defaultCharacterPartDetail,
 };
 
 export const ConfigItemContext = createContext<IConfigItemContext>({

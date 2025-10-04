@@ -37,6 +37,18 @@ export const UploadThumbnail = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fileData, dispatch]);
 
+  const handleRenderPreviewImage = () => {
+    if (preview.length > 0) {
+      return preview;
+    }
+
+    if (state.selectedCharacterParts._id) {
+      return state.uploadCharacterFile.thumbnailEdit;
+    }
+
+    return [];
+  };
+
   return (
     <FlexLayout direction="column" gap="gap-4">
       <Label className="text-base font-semibold">Upload thumbnail</Label>
@@ -44,7 +56,7 @@ export const UploadThumbnail = () => {
         handleActionImage={handleActionImage}
         onChangeFileInput={onChangeFileInput}
         onRemoveImage={onRemoveImage}
-        preview={preview}
+        preview={handleRenderPreviewImage()}
         imageRef={imageRef}
       />
     </FlexLayout>

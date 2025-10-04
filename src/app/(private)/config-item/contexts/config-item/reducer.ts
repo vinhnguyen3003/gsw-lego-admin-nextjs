@@ -1,5 +1,6 @@
 import { ContextAction } from "@/types/context";
 
+import { defaultCharacterPartDetail } from "../../constants";
 import {
   ConfigItemState,
   ContextActionType,
@@ -28,10 +29,24 @@ export const reducer = (
           thumbnailFile: action.payload.uploadCharacterFile.thumbnailFile,
         },
       };
-    case "RESET_UPLOAD":
+    case "SET_UPLOAD_EDIT":
       return {
         ...state,
+        uploadCharacterFile: {
+          ...state.uploadCharacterFile,
+          displayEdit: action.payload.uploadCharacterFile.displayEdit,
+          thumbnailEdit: action.payload.uploadCharacterFile.thumbnailEdit,
+        },
+      };
+    case "SET_SELECTED_CHARACTER_PARTS":
+      return {
+        ...state,
+        selectedCharacterParts: action.payload.selectedCharacterParts,
+      };
+    case "RESET_DATA":
+      return {
         uploadCharacterFile: initialUploadCharacterFile,
+        selectedCharacterParts: defaultCharacterPartDetail,
       };
 
     default:
