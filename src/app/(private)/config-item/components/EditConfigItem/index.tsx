@@ -13,18 +13,8 @@ interface Props {
 
 export const EditConfigItem = (props: Props) => {
   const { isOpen, onClose, fetchData, selectedCharacterParts } = props;
-  const {
-    form,
-    onSubmit,
-    categoryOptions,
-    tagOptions,
-    handleActionImage,
-    onChangeFileInput,
-    onRemoveImage,
-    preview,
-    imageRef,
-    isLoadingSubmit,
-  } = useEditConfigItem(selectedCharacterParts, fetchData, onClose);
+  const { form, onSubmit, categoryOptions, tagOptions, isLoadingSubmit } =
+    useEditConfigItem(selectedCharacterParts, fetchData, onClose);
 
   return (
     <ConfigItemModal
@@ -39,11 +29,6 @@ export const EditConfigItem = (props: Props) => {
         </ButtonCustom>
       }
       tagOptions={tagOptions}
-      handleActionImage={handleActionImage}
-      onChangeFileInput={onChangeFileInput}
-      onRemoveImage={onRemoveImage}
-      preview={preview}
-      imageRef={imageRef}
     />
   );
 };

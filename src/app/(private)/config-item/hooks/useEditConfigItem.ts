@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import slugify from "slugify";
 import { toast } from "sonner";
@@ -11,6 +11,7 @@ import { updateItemById } from "@/services/items/itemsHandlers";
 import { ResponseItemType } from "@/types/items/items.type";
 
 import { useGetCategoryOptions } from "../../tag/hooks/useGetCategoryOptions";
+import { ConfigItemContext } from "../contexts/config-item/config-item.context";
 import { characterPartSchema } from "../validationSchema";
 import {
   characterPartItemDefaultValue,
@@ -24,6 +25,8 @@ export const useEditConfigItem = (
   fetchData: () => Promise<void>,
   onClose: () => void,
 ) => {
+  const { dispatch, state } = useContext(ConfigItemContext);
+
   const [isLoadingSubmit, setIsLoadingSubmit] = useState<boolean>(false);
 
   const form = useForm<CharacterPartItemFormPayload>({

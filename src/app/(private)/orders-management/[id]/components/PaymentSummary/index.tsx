@@ -16,7 +16,7 @@ export const PaymentSummary = (props: PaymentSummaryProps) => {
     return <Skeleton className="bg-neutral-white h-40 w-full rounded-2xl" />;
 
   const {
-    data: { financialStatus, totalPrice, items },
+    data: { financialStatus, totalPrice },
   } = props;
 
   // This still mock data, need to update when API is ready

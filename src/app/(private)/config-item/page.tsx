@@ -18,6 +18,7 @@ import { CreateConfigItem } from "./components/CreateConfigItem";
 import { EditConfigItem } from "./components/EditConfigItem";
 import ProductCard from "./components/ProductThumbnail/ProductCard";
 import { defaultCharacterPartDetail } from "./constants";
+import { ConfigItemContextProvider } from "./contexts/config-item/config-item.context";
 import { useGetAllItems } from "./hooks/useGetAllItems";
 
 export default function ConfigItem() {
@@ -142,22 +143,25 @@ export default function ConfigItem() {
         {renderData()}
       </FlexLayout>
 
-      {isOpenCreateModal && (
-        <CreateConfigItem
-          isOpen={isOpenCreateModal}
-          onClose={handleToggleCreateModal}
-          fetchData={fetchData}
-        />
-      )}
+      <ConfigItemContextProvider>
+        {isOpenCreateModal && (
+          <CreateConfigItem
+            isOpen={isOpenCreateModal}
+            onClose={handleToggleCreateModal}
+            fetchData={fetchData}
+          />
+        )}
 
-      {isOpenEditModal && (
-        <EditConfigItem
-          isOpen={isOpenEditModal}
-          onClose={handleToggleEditModal}
-          fetchData={fetchData}
-          selectedCharacterParts={selectedCharacterParts}
-        />
-      )}
+        {isOpenEditModal && (
+          <EditConfigItem
+            isOpen={isOpenEditModal}
+            onClose={handleToggleEditModal}
+            fetchData={fetchData}
+            selectedCharacterParts={selectedCharacterParts}
+          />
+        )}
+      </ConfigItemContextProvider>
+
       <ConfirmModal
         titleConfirm="Remove"
         titleModal="Remove item"

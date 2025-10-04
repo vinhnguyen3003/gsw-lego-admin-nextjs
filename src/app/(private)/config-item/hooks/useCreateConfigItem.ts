@@ -1,18 +1,19 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import slugify from "slugify";
 import { toast } from "sonner";
 
-import { STATIC_ALI_OSS_DOMAIN } from "@/constants/common";
 import { handleAliUpload } from "@/helpers/ali-oss";
 import { handleAxiosError } from "@/helpers/axios";
 import { createItem } from "@/services/items/itemsHandlers";
 
 import { useGetCategoryOptions } from "../../tag/hooks/useGetCategoryOptions";
+import { FIELD_CHARACTER_ALI_UPLOAD, NAME_CHARACTER_IMAGE } from "../constants";
+import { ConfigItemContext } from "../contexts/config-item/config-item.context";
+import { replaceImage } from "../helpers/array";
 import { characterPartSchema } from "../validationSchema";
 import { useGetTagOptions } from "./useGetTagOption";
-import { useUploadWithPreview } from "./useUploadWithPreview";
 
 export interface TagFormPayLoad {
   categoryId: string;
@@ -44,6 +45,8 @@ export const useCreateConfigItem = (
   fetchData: () => Promise<void>,
   onClose: () => void,
 ) => {
+  const { dispatch, state } = useContext(ConfigItemContext);
+
   const [isLoadingSubmit, setIsLoadingSubmit] = useState<boolean>(false);
 
   const form = useForm<CharacterPartItemFormPayload>({
@@ -51,17 +54,6 @@ export const useCreateConfigItem = (
     mode: "onChange",
     defaultValues: characterPartItemDefaultValue,
   });
-
-  const {
-    fileData,
-    handleActionImage,
-    imageRef,
-    onChangeFileInput,
-    onRemoveImage,
-    preview,
-    setFileData,
-    setPreview,
-  } = useUploadWithPreview();
 
   const { watch, setValue, reset } = form;
 
@@ -85,19 +77,27 @@ export const useCreateConfigItem = (
         tagId,
       } = data;
 
-      const imageList = await handleUrlImage();
+      const responseImage = await handleUrlImage();
 
-      if (!imageList || imageList.length <= 0) {
+      if (!responseImage) {
+        return;
+      }
+
+      const { displayImageList, thumbnailImageList } = responseImage;
+
+      if (
+        !thumbnailImageList ||
+        !displayImageList ||
+        thumbnailImageList.length <= 0 ||
+        displayImageList.length <= 0
+      ) {
         toast.error("Please upload an image");
         return;
       }
 
-      const replaceImage = imageList.map((image: string) =>
-        image.replace(
-          `${STATIC_ALI_OSS_DOMAIN}/assets/images/build-your-figs`,
-          "",
-        ),
-      );
+      const replaceThumbnailImage = replaceImage(thumbnailImageList);
+
+      const replaceDisplayImage = replaceImage(displayImageList);
 
       const response = await createItem({
         categoryId,
@@ -106,8 +106,8 @@ export const useCreateConfigItem = (
           vi: "",
         },
         image: {
-          display: replaceImage[0],
-          thumbnail: replaceImage[0],
+          display: replaceDisplayImage[0],
+          thumbnail: replaceThumbnailImage[0],
         },
         name: slugify(englishName),
         tagIds: [tagId],
@@ -120,9 +120,11 @@ export const useCreateConfigItem = (
 
       toast.success("Upload image ");
 
+      dispatch({
+        type: "RESET_UPLOAD",
+        payload: state,
+      });
       reset();
-      setPreview([]);
-      setFileData([]);
       fetchData();
       onClose();
       toast.success("Creating tag success!!");
@@ -135,24 +137,38 @@ export const useCreateConfigItem = (
   };
 
   const handleUrlImage = async () => {
-    if (fileData.length === 0) return [];
-
     const findCategory = categoryList.rows.find(
       (category) => category._id === categoryId,
     );
 
     if (!findCategory) return;
 
-    const urlImage = await handleAliUpload(
-      fileData,
-      "characterPartImage",
-      "character-part-image",
-      findCategory.name,
-    );
+    const { thumbnailFile, displayFile } = state.uploadCharacterFile;
 
-    const imageList = urlImage?.map((item) => item.url);
+    const [urlImageThumbnail, urlImageDisplay] = await Promise.all([
+      handleAliUpload(
+        thumbnailFile,
+        FIELD_CHARACTER_ALI_UPLOAD,
+        NAME_CHARACTER_IMAGE,
+        findCategory.name,
+      ),
+      handleAliUpload(
+        displayFile,
+        FIELD_CHARACTER_ALI_UPLOAD,
+        NAME_CHARACTER_IMAGE,
+        findCategory.name,
+      ),
+    ]);
 
-    return imageList;
+    const thumbnailImageList = urlImageThumbnail?.map(
+      (item) => item.url,
+    ) as string[];
+
+    const displayImageList = urlImageDisplay?.map(
+      (item) => item.url,
+    ) as string[];
+
+    return { thumbnailImageList, displayImageList };
   };
 
   return {
@@ -160,11 +176,6 @@ export const useCreateConfigItem = (
     onSubmit,
     categoryOptions,
     tagOptions,
-    handleActionImage,
-    onChangeFileInput,
-    onRemoveImage,
-    preview,
-    imageRef,
     isLoadingSubmit,
   };
 };
