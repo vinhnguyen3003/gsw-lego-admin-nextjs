@@ -5,20 +5,24 @@ import BankQrScanner from "./components/BankQrScanner";
 import { normalizeVietQRFromEmv } from "./helpers";
 
 export default function QRCodePage() {
+  const handleSubmit = (parsed: any) => {
+    console.log("Kết quả QR parse:", parsed);
+    /**
+     * parsed = {
+     *   raw: "000201010211...",
+     *   json: {...},     // nếu là JSON
+     *   emv: {...},      // nếu là QR ngân hàng (EMV)
+     * }
+     */
+
+    console.log(normalizeVietQRFromEmv(parsed.emv as any));
+  };
   return (
     <>
       <AdminHeader titlePage="QR code" />
 
       <main>
-        <BankQrScanner
-          backendUrl="/api/qr" // route API BE bạn muốn gửi lên (tạm thời mock cũng được)
-          onSubmit={(result) => {
-            console.log("QR parsed result:", result);
-            alert("Đã quét xong QR, check console để xem dữ liệu");
-
-            console.log(normalizeVietQRFromEmv(result.emv as any));
-          }}
-        />
+        <BankQrScanner onSubmit={handleSubmit} />
       </main>
     </>
   );
