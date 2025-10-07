@@ -1,7 +1,9 @@
 "use client";
 
 import { Scanner } from "@yudiel/react-qr-scanner";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+
+import { normalizeVietQRFromEmv } from "../../helpers";
 
 type ParsedResult = {
   raw: string;
@@ -21,12 +23,37 @@ export default function BankQrScanner({
   const [error, setError] = useState<string | null>(null);
   const [scanning, setScanning] = useState<boolean>(true);
 
+  const [cameras, setCameras] = useState<MediaDeviceInfo[]>([]);
+  const [selectedCameraId, setSelectedCameraId] = useState<string | null>(null);
+
   const [lastScanTime, setLastScanTime] = useState<number>(0);
   const SCAN_DEBOUNCE_MS = 1500;
 
+  // 📸 Lấy danh sách camera
+  useEffect(() => {
+    async function loadCameras() {
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const videoDevices = devices.filter((d) => d.kind === "videoinput");
+        setCameras(videoDevices);
+
+        // chọn mặc định camera sau (nếu có)
+        const backCam =
+          videoDevices.find((d) => d.label.toLowerCase().includes("back")) ||
+          videoDevices[0];
+        if (backCam) setSelectedCameraId(backCam.deviceId);
+      } catch (e) {
+        console.error("Không lấy được camera:", e);
+        setError("Không thể truy cập danh sách camera.");
+      }
+    }
+
+    loadCameras();
+  }, []);
+
+  // 🧠 Xử lý khi quét được QR
   const handleDecoded = async (results: any[]) => {
     if (!results?.length) return;
-
     const text = results[0]?.rawValue;
     if (!text) return;
 
@@ -70,15 +97,18 @@ export default function BankQrScanner({
 
   const handleSendManual = async () => {
     if (!lastResult) return;
+    if (!backendUrl) {
+      setError("backendUrl chưa được cấu hình.");
+      return;
+    }
 
     try {
-      console.log(lastResult);
-      // const res = await fetch(backendUrl, {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({ parsed: lastResult }),
-      // });
-      // if (!res.ok) throw new Error(await res.text());
+      const res = await fetch(backendUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ parsed: lastResult }),
+      });
+      if (!res.ok) throw new Error(await res.text());
       alert("Gửi thành công");
     } catch (e: any) {
       setError("Gửi thất bại: " + (e?.message || e));
@@ -89,14 +119,35 @@ export default function BankQrScanner({
     <div className="max-w-xl rounded-md border p-4">
       <h3 className="mb-2 text-lg font-semibold">Quét QR ngân hàng</h3>
 
+      {/* chọn camera */}
+      <div className="mb-3">
+        <label className="mb-1 block text-sm font-medium">Chọn camera</label>
+        <select
+          className="w-full rounded border p-2"
+          value={selectedCameraId ?? ""}
+          onChange={(e) => setSelectedCameraId(e.target.value)}
+        >
+          {cameras.length === 0 && (
+            <option value="">(Không tìm thấy camera)</option>
+          )}
+          {cameras.map((cam) => (
+            <option key={cam.deviceId} value={cam.deviceId}>
+              {cam.label || "Camera không tên"}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <div className="mb-3">
         {scanning ? (
           <Scanner
             onScan={handleDecoded}
             onError={handleError}
-            constraints={{
-              facingMode: "environment",
-            }}
+            constraints={
+              selectedCameraId
+                ? { deviceId: { exact: selectedCameraId } }
+                : { facingMode: "environment" }
+            }
             components={{
               torch: false,
               zoom: false,
@@ -171,6 +222,15 @@ export default function BankQrScanner({
               <strong>EMV fields:</strong>
               <pre className="text-xs whitespace-pre-wrap">
                 {JSON.stringify(lastResult.emv, null, 2)}
+              </pre>
+            </div>
+          )}
+
+          {lastResult.emv && (
+            <div className="mb-2 text-sm">
+              <strong>Information fields:</strong>
+              <pre className="text-xs whitespace-pre-wrap">
+                {JSON.stringify(normalizeVietQRFromEmv(lastResult.emv as any))}
               </pre>
             </div>
           )}

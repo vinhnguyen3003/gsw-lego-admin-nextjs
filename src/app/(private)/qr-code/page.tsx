@@ -1,10 +1,13 @@
 "use client";
 
+import { useState } from "react";
+
 import { AdminHeader } from "../AdminHeader";
 import BankQrScanner from "./components/BankQrScanner";
 import { normalizeVietQRFromEmv } from "./helpers";
 
 export default function QRCodePage() {
+  const [result, setResult] = useState<any>();
   const handleSubmit = (parsed: any) => {
     console.log("Kết quả QR parse:", parsed);
     /**
