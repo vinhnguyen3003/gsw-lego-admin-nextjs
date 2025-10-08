@@ -28,34 +28,39 @@ export default function BankQrScanner({
 
   const [lastScanTime, setLastScanTime] = useState<number>(0);
   const SCAN_DEBOUNCE_MS = 1500;
-
   const [cameraReady, setCameraReady] = useState(false);
 
   // 📸 Lấy danh sách camera
-  useEffect(() => {
-    async function loadCameras() {
-      try {
-        // 1️⃣ Xin quyền camera
-        await navigator.mediaDevices.getUserMedia({ video: true });
-        setCameraReady(true); // ✅ Bật flag khi đã được phép
+  const loadCameras = async () => {
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const videoDevices = devices.filter((d) => d.kind === "videoinput");
+      setCameras(videoDevices);
 
-        // 2️⃣ Lấy danh sách camera
-        const devices = await navigator.mediaDevices.enumerateDevices();
-        const videoDevices = devices.filter((d) => d.kind === "videoinput");
-        setCameras(videoDevices);
-
-        const backCam =
-          videoDevices.find((d) => d.label.toLowerCase().includes("back")) ||
-          videoDevices[0];
-        if (backCam) setSelectedCameraId(backCam.deviceId);
-      } catch (e) {
-        console.error("Không lấy được camera:", e);
-        setError("Không thể truy cập camera. Hãy kiểm tra quyền truy cập.");
-      }
+      const backCam =
+        videoDevices.find((d) => d.label.toLowerCase().includes("back")) ||
+        videoDevices[0];
+      if (backCam) setSelectedCameraId(backCam.deviceId);
+    } catch (err) {
+      console.error(err);
+      setError("Không thể lấy danh sách camera.");
     }
+  };
 
-    loadCameras();
-  }, []);
+  const requestCameraAccess = async () => {
+    try {
+      await navigator.mediaDevices.getUserMedia({ video: true });
+      await loadCameras();
+      setCameraReady(true);
+      setScanning(true);
+      setError(null);
+    } catch (err) {
+      console.error("Không lấy được quyền camera:", err);
+      setError(
+        "Không thể truy cập camera. Hãy kiểm tra quyền trong trình duyệt.",
+      );
+    }
+  };
 
   // 🧠 Xử lý khi quét được QR
   const handleDecoded = async (results: any[]) => {
@@ -126,101 +131,84 @@ export default function BankQrScanner({
       <h3 className="mb-2 text-lg font-semibold">Quét QR ngân hàng</h3>
 
       {/* chọn camera */}
-      <div className="mb-3">
-        <label className="mb-1 block text-sm font-medium">Chọn camera</label>
-        <select
-          className="w-full rounded border p-2"
-          value={selectedCameraId ?? ""}
-          onChange={(e) => setSelectedCameraId(e.target.value)}
+      {!cameraReady ? (
+        <button
+          className="rounded bg-green-600 px-4 py-2 text-white"
+          onClick={requestCameraAccess}
         >
-          {cameras.length === 0 && (
-            <option value="">(Không tìm thấy camera)</option>
-          )}
-          {cameras.map((cam) => (
-            <option key={cam.deviceId} value={cam.deviceId}>
-              {cam.label || "Camera không tên"}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="mb-3">
-        {cameraReady && scanning ? (
-          <Scanner
-            onScan={handleDecoded}
-            onError={handleError}
-            constraints={
-              selectedCameraId
-                ? { deviceId: { exact: selectedCameraId } }
-                : { facingMode: "environment" }
-            }
-            components={{
-              torch: false,
-              zoom: false,
-            }}
-            styles={{
-              container: {
-                width: "100%",
-                maxWidth: "360px",
-                height: "360px",
-                margin: "0 auto",
-                borderRadius: "8px",
-                overflow: "hidden",
-              },
-              video: {
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-              },
-            }}
-          />
-        ) : (
-          <div className="rounded bg-gray-100 p-4 text-center">
-            <p>Đã dừng quét.</p>
+          Bắt đầu quét
+        </button>
+      ) : (
+        <>
+          <div className="mb-2">
+            <label className="mb-1 block text-sm">Chọn camera</label>
+            <select
+              className="w-full rounded border p-2"
+              value={selectedCameraId ?? ""}
+              onChange={(e) => setSelectedCameraId(e.target.value)}
+            >
+              {cameras.map((cam) => (
+                <option key={cam.deviceId} value={cam.deviceId}>
+                  {cam.label || "Camera không tên"}
+                </option>
+              ))}
+            </select>
           </div>
-        )}
-      </div>
 
-      <div className="mb-3 flex gap-2">
-        {!scanning ? (
-          <button
-            className="rounded bg-green-600 px-4 py-2 text-white"
-            onClick={() => setScanning(true)}
-          >
-            Bắt đầu quét lại
-          </button>
-        ) : (
-          <button
-            className="rounded bg-red-500 px-4 py-2 text-white"
-            onClick={() => setScanning(false)}
-          >
-            Dừng
-          </button>
-        )}
+          <div className="mb-3">
+            {scanning ? (
+              <Scanner
+                onScan={handleDecoded}
+                onError={handleError}
+                constraints={
+                  selectedCameraId
+                    ? { deviceId: { exact: selectedCameraId } }
+                    : { facingMode: "environment" }
+                }
+                styles={{
+                  container: {
+                    width: "100%",
+                    maxWidth: "360px",
+                    height: "360px",
+                    margin: "0 auto",
+                    borderRadius: "8px",
+                    overflow: "hidden",
+                  },
+                  video: {
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                  },
+                }}
+              />
+            ) : (
+              <div className="rounded bg-gray-100 p-4 text-center">
+                <p>Đã dừng quét.</p>
+              </div>
+            )}
+          </div>
 
-        {lastResult && (
-          <button
-            className="rounded bg-blue-600 px-4 py-2 text-white"
-            onClick={handleSendManual}
-          >
-            Gửi kết quả xuống BE
-          </button>
-        )}
-      </div>
+          <div className="mb-3 flex gap-2">
+            <button
+              className={`rounded px-4 py-2 text-white ${
+                scanning ? "bg-red-500" : "bg-green-600"
+              }`}
+              onClick={() => setScanning(!scanning)}
+            >
+              {scanning ? "Dừng" : "Bắt đầu quét lại"}
+            </button>
 
-      <button
-        className="rounded bg-gray-500 px-3 py-1 text-sm text-white"
-        onClick={async () => {
-          try {
-            await navigator.mediaDevices.getUserMedia({ video: true });
-            alert("Đã cấp quyền camera, vui lòng reload lại trang.");
-          } catch (e) {
-            alert("Bạn cần cấp quyền camera trong trình duyệt.");
-          }
-        }}
-      >
-        Cấp quyền camera
-      </button>
+            {lastResult && (
+              <button
+                className="rounded bg-blue-600 px-4 py-2 text-white"
+                onClick={handleSendManual}
+              >
+                Gửi kết quả xuống BE
+              </button>
+            )}
+          </div>
+        </>
+      )}
 
       {error && <div className="mb-2 text-sm text-red-600">Lỗi: {error}</div>}
 
