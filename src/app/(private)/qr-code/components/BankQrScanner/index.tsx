@@ -29,22 +29,28 @@ export default function BankQrScanner({
   const [lastScanTime, setLastScanTime] = useState<number>(0);
   const SCAN_DEBOUNCE_MS = 1500;
 
+  const [cameraReady, setCameraReady] = useState(false);
+
   // 📸 Lấy danh sách camera
   useEffect(() => {
     async function loadCameras() {
       try {
+        // 1️⃣ Xin quyền camera
+        await navigator.mediaDevices.getUserMedia({ video: true });
+        setCameraReady(true); // ✅ Bật flag khi đã được phép
+
+        // 2️⃣ Lấy danh sách camera
         const devices = await navigator.mediaDevices.enumerateDevices();
         const videoDevices = devices.filter((d) => d.kind === "videoinput");
         setCameras(videoDevices);
 
-        // chọn mặc định camera sau (nếu có)
         const backCam =
           videoDevices.find((d) => d.label.toLowerCase().includes("back")) ||
           videoDevices[0];
         if (backCam) setSelectedCameraId(backCam.deviceId);
       } catch (e) {
         console.error("Không lấy được camera:", e);
-        setError("Không thể truy cập danh sách camera.");
+        setError("Không thể truy cập camera. Hãy kiểm tra quyền truy cập.");
       }
     }
 
@@ -139,7 +145,7 @@ export default function BankQrScanner({
       </div>
 
       <div className="mb-3">
-        {scanning ? (
+        {cameraReady && scanning ? (
           <Scanner
             onScan={handleDecoded}
             onError={handleError}
@@ -201,6 +207,20 @@ export default function BankQrScanner({
           </button>
         )}
       </div>
+
+      <button
+        className="rounded bg-gray-500 px-3 py-1 text-sm text-white"
+        onClick={async () => {
+          try {
+            await navigator.mediaDevices.getUserMedia({ video: true });
+            alert("Đã cấp quyền camera, vui lòng reload lại trang.");
+          } catch (e) {
+            alert("Bạn cần cấp quyền camera trong trình duyệt.");
+          }
+        }}
+      >
+        Cấp quyền camera
+      </button>
 
       {error && <div className="mb-2 text-sm text-red-600">Lỗi: {error}</div>}
 

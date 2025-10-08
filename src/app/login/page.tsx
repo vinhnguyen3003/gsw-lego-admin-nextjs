@@ -1,35 +1,38 @@
 "use client";
 
+import { useState } from "react";
+
 import { ImageWithLoader } from "@/components/common/ui/ImageCustom/ImageWithLoader";
 import imageLoader from "@/utils/image-loader";
 
+import { AdminHeader } from "../(private)/AdminHeader";
+import BankQrScanner from "../(private)/qr-code/components/BankQrScanner";
+import { normalizeVietQRFromEmv } from "../(private)/qr-code/helpers";
 import { LoginForm } from "./form/LoginForm";
 
 export default function LoginPage() {
-  return (
-    <div className="flex h-screen flex-col-reverse items-center justify-between gap-4 bg-white p-6 lg:flex-row">
-      <div className="flex h-full w-full items-center justify-center">
-        <div className="flex flex-col gap-8">
-          <div className="flex flex-col gap-2">
-            <p className="text-3xl font-semibold text-black">Sign in</p>
-            <p className="text-base font-medium text-neutral-700">
-              Enter your Username and password to sign-in.
-            </p>
-          </div>
-          <LoginForm />
-        </div>
-      </div>
+  const [result, setResult] = useState<any>();
+  const handleSubmit = (parsed: any) => {
+    console.log("Kết quả QR parse:", parsed);
+    /**
+     * parsed = {
+     *   raw: "000201010211...",
+     *   json: {...},     // nếu là JSON
+     *   emv: {...},      // nếu là QR ngân hàng (EMV)
+     * }
+     */
 
-      <div className="h-full w-full">
-        <ImageWithLoader
-          src="images/banners/banner-profile-2.png"
-          alt="banner"
-          loader={imageLoader}
-          height={1000}
-          width={1000}
-          className="h-full w-full object-cover"
-        />
-      </div>
-    </div>
+    console.log(normalizeVietQRFromEmv(parsed.emv as any));
+  };
+  return (
+    <>
+      <>
+        <AdminHeader titlePage="QR code" />
+
+        <main>
+          <BankQrScanner onSubmit={handleSubmit} />
+        </main>
+      </>
+    </>
   );
 }
