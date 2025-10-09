@@ -11,7 +11,7 @@ import { createItem } from "@/services/items/itemsHandlers";
 import { useGetCategoryOptions } from "../../tag/hooks/useGetCategoryOptions";
 import { FIELD_CHARACTER_ALI_UPLOAD, NAME_CHARACTER_IMAGE } from "../constants";
 import { ConfigItemContext } from "../contexts/config-item/config-item.context";
-import { replaceImage } from "../helpers/array";
+import { replaceImageFromFolderName } from "../helpers/array";
 import { characterPartSchema } from "../validationSchema";
 import { useGetTagOptions } from "./useGetTagOption";
 
@@ -91,7 +91,8 @@ export const useCreateConfigItem = (
         return;
       }
 
-      const { displayImageList, thumbnailImageList } = responseImage;
+      const { displayImageList, thumbnailImageList, folderName } =
+        responseImage;
 
       if (
         !thumbnailImageList ||
@@ -103,9 +104,15 @@ export const useCreateConfigItem = (
         return;
       }
 
-      const replaceThumbnailImage = replaceImage(thumbnailImageList);
+      const replaceThumbnailImage = replaceImageFromFolderName(
+        thumbnailImageList,
+        folderName,
+      );
 
-      const replaceDisplayImage = replaceImage(displayImageList);
+      const replaceDisplayImage = replaceImageFromFolderName(
+        displayImageList,
+        folderName,
+      );
 
       const response = await createItem({
         categoryId,
@@ -176,7 +183,11 @@ export const useCreateConfigItem = (
       (item) => item.url,
     ) as string[];
 
-    return { thumbnailImageList, displayImageList };
+    return {
+      thumbnailImageList,
+      displayImageList,
+      folderName: findCategory.name,
+    };
   };
 
   return {

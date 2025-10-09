@@ -10,7 +10,10 @@ import { ResponseItemType } from "@/types/items/items.type";
 
 import { useGetCategoryOptions } from "../../tag/hooks/useGetCategoryOptions";
 import { ConfigItemContext } from "../contexts/config-item/config-item.context";
-import { replaceImage, replaceImageEditing } from "../helpers/array";
+import {
+  replaceImageEditing,
+  replaceImageFromFolderName,
+} from "../helpers/array";
 import { uploadCharacterImages } from "../helpers/file";
 import { characterPartSchema } from "../validationSchema";
 import {
@@ -115,19 +118,31 @@ export const useEditConfigItem = (
 
     if (thumbnailImageList.length > 0 && displayImageList.length > 0)
       return {
-        thumbnailImages: replaceImage(thumbnailImageList),
-        displayImages: replaceImage(displayImageList),
+        thumbnailImages: replaceImageFromFolderName(
+          thumbnailImageList,
+          findCategory.name,
+        ),
+        displayImages: replaceImageFromFolderName(
+          displayImageList,
+          findCategory.name,
+        ),
       };
 
     if (thumbnailImageList.length > 0)
       return {
-        thumbnailImages: replaceImage(thumbnailImageList),
+        thumbnailImages: replaceImageFromFolderName(
+          thumbnailImageList,
+          findCategory.name,
+        ),
         displayImages: replaceImageEditing(displayEdit),
       };
 
     return {
       thumbnailImages: replaceImageEditing(thumbnailEdit),
-      displayImages: replaceImage(displayImageList),
+      displayImages: replaceImageFromFolderName(
+        displayImageList,
+        findCategory.name,
+      ),
     };
   };
 
