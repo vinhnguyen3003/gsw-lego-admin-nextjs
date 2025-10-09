@@ -11,3 +11,13 @@ export const replaceImageEditing = (array: string[]) => {
     image.replace(`images/build-your-figs`, ""),
   );
 };
+
+export const replaceImageFromFolderName = (
+  array: string[],
+  folderName: string,
+) => {
+  return array.map((image: string) => {
+    const index = image.indexOf(`/${folderName}/`);
+    return index !== -1 ? image.slice(index) : image;
+  });
+};
