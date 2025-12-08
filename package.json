@@ -6,7 +6,7 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "pm2:restart": "pm2 restart legogsw-admin",
+    "pm2:restart": "pm2 restart lego-admin",
     "lint": "prettier --check ./src/**/*.{ts,tsx,css} && eslint ./src/**/*.{ts,tsx,css}",
     "format": "prettier --write ./**/*.{js,ts,tsx,css} --write ./**/**/*.{js,ts,tsx,css}",
     "lint-fix": "eslint --fix",
